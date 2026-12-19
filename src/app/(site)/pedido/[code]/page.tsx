@@ -9,9 +9,9 @@ export const metadata = { title: "Pedido registrado · iFome Premium Burger", ro
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ code: string }>; searchParams: Promise<{ t?: string }> }) {
   const { code } = await params;
   const { t } = await searchParams;
-  const order = t ? getOrderByToken(code, t) : null;
+  const order = t ? (await getOrderByToken(code, t)) : null;
   if (!order) notFound();
-  const settings = getSettings();
+  const settings = await getSettings();
   const link = settings.whatsapp ? whatsappLink(settings.whatsapp, order.whatsappMessage) : null;
 
   return (

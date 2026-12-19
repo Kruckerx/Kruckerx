@@ -8,7 +8,7 @@ export const metadata = { title: "Painel · iFome", robots: { index: false } };
 
 export default async function LoginPage() {
   if (await currentAdminId()) redirect("/admin");
-  const noAdmin = adminCount() === 0;
+  const noAdmin = (await adminCount()) === 0;
   return (
     <main className="grid min-h-[100svh] place-items-center bg-coal px-5">
       <div className="w-full max-w-sm">

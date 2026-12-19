@@ -4,9 +4,9 @@ import { deleteZoneAction, saveDeliverySettingsAction, saveZoneAction } from "..
 import { ActionForm, ConfirmButton } from "@/components/admin/form";
 import { Check, Field, PageTitle, Panel } from "@/components/admin/fields";
 
-export default function DeliveryPage() {
-  const s = getSettings();
-  const zones = listZones();
+export default async function DeliveryPage() {
+  const s = await getSettings();
+  const zones = await listZones();
   return (
     <>
       <PageTitle sub="Pedido mínimo, modalidades e taxa de entrega por bairro.">Entrega</PageTitle>

@@ -3,8 +3,8 @@ import { changePasswordAction, saveStoreAction } from "../../actions";
 import { ActionForm } from "@/components/admin/form";
 import { Check, Field, PageTitle, Panel } from "@/components/admin/fields";
 
-export default function StorePage() {
-  const s = getSettings();
+export default async function StorePage() {
+  const s = await getSettings();
   return (
     <>
       <PageTitle sub="Contato, pagamento e imagens de destaque.">Loja</PageTitle>

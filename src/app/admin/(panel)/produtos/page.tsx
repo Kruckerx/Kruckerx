@@ -6,8 +6,8 @@ import { PageTitle } from "@/components/admin/fields";
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ filtro?: string }> }) {
   const { filtro } = await searchParams;
-  const cats = listCategories();
-  let products = listProducts();
+  const cats = await listCategories();
+  let products = await listProducts();
   if (filtro === "revisar") products = products.filter((p) => p.needsReview);
   return (
     <>

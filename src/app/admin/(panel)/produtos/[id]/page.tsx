@@ -11,10 +11,10 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
   const { id } = await params;
   const { salvo } = await searchParams;
   const isNew = id === "novo";
-  const product = isNew ? null : getProduct(Number(id));
+  const product = isNew ? null : (await getProduct(Number(id)));
   if (!isNew && !product) notFound();
-  const categories = listCategories();
-  const groups = listOptionGroups().map((g) => ({ id: g.id, name: g.name, count: g.options.length }));
+  const categories = await listCategories();
+  const groups = (await listOptionGroups()).map((g) => ({ id: g.id, name: g.name, count: g.options.length }));
   return (
     <>
       <Link href="/admin/produtos" className="text-sm text-cream/60 hover:text-cream">Voltar para produtos</Link>

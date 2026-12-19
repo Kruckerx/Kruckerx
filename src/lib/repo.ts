@@ -119,27 +119,27 @@ const PRODUCT_SELECT = `
     (SELECT group_concat(group_id) FROM product_option_groups pog WHERE pog.product_id = p.id) AS group_ids
   FROM products p JOIN categories c ON c.id = p.category_id`;
 
-export function listCategories(): Category[] {
-  const rows = getDb().prepare("SELECT * FROM categories ORDER BY sort, id").all() as (Omit<Category, "active"> & { active: number })[];
+export async function listCategories(): Promise<Category[]> {
+  const rows = (await (await getDb()).prepare("SELECT * FROM categories ORDER BY sort, id").all()) as (Omit<Category, "active"> & { active: number })[];
   return rows.map((r) => ({ ...r, active: !!r.active }));
 }
 
-export function listProducts(): Product[] {
-  const rows = getDb().prepare(`${PRODUCT_SELECT} ORDER BY c.sort, p.sort, p.id`).all() as ProductRow[];
+export async function listProducts(): Promise<Product[]> {
+  const rows = (await (await getDb()).prepare(`${PRODUCT_SELECT} ORDER BY c.sort, p.sort, p.id`).all()) as ProductRow[];
   return rows.map(mapProduct);
 }
 
-export function getProduct(id: number): Product | null {
-  const r = getDb().prepare(`${PRODUCT_SELECT} WHERE p.id = ?`).get(id) as ProductRow | undefined;
+export async function getProduct(id: number): Promise<Product | null> {
+  const r = (await (await getDb()).prepare(`${PRODUCT_SELECT} WHERE p.id = ?`).get(id)) as ProductRow | undefined;
   return r ? mapProduct(r) : null;
 }
 
-export function listOptionGroups(): OptionGroup[] {
-  const db = getDb();
-  const groups = db.prepare("SELECT * FROM option_groups ORDER BY sort, id").all() as {
+export async function listOptionGroups(): Promise<OptionGroup[]> {
+  const db = await getDb();
+  const groups = (await db.prepare("SELECT * FROM option_groups ORDER BY sort, id").all()) as {
     id: number; name: string; min_select: number; max_select: number; allow_qty: number; sort: number;
   }[];
-  const opts = db.prepare("SELECT * FROM options ORDER BY sort, id").all() as {
+  const opts = (await db.prepare("SELECT * FROM options ORDER BY sort, id").all()) as {
     id: number; group_id: number; name: string; price_cents: number | null; available: number; sort: number;
   }[];
   return groups.map((g) => ({
@@ -155,22 +155,22 @@ export function listOptionGroups(): OptionGroup[] {
   }));
 }
 
-export function listZones(): DeliveryZone[] {
-  const rows = getDb().prepare("SELECT * FROM delivery_zones ORDER BY sort, name").all() as {
+export async function listZones(): Promise<DeliveryZone[]> {
+  const rows = (await (await getDb()).prepare("SELECT * FROM delivery_zones ORDER BY sort, name").all()) as {
     id: number; name: string; fee_cents: number; active: number; sort: number;
   }[];
   return rows.map((r) => ({ id: r.id, name: r.name, feeCents: r.fee_cents, active: !!r.active, sort: r.sort }));
 }
 
-export function getRawSettings(): Record<string, string> {
-  const rows = getDb().prepare("SELECT key, value FROM settings").all() as { key: string; value: string }[];
+export async function getRawSettings(): Promise<Record<string, string>> {
+  const rows = (await (await getDb()).prepare("SELECT key, value FROM settings").all()) as { key: string; value: string }[];
   const out: Record<string, string> = { ...DEFAULT_SETTINGS };
   for (const r of rows) out[r.key] = r.value;
   return out;
 }
 
-export function getSettings(): StoreSettings {
-  const s = getRawSettings();
+export async function getSettings(): Promise<StoreSettings> {
+  const s = await getRawSettings();
   return {
     storeName: s.store_name,
     city: s.city,
@@ -189,12 +189,10 @@ export function getSettings(): StoreSettings {
   };
 }
 
-export function setSettings(values: Record<string, string>) {
-  const db = getDb();
-  const up = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value");
-  db.transaction(() => {
-    for (const [k, v] of Object.entries(values)) up.run(k, v);
-  })();
+export async function setSettings(values: Record<string, string>) {
+  const db = await getDb();
+  const sql = "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value";
+  await db.batch(Object.entries(values).map(([k, v]) => ({ sql, args: [k, v] })));
 }
 
 /** Visão pública do cardápio: somente o que pode ser exibido ao cliente. */
@@ -204,11 +202,12 @@ export type PublicMenu = {
   groups: OptionGroup[];
 };
 
-export function getPublicMenu(): PublicMenu {
-  const categories = listCategories().filter((c) => c.active);
+export async function getPublicMenu(): Promise<PublicMenu> {
+  const [allCats, allProducts, allGroups] = await Promise.all([listCategories(), listProducts(), listOptionGroups()]);
+  const categories = allCats.filter((c) => c.active);
   const activeCats = new Set(categories.map((c) => c.id));
-  const products = listProducts().filter((p) => activeCats.has(p.categoryId));
-  const groups = listOptionGroups().map((g) => ({
+  const products = allProducts.filter((p) => activeCats.has(p.categoryId));
+  const groups = allGroups.map((g) => ({
     ...g,
     // Opções sem preço definido nunca são exibidas.
     options: g.options.filter((o) => o.available && o.priceCents != null),

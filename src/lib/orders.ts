@@ -48,19 +48,19 @@ function formatPhone(d: string) {
   return d;
 }
 
-function nextCode(): string {
+async function nextCode(): Promise<string> {
   // Código curto e legível para o atendimento: IF + 4 dígitos sequenciais + sufixo aleatório.
-  const row = getDb().prepare("SELECT COUNT(*) AS n FROM orders").get() as { n: number };
+  const row = (await (await getDb()).prepare("SELECT COUNT(*) AS n FROM orders").get()) as { n: number };
   const seq = String(row.n + 1).padStart(4, "0");
   const suffix = randomToken(3).replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase() || "X";
   return `IF${seq}-${suffix}`;
 }
 
-export function createOrder(raw: unknown, now = new Date()): CreateOrderResult {
+export async function createOrder(raw: unknown, now = new Date()): Promise<CreateOrderResult> {
   const parsed = orderSchema.safeParse(raw);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Dados do pedido inválidos." };
   const input = parsed.data;
-  const settings = getSettings();
+  const settings = await getSettings();
 
   if (!settings.whatsapp) return { ok: false, error: "Os pedidos online ainda não foram ativados pela loja." };
   if (!settings.acceptingOrders) return { ok: false, error: "A loja não está recebendo pedidos agora." };
@@ -70,7 +70,7 @@ export function createOrder(raw: unknown, now = new Date()): CreateOrderResult {
   if (settings.paymentMethods.length > 0 && !settings.paymentMethods.includes(input.paymentMethod))
     return { ok: false, error: "Forma de pagamento inválida." };
 
-  const menu = getPublicMenu();
+  const menu = await getPublicMenu();
   const products = new Map<number, MenuProduct>(menu.products.map((p) => [p.id, p]));
   const groups = new Map<number, MenuGroup>(menu.groups.map((g) => [g.id, g]));
 
@@ -87,7 +87,7 @@ export function createOrder(raw: unknown, now = new Date()): CreateOrderResult {
   let zoneName = "";
   let address = "";
   if (input.fulfillment === "entrega") {
-    const zone = listZones().find((z) => z.id === input.zoneId && z.active);
+    const zone = (await listZones()).find((z) => z.id === input.zoneId && z.active);
     if (!zone) return { ok: false, error: "Escolha um bairro atendido para a entrega." };
     if (!input.street || !input.number) return { ok: false, error: "Informe rua e número para a entrega." };
     fee = zone.feeCents;
@@ -99,7 +99,7 @@ export function createOrder(raw: unknown, now = new Date()): CreateOrderResult {
   const total = subtotal + fee;
   const changeFor = input.changeForCents && input.changeForCents > total ? input.changeForCents : null;
 
-  const code = nextCode();
+  const code = await nextCode();
   const token = randomToken(18);
   const message = buildOrderMessage({
     storeName: settings.storeName,
@@ -118,7 +118,7 @@ export function createOrder(raw: unknown, now = new Date()): CreateOrderResult {
     notes: input.notes,
   });
 
-  getDb()
+  await (await getDb())
     .prepare(
       `INSERT INTO orders (code, public_token, status, fulfillment, customer_name, customer_phone, address, zone_name,
         payment_method, change_for_cents, notes, items, subtotal_cents, delivery_fee_cents, total_cents, whatsapp_message)
@@ -170,19 +170,19 @@ function mapOrder(r: OrderRow): OrderRecord {
   };
 }
 
-export function getOrderByToken(code: string, token: string): OrderRecord | null {
-  const r = getDb().prepare("SELECT * FROM orders WHERE code = ? AND public_token = ?").get(code, token) as OrderRow | undefined;
+export async function getOrderByToken(code: string, token: string): Promise<OrderRecord | null> {
+  const r = await (await getDb()).prepare("SELECT * FROM orders WHERE code = ? AND public_token = ?").get(code, token) as OrderRow | undefined;
   return r ? mapOrder(r) : null;
 }
 
-export function listOrders(limit = 100): OrderRecord[] {
-  const rows = getDb().prepare("SELECT * FROM orders ORDER BY id DESC LIMIT ?").all(limit) as OrderRow[];
+export async function listOrders(limit = 100): Promise<OrderRecord[]> {
+  const rows = (await (await getDb()).prepare("SELECT * FROM orders ORDER BY id DESC LIMIT ?").all(limit)) as OrderRow[];
   return rows.map(mapOrder);
 }
 
 export const ORDER_STATUSES = ["novo", "confirmado", "em preparo", "saiu para entrega", "concluído", "cancelado"] as const;
 
-export function setOrderStatus(id: number, status: string) {
+export async function setOrderStatus(id: number, status: string) {
   if (!(ORDER_STATUSES as readonly string[]).includes(status)) throw new Error("Status inválido");
-  getDb().prepare("UPDATE orders SET status = ? WHERE id = ?").run(status, id);
+  await (await getDb()).prepare("UPDATE orders SET status = ? WHERE id = ?").run(status, id);
 }

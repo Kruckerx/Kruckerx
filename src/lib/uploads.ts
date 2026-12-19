@@ -3,6 +3,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import crypto from "node:crypto";
 import sharp from "sharp";
+import { put, del } from "@vercel/blob";
+
+/** Fotos vão para o Vercel Blob (permanente) quando o projeto está conectado a um; senão, para o disco local. */
+const useBlob = () => !!process.env.BLOB_READ_WRITE_TOKEN;
 
 export function uploadsDir() {
   return process.env.UPLOADS_DIR || (process.env.VERCEL ? "/tmp/ifome/uploads" : path.join(process.cwd(), "data", "uploads"));
@@ -20,15 +24,26 @@ export async function saveImage(file: File): Promise<string> {
     throw new Error("Envie uma foto em JPG, PNG, WebP ou HEIC.");
   }
   const name = `${Date.now().toString(36)}-${crypto.randomBytes(5).toString("hex")}`;
+  const base = sharp(input).rotate();
+  const big = await base.clone().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+  const small = await base.clone().resize({ width: 640, withoutEnlargement: true }).webp({ quality: 78 }).toBuffer();
+  if (useBlob()) {
+    const opts = { access: "public" as const, contentType: "image/webp", addRandomSuffix: false, cacheControlMaxAge: 31536000 };
+    const [b] = await Promise.all([put(`fotos/${name}.webp`, big, opts), put(`fotos/${name}-640.webp`, small, opts)]);
+    return b.url;
+  }
   const dir = uploadsDir();
   await fs.mkdir(dir, { recursive: true });
-  const base = sharp(input).rotate();
-  await base.clone().resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(dir, `${name}.webp`));
-  await base.clone().resize({ width: 640, withoutEnlargement: true }).webp({ quality: 78 }).toFile(path.join(dir, `${name}-640.webp`));
+  await fs.writeFile(path.join(dir, `${name}.webp`), big);
+  await fs.writeFile(path.join(dir, `${name}-640.webp`), small);
   return `/uploads/${name}.webp`;
 }
 
 export async function deleteImage(url: string | null | undefined) {
+  if (url && /^https:\/\/[^/]+\.blob\.vercel-storage\.com\//.test(url) && useBlob()) {
+    await del([url, url.replace(/\.webp$/, "-640.webp")]).catch(() => {});
+    return;
+  }
   if (!url?.startsWith("/uploads/")) return;
   const file = path.basename(url);
   const dir = uploadsDir();

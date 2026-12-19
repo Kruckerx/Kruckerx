@@ -47,10 +47,10 @@ export async function changePasswordAction(_: FormState, fd: FormData): Promise<
   const id = await requireAdmin();
   const current = String(fd.get("current") ?? "");
   const next = String(fd.get("next") ?? "");
-  const row = getDb().prepare("SELECT password_hash FROM admins WHERE id = ?").get(id) as { password_hash: string };
+  const row = (await (await getDb()).prepare("SELECT password_hash FROM admins WHERE id = ?").get(id)) as { password_hash: string };
   if (!verifyPassword(current, row.password_hash)) return { error: "Senha atual incorreta." };
   if (next.length < 10) return { error: "A nova senha precisa ter ao menos 10 caracteres." };
-  getDb().prepare("UPDATE admins SET password_hash = ? WHERE id = ?").run(hashPassword(next), id);
+  await (await getDb()).prepare("UPDATE admins SET password_hash = ? WHERE id = ?").run(hashPassword(next), id);
   return { ok: true, message: "Senha alterada." };
 }
 
@@ -58,12 +58,12 @@ export async function changePasswordAction(_: FormState, fd: FormData): Promise<
 
 export async function saveProductAction(_: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
-  const db = getDb();
+  const db = await getDb();
   const id = Number(fd.get("id")) || null;
   const name = str(fd, "name");
   if (name.length < 2) return { error: "Informe o nome do produto." };
   const categoryId = Number(fd.get("categoryId"));
-  if (!db.prepare("SELECT id FROM categories WHERE id = ?").get(categoryId)) return { error: "Escolha uma categoria." };
+  if (!(await db.prepare("SELECT id FROM categories WHERE id = ?").get(categoryId))) return { error: "Escolha uma categoria." };
   const priceRaw = str(fd, "price");
   const price = priceRaw ? parseBRL(priceRaw) : null;
   if (priceRaw && price == null) return { error: "Preço inválido. Use o formato 29,90." };
@@ -79,7 +79,7 @@ export async function saveProductAction(_: FormState, fd: FormData): Promise<For
   const slotsRaw = str(fd, "comboSlots");
   if (slotsRaw) {
     // Uma linha por item do combo: "Rótulo: slug-categoria, outra-categoria"
-    const cats = new Set((db.prepare("SELECT slug FROM categories").all() as { slug: string }[]).map((c) => c.slug));
+    const cats = new Set(((await db.prepare("SELECT slug FROM categories").all()) as { slug: string }[]).map((c) => c.slug));
     for (const line of slotsRaw.split("\n").map((l) => l.trim()).filter(Boolean)) {
       const [label, rest] = line.split(":");
       const categories = (rest ?? "").split(",").map((c) => c.trim()).filter(Boolean);
@@ -107,36 +107,36 @@ export async function saveProductAction(_: FormState, fd: FormData): Promise<For
   const removeImage = bool(fd, "removeImage");
 
   let productId = id;
-  const tx = db.transaction(() => {
+  const tx = async () => {
     if (id) {
-      const current = getProduct(id);
+      const current = await getProduct(id);
       if (!current) throw new Error("Produto não encontrado.");
       const nextImage = imageUrl !== undefined ? imageUrl : removeImage ? null : current.imageUrl;
-      db.prepare(
+      (await db.prepare(
         `UPDATE products SET category_id=?, name=?, description=?, ingredients=?, price_cents=?, kind=?, pricing_mode=?,
           combo_slots=?, available=?, featured=?, needs_review=?, sort=?, image_url=?, updated_at=datetime('now') WHERE id=?`
       ).run(categoryId, name, description, JSON.stringify(ingredients), price, kind, pricingMode, JSON.stringify(comboSlots),
-        available, featured, needsReview, sort, nextImage, id);
+        available, featured, needsReview, sort, nextImage, id));
       if ((imageUrl !== undefined || removeImage) && current.imageUrl) void deleteImage(current.imageUrl);
     } else {
       let slug = slugify(name) || `produto-${Date.now()}`;
-      while (db.prepare("SELECT id FROM products WHERE slug = ?").get(slug)) slug = `${slug}-${Math.floor(Math.random() * 1000)}`;
+      while ((await db.prepare("SELECT id FROM products WHERE slug = ?").get(slug))) slug = `${slug}-${Math.floor(Math.random() * 1000)}`;
       productId = Number(
-        db
+        (await db
           .prepare(
             `INSERT INTO products (category_id, slug, name, description, ingredients, price_cents, kind, pricing_mode, combo_slots,
               available, featured, needs_review, sort, image_url) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
           )
           .run(categoryId, slug, name, description, JSON.stringify(ingredients), price, kind, pricingMode, JSON.stringify(comboSlots),
-            available, featured, needsReview, sort, imageUrl ?? null).lastInsertRowid
+            available, featured, needsReview, sort, imageUrl ?? null)).lastInsertRowid
       );
     }
-    db.prepare("DELETE FROM product_option_groups WHERE product_id = ?").run(productId);
+    await db.prepare("DELETE FROM product_option_groups WHERE product_id = ?").run(productId);
     const link = db.prepare("INSERT OR IGNORE INTO product_option_groups (product_id, group_id) VALUES (?, ?)");
-    for (const g of groupIds) link.run(productId, g);
-  });
+    for (const g of groupIds) await link.run(productId, g);
+  };
   try {
-    tx();
+    await tx();
   } catch (e) {
     return { error: (e as Error).message };
   }
@@ -148,16 +148,16 @@ export async function saveProductAction(_: FormState, fd: FormData): Promise<For
 export async function toggleProductAction(fd: FormData) {
   await requireAdmin();
   const id = Number(fd.get("id"));
-  getDb().prepare("UPDATE products SET available = 1 - available, updated_at = datetime('now') WHERE id = ?").run(id);
+  await (await getDb()).prepare("UPDATE products SET available = 1 - available, updated_at = datetime('now') WHERE id = ?").run(id);
   refresh();
 }
 
 export async function deleteProductAction(fd: FormData) {
   await requireAdmin();
   const id = Number(fd.get("id"));
-  const p = getProduct(id);
+  const p = await getProduct(id);
   if (p) {
-    getDb().prepare("DELETE FROM products WHERE id = ?").run(id);
+    await (await getDb()).prepare("DELETE FROM products WHERE id = ?").run(id);
     await deleteImage(p.imageUrl);
   }
   refresh();
@@ -170,7 +170,7 @@ const SECTIONS = ["new", "originals", "combos", "special", "sides", "drinks", "b
 
 export async function saveCategoryAction(_: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
-  const db = getDb();
+  const db = await getDb();
   const id = Number(fd.get("id")) || null;
   const name = str(fd, "name");
   if (name.length < 2) return { error: "Informe o nome da categoria." };
@@ -178,11 +178,11 @@ export async function saveCategoryAction(_: FormState, fd: FormData): Promise<Fo
   const sort = Number(fd.get("sort")) || 0;
   const active = bool(fd, "active") ? 1 : 0;
   if (id) {
-    db.prepare("UPDATE categories SET name=?, section=?, sort=?, active=? WHERE id=?").run(name, section, sort, active, id);
+    await db.prepare("UPDATE categories SET name=?, section=?, sort=?, active=? WHERE id=?").run(name, section, sort, active, id);
   } else {
     let slug = slugify(name);
-    if (db.prepare("SELECT id FROM categories WHERE slug = ?").get(slug)) slug = `${slug}-${Date.now().toString(36)}`;
-    db.prepare("INSERT INTO categories (slug, name, section, sort, active) VALUES (?,?,?,?,?)").run(slug, name, section, sort, active);
+    if ((await db.prepare("SELECT id FROM categories WHERE slug = ?").get(slug))) slug = `${slug}-${Date.now().toString(36)}`;
+    await db.prepare("INSERT INTO categories (slug, name, section, sort, active) VALUES (?,?,?,?,?)").run(slug, name, section, sort, active);
   }
   refresh();
   return { ok: true, message: "Categoria salva." };
@@ -191,8 +191,8 @@ export async function saveCategoryAction(_: FormState, fd: FormData): Promise<Fo
 export async function deleteCategoryAction(fd: FormData) {
   await requireAdmin();
   const id = Number(fd.get("id"));
-  const used = (getDb().prepare("SELECT COUNT(*) AS n FROM products WHERE category_id = ?").get(id) as { n: number }).n;
-  if (used === 0) getDb().prepare("DELETE FROM categories WHERE id = ?").run(id);
+  const used = ((await (await getDb()).prepare("SELECT COUNT(*) AS n FROM products WHERE category_id = ?").get(id)) as { n: number }).n;
+  if (used === 0) await (await getDb()).prepare("DELETE FROM categories WHERE id = ?").run(id);
   refresh();
 }
 
@@ -200,7 +200,7 @@ export async function deleteCategoryAction(fd: FormData) {
 
 export async function saveGroupAction(_: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
-  const db = getDb();
+  const db = await getDb();
   const id = Number(fd.get("id")) || null;
   const name = str(fd, "name");
   const min = Math.max(0, Number(fd.get("minSelect")) || 0);
@@ -209,21 +209,21 @@ export async function saveGroupAction(_: FormState, fd: FormData): Promise<FormS
   if (min > max) return { error: "O mínimo não pode ser maior que o máximo." };
   const allowQty = bool(fd, "allowQty") ? 1 : 0;
   const sort = Number(fd.get("sort")) || 0;
-  if (id) db.prepare("UPDATE option_groups SET name=?, min_select=?, max_select=?, allow_qty=?, sort=? WHERE id=?").run(name, min, max, allowQty, sort, id);
-  else db.prepare("INSERT INTO option_groups (name, min_select, max_select, allow_qty, sort) VALUES (?,?,?,?,?)").run(name, min, max, allowQty, sort);
+  if (id) (await db.prepare("UPDATE option_groups SET name=?, min_select=?, max_select=?, allow_qty=?, sort=? WHERE id=?").run(name, min, max, allowQty, sort, id));
+  else (await db.prepare("INSERT INTO option_groups (name, min_select, max_select, allow_qty, sort) VALUES (?,?,?,?,?)").run(name, min, max, allowQty, sort));
   refresh();
   return { ok: true, message: "Grupo salvo." };
 }
 
 export async function deleteGroupAction(fd: FormData) {
   await requireAdmin();
-  getDb().prepare("DELETE FROM option_groups WHERE id = ?").run(Number(fd.get("id")));
+  await (await getDb()).prepare("DELETE FROM option_groups WHERE id = ?").run(Number(fd.get("id")));
   refresh();
 }
 
 export async function saveOptionAction(_: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
-  const db = getDb();
+  const db = await getDb();
   const id = Number(fd.get("id")) || null;
   const groupId = Number(fd.get("groupId"));
   const name = str(fd, "name");
@@ -235,15 +235,15 @@ export async function saveOptionAction(_: FormState, fd: FormData): Promise<Form
   // Sem preço definido a opção não pode ir ao ar.
   if (price == null) available = 0;
   const sort = Number(fd.get("sort")) || 0;
-  if (id) db.prepare("UPDATE options SET name=?, price_cents=?, available=?, sort=? WHERE id=?").run(name, price, available, sort, id);
-  else db.prepare("INSERT INTO options (group_id, name, price_cents, available, sort) VALUES (?,?,?,?,?)").run(groupId, name, price, available, sort);
+  if (id) (await db.prepare("UPDATE options SET name=?, price_cents=?, available=?, sort=? WHERE id=?").run(name, price, available, sort, id));
+  else (await db.prepare("INSERT INTO options (group_id, name, price_cents, available, sort) VALUES (?,?,?,?,?)").run(groupId, name, price, available, sort));
   refresh();
   return { ok: true, message: price == null ? "Salvo. Defina o preço para publicar a opção." : "Opção salva." };
 }
 
 export async function deleteOptionAction(fd: FormData) {
   await requireAdmin();
-  getDb().prepare("DELETE FROM options WHERE id = ?").run(Number(fd.get("id")));
+  await (await getDb()).prepare("DELETE FROM options WHERE id = ?").run(Number(fd.get("id")));
   refresh();
 }
 
@@ -251,22 +251,22 @@ export async function deleteOptionAction(fd: FormData) {
 
 export async function saveZoneAction(_: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
-  const db = getDb();
+  const db = await getDb();
   const id = Number(fd.get("id")) || null;
   const name = str(fd, "name");
   const fee = parseBRL(str(fd, "fee") || "0");
   if (name.length < 2) return { error: "Informe o nome do bairro." };
   if (fee == null) return { error: "Taxa inválida." };
   const active = bool(fd, "active") ? 1 : 0;
-  if (id) db.prepare("UPDATE delivery_zones SET name=?, fee_cents=?, active=? WHERE id=?").run(name, fee, active, id);
-  else db.prepare("INSERT INTO delivery_zones (name, fee_cents, active) VALUES (?,?,?)").run(name, fee, active);
+  if (id) (await db.prepare("UPDATE delivery_zones SET name=?, fee_cents=?, active=? WHERE id=?").run(name, fee, active, id));
+  else (await db.prepare("INSERT INTO delivery_zones (name, fee_cents, active) VALUES (?,?,?)").run(name, fee, active));
   refresh();
   return { ok: true, message: "Bairro salvo." };
 }
 
 export async function deleteZoneAction(fd: FormData) {
   await requireAdmin();
-  getDb().prepare("DELETE FROM delivery_zones WHERE id = ?").run(Number(fd.get("id")));
+  await (await getDb()).prepare("DELETE FROM delivery_zones WHERE id = ?").run(Number(fd.get("id")));
   refresh();
 }
 
@@ -274,11 +274,11 @@ export async function saveDeliverySettingsAction(_: FormState, fd: FormData): Pr
   await requireAdmin();
   const min = parseBRL(str(fd, "minOrder") || "0");
   if (min == null) return { error: "Valor mínimo inválido." };
-  setSettings({
+  (await setSettings({
     min_order_cents: String(min),
     delivery_enabled: bool(fd, "deliveryEnabled") ? "1" : "0",
     pickup_enabled: bool(fd, "pickupEnabled") ? "1" : "0",
-  });
+  }));
   refresh();
   return { ok: true, message: "Configurações de entrega salvas." };
 }
@@ -298,7 +298,7 @@ export async function saveHoursAction(_: FormState, fd: FormData): Promise<FormS
       rows.push({ day, open, close });
     }
   }
-  setSettings({ hours: JSON.stringify(rows) });
+  await setSettings({ hours: JSON.stringify(rows) });
   refresh();
   return { ok: true, message: "Horários salvos." };
 }
@@ -333,7 +333,7 @@ export async function saveStoreAction(_: FormState, fd: FormData): Promise<FormS
   } catch (e) {
     return { error: (e as Error).message };
   }
-  setSettings(values);
+  await setSettings(values);
   refresh();
   return { ok: true, message: "Dados da loja salvos." };
 }
@@ -342,6 +342,6 @@ export async function saveStoreAction(_: FormState, fd: FormData): Promise<FormS
 
 export async function setOrderStatusAction(fd: FormData) {
   await requireAdmin();
-  setOrderStatus(Number(fd.get("id")), str(fd, "status"));
+  await setOrderStatus(Number(fd.get("id")), str(fd, "status"));
   revalidatePath("/admin");
 }

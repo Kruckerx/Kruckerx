@@ -10,14 +10,14 @@ function fmtDate(sqlite: string) {
   return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }).format(d);
 }
 
-export default function OrdersPage() {
-  const orders = listOrders(100);
-  const s = getSettings();
-  const review = listProducts().filter((p) => p.needsReview);
-  const unpricedOptions = listOptionGroups().flatMap((g) => g.options).filter((o) => o.priceCents == null).length;
+export default async function OrdersPage() {
+  const orders = await listOrders(100);
+  const s = await getSettings();
+  const review = (await listProducts()).filter((p) => p.needsReview);
+  const unpricedOptions = (await listOptionGroups()).flatMap((g) => g.options).filter((o) => o.priceCents == null).length;
   const todo: { text: string; href: string }[] = [];
   if (!s.whatsapp) todo.push({ text: "Cadastrar o WhatsApp da loja (sem ele o site não recebe pedidos).", href: "/admin/loja" });
-  if (listZones().length === 0) todo.push({ text: "Cadastrar bairros e taxas de entrega.", href: "/admin/entrega" });
+  if ((await listZones()).length === 0) todo.push({ text: "Cadastrar bairros e taxas de entrega.", href: "/admin/entrega" });
   if (s.hours.length === 0) todo.push({ text: "Definir horários de funcionamento.", href: "/admin/horarios" });
   if (s.paymentMethods.length === 0) todo.push({ text: "Informar as formas de pagamento aceitas.", href: "/admin/loja" });
   if (review.length) todo.push({ text: `${review.length} produtos com descrição, preço ou foto a completar.`, href: "/admin/produtos?filtro=revisar" });

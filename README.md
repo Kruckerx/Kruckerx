@@ -8,7 +8,7 @@ Site e loja online da iFome Premium Burger, hamburgueria artesanal de Itatiba, S
 
 ## Tecnologia
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · GSAP + ScrollTrigger + SplitText · Lenis (rolagem suave só em desktop) · SQLite (better-sqlite3) · sharp (otimização de fotos) · zod.
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · GSAP + ScrollTrigger + SplitText · Lenis (rolagem suave só em desktop) · SQLite via libSQL (arquivo local ou Turso na nuvem) · Vercel Blob (fotos) · sharp (otimização de fotos) · zod.
 
 ```
 src/

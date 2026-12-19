@@ -4,8 +4,8 @@ import { saveHoursAction } from "../../actions";
 import { ActionForm } from "@/components/admin/form";
 import { PageTitle, Panel } from "@/components/admin/fields";
 
-export default function HoursPage() {
-  const s = getSettings();
+export default async function HoursPage() {
+  const s = await getSettings();
   const open = isOpenNow(s.hours);
   return (
     <>

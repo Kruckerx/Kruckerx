@@ -8,8 +8,8 @@ import { AddedToast } from "@/components/site/toast";
 
 export const dynamic = "force-dynamic";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  const { menu, settings } = loadPublicData();
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const { menu, settings } = await loadPublicData();
   return (
     <StoreProvider menu={menu} settings={settings}>
       <SmoothScroll />

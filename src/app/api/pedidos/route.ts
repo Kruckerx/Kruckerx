@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   } catch {
     return NextResponse.json({ ok: false, error: "Pedido inválido." }, { status: 400 });
   }
-  const result = createOrder(body);
+  const result = await createOrder(body);
   if (!result.ok) return NextResponse.json(result, { status: 422 });
   return NextResponse.json(result, { status: 201 });
 }

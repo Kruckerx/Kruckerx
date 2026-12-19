@@ -31,9 +31,9 @@ function CategoryFields({ c }: { c?: { id: number; name: string; section: string
   );
 }
 
-export default function CategoriesPage() {
-  const cats = listCategories();
-  const products = listProducts();
+export default async function CategoriesPage() {
+  const cats = await listCategories();
+  const products = await listProducts();
   return (
     <>
       <PageTitle sub="Organize o cardápio. Categorias com produtos não podem ser excluídas.">Categorias</PageTitle>

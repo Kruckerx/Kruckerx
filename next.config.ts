@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["better-sqlite3", "sharp"],
+  serverExternalPackages: ["@libsql/client", "libsql", "sharp"],
   poweredByHeader: false,
   experimental: { serverActions: { bodySizeLimit: "10mb" } },
 };

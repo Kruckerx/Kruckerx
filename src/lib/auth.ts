@@ -31,7 +31,7 @@ export function createSessionValue(adminId: number, now = Date.now()) {
   return `${payload}.${sign(payload)}`;
 }
 
-export function readSessionValue(value: string | undefined, now = Date.now()): number | null {
+export async function readSessionValue(value: string | undefined, now = Date.now()): Promise<number | null> {
   if (!value) return null;
   const parts = value.split(".");
   if (parts.length !== 3) return null;
@@ -42,7 +42,7 @@ export function readSessionValue(value: string | undefined, now = Date.now()): n
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
   if (Number(exp) < now) return null;
   const adminId = Number(id);
-  const exists = getDb().prepare("SELECT id FROM admins WHERE id = ?").get(adminId);
+  const exists = await (await getDb()).prepare("SELECT id FROM admins WHERE id = ?").get(adminId);
   return exists ? adminId : null;
 }
 
@@ -55,7 +55,7 @@ export async function login(email: string, password: string): Promise<{ ok: bool
   if (a && a.count >= 5 && a.until > Date.now()) {
     return { ok: false, error: "Muitas tentativas. Aguarde 10 minutos e tente de novo." };
   }
-  const row = getDb().prepare("SELECT id, password_hash FROM admins WHERE email = ?").get(key) as
+  const row = (await (await getDb()).prepare("SELECT id, password_hash FROM admins WHERE email = ?").get(key)) as
     | { id: number; password_hash: string }
     | undefined;
   if (!row || !verifyPassword(password, row.password_hash)) {
@@ -93,6 +93,6 @@ export async function requireAdmin(): Promise<number> {
   return id;
 }
 
-export function adminCount(): number {
-  return (getDb().prepare("SELECT COUNT(*) AS n FROM admins").get() as { n: number }).n;
+export async function adminCount(): Promise<number> {
+  return ((await (await getDb()).prepare("SELECT COUNT(*) AS n FROM admins").get()) as { n: number }).n;
 }

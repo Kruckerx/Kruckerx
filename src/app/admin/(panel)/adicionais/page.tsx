@@ -4,9 +4,9 @@ import { deleteGroupAction, deleteOptionAction, saveGroupAction, saveOptionActio
 import { ActionForm, ConfirmButton } from "@/components/admin/form";
 import { Check, Field, PageTitle, Panel } from "@/components/admin/fields";
 
-export default function OptionsPage() {
-  const groups = listOptionGroups();
-  const products = listProducts();
+export default async function OptionsPage() {
+  const groups = await listOptionGroups();
+  const products = await listProducts();
   return (
     <>
       <PageTitle sub="Pães, carnes, queijos, complementos, molhos e batatas. Uma opção só aparece no site depois de ter preço (use 0,00 para sem custo). Vincule os grupos aos produtos na tela de cada produto.">
