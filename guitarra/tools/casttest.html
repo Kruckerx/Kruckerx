@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><style>
+@font-face{font-family:Fredoka;src:url(assets/fonts/fredoka-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;background:#000}</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="assets/cartoon.js"></script><script src="assets/town.js"></script><script src="assets/props.js"></script><script src="assets/cast.js"></script><script src="assets/song.js"></script>
+<script>
+const C=Cartoon,T=C.Town,svg=document.getElementById('sv'); T.defs(svg);
+C.el('rect',{x:0,y:0,width:1080,height:1920,fill:'#f3e3c8'},svg);
+const names=['gabriel','ze','violeiro','vovo','menina','jovem','senhor','adolescente','mecanico'];
+const chars=names.map((n,i)=>{const R=C.makeChar(svg,CAST[n]); C.attachGuitar(R,GUITARS[i%8]); return R;});
+const crowd=CAST.crowd.map((s,i)=>C.makeChar(svg,s));
+window.frame=function(t){
+  chars.forEach((R,i)=>{ const st=Song.stateAt(t); const p=C.guitarPose(R,{mode:'play',song:st,raise:i===0?1:(i===1?0.5:1)});
+    R.set(Object.assign({x:150+(i%3)*390,y:560+Math.floor(i/3)*560,scale:0.8,blink:0,turn:0.1,mouth:'smile'},p)); });
+  crowd.forEach((R,i)=>R.set({x:-200,y:-200}));
+};
+window.frame(0.62);
+</script></body></html>

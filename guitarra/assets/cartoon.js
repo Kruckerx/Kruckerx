@@ -56,19 +56,26 @@
   C.limbPath = limbPath;
 
   // 2-bone IK in 2D (angles in degrees, 0 = pointing down +y). Returns {a1, a2} where a2 is relative.
+  // 2-bone IK in 2D. Angle convention: 0 = pointing down (+y); svg rotate(deg). Returns {a1, a2(relative)}.
   C.ik = function (sx, sy, tx, ty, l1, l2, bend) {
     let dx = tx - sx, dy = ty - sy; let d = Math.hypot(dx, dy);
     const md = (l1 + l2) * 0.999; if (d > md) { dx *= md / d; dy *= md / d; d = md; }
-    const base = Math.atan2(dx, dy); // angle from +y toward +x
-    const cosA = C.clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1);
-    const A = Math.acos(cosA);
-    const cosB = C.clamp((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2), -1, 1);
-    const B = Math.PI - Math.acos(cosB);
-    const s = bend || 1;
-    // svg rotate(+) is clockwise; our angle measured from +y toward +x means rotate(-deg)
-    return { a1: -(base + s * A) * 180 / Math.PI, a2: (s * B) * 180 / Math.PI };
+    const mn = Math.abs(l1 - l2) + 1; if (d < mn) { dx *= mn / d; dy *= mn / d; d = mn; }
+    const base = Math.atan2(dx, dy);
+    const A = Math.acos(C.clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+    const phi1 = base + (bend || 1) * A;
+    const ex = sx + l1 * Math.sin(phi1), ey = sy + l1 * Math.cos(phi1);
+    const phi2 = Math.atan2(sx + dx - ex, sy + dy - ey);
+    const deg = 180 / Math.PI;
+    return { a1: -phi1 * deg, a2: -(phi2 - phi1) * deg };
   };
-
+  // IK choosing the elbow that hangs lower (natural for arms); prefer outward when nearly level
+  C.ikDown = function (sx, sy, tx, ty, l1, l2, out) {
+    const a = C.ik(sx, sy, tx, ty, l1, l2, 1), b = C.ik(sx, sy, tx, ty, l1, l2, -1);
+    const ey = s => sy + l1 * Math.cos(-s.a1 * Math.PI / 180), ex = s => sx + l1 * Math.sin(-s.a1 * Math.PI / 180);
+    const score = s => ey(s) + (out ? out * (ex(s) - sx) * 0.6 : 0);
+    return score(a) >= score(b) ? a : b;
+  };
   // ---------- CHARACTER ----------
   // spec: see SPEC in compositions. Coordinates: feet at (0,0), up is -y. Total ~ 560 tall at scale 1.
   C.makeChar = function (parent, spec) {
@@ -383,7 +390,7 @@
       E.lid.setAttribute('y', -E.er * 3 + E.er * 2 * lidK * 1.0 + (lidK > 0.98 ? E.er : 0) - (wide ? E.er * 0.1 * wide : 0));
       E.lidLine.setAttribute('opacity', blink > 0.9 ? 1 : 0);
       E.lowLid.setAttribute('y', E.er - squint * E.er * 0.5);
-      if (st.empty) { E.iris.setAttribute('fill', '#2a2a2e'); E.pupil.setAttribute('fill', '#000'); } else { E.iris.setAttribute('fill', S.iris); E.pupil.setAttribute('fill', '#16100d'); }
+      if (st.empty) { E.iris.setAttribute('fill', '#dfe3e6'); E.pupil.setAttribute('fill', '#c3c9cd'); } else { E.iris.setAttribute('fill', S.iris); E.pupil.setAttribute('fill', '#16100d'); }
     });
     // brows: raise (+) worry (inner up) angry (-)
     const raise = st.browRaise || 0, worry = st.browWorry || 0, angry = st.browAngry || 0;

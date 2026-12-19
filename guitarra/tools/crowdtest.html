@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><style>html,body{margin:0;background:#000}</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="assets/cartoon.js"></script><script src="assets/town.js"></script><script src="assets/props.js"></script><script src="assets/cast.js"></script>
+<script>
+const C=Cartoon,T=C.Town,svg=document.getElementById('sv'); T.defs(svg);
+C.el('rect',{x:0,y:0,width:1080,height:1920,fill:'#f3e3c8'},svg);
+const crowd=CAST.crowd.map((s,i)=>C.makeChar(svg,s));
+window.frame=function(t){ crowd.forEach((R,i)=>R.set({x:110+(i%6)*172,y:420+Math.floor(i/6)*470,scale:0.62,turn:0,mouth:'smile'})); };
+window.frame(0);
+</script></body></html>
