@@ -28,6 +28,7 @@ export function loadPublicData(): { menu: ClientMenu; settings: PublicSettings }
       zones: listZones().filter((z) => z.active).map((z) => ({ id: z.id, name: z.name, feeCents: z.feeCents })),
       heroImage: s.heroImage,
       specialImage: s.specialImage,
+      deliveryEta: s.deliveryEta,
     },
   };
 }

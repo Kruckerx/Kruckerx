@@ -17,6 +17,13 @@ export default function Home() {
       <Combos />
       <CheddarPool />
       <Builder />
+      <Originals
+        id="acompanhamentos"
+        categories={["batatas", "bebidas"]}
+        title={["Batata", "e bebida"]}
+        lede="Acompanhamentos e refrigerantes para fechar o pedido."
+        tone="bg-coal"
+      />
       <Footer />
     </>
   );

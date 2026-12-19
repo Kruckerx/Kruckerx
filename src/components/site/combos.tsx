@@ -3,15 +3,16 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "./motion";
 import { useStore } from "./store";
-import { OrderButtons } from "./order-buttons";
+import { OrderButtons, priceLabel } from "./order-buttons";
+import { ProductVisual } from "./product-visual";
 import { formatBRL } from "@/lib/money";
 
 export function Combos() {
-  const { menu } = useStore();
+  const { menu, groups } = useStore();
   const root = useRef<HTMLElement>(null);
   const combos = menu.products.filter((p) => p.categorySlug === "combos");
   const build = combos.find((p) => p.slug === "monte-seu-combo");
-  const others = combos.filter((p) => p !== build);
+  const others = combos.filter((p) => p !== build).sort((a, b) => Number(b.available) - Number(a.available));
 
   useGSAP(
     () => {
@@ -34,7 +35,7 @@ export function Combos() {
 
   return (
     <section ref={root} id="combos" className="relative bg-cream text-coal" aria-labelledby="combos-title">
-      <div className="mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-36">
+      <div className="mx-auto max-w-[1600px] px-5 py-16 md:px-10 md:py-28">
         <h2 id="combos-title" className="display text-[clamp(4rem,12vw,11rem)] uppercase">
           Combos
         </h2>
@@ -58,7 +59,8 @@ export function Combos() {
                   {build.description || "Escolha cada item. O valor é a soma dos itens escolhidos."}
                 </p>
               </div>
-              <div className="[&_.btn-ghost]:border-coal/30 [&_.btn-ghost]:text-coal [&_.text-cream\/50]:text-coal/60">
+              <div className="flex flex-wrap items-center gap-5 [&_.btn-ghost]:border-coal/30 [&_.btn-ghost]:text-coal [&_.text-cream\/50]:text-coal/60">
+                {priceLabel(build, { groups, menu }) && <span className="tnum display-wide text-xl">{priceLabel(build, { groups, menu })}</span>}
                 <OrderButtons product={build} />
               </div>
             </div>
@@ -66,26 +68,41 @@ export function Combos() {
         )}
 
         {others.length > 0 && (
-          <ul className="mt-20 grid gap-px overflow-hidden rounded-[28px] bg-coal/15 md:mt-28 md:grid-cols-3">
-            {others.map((p) => (
-              <li key={p.id} className="flex min-h-[280px] flex-col justify-between gap-10 bg-cream p-7 md:p-9">
-                <div>
-                  <h3 className="display text-[clamp(2.4rem,4vw,3.6rem)] uppercase leading-[0.9]">{p.name}</h3>
-                  {p.description && <p className="mt-4 max-w-[34ch] text-coal/75">{p.description}</p>}
-                  {p.comboSlots.length > 0 && (
-                    <p className="mt-4 text-coal/75">{p.comboSlots.map((s) => s.label).join(" + ")}</p>
-                  )}
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-4 [&_.btn-ghost]:border-coal/30 [&_.btn-ghost]:text-coal [&_.text-cream\/50]:text-coal/60">
-                  {p.priceCents != null ? (
-                    <span className="tnum display-wide text-2xl">{formatBRL(p.priceCents)}</span>
-                  ) : (
-                    <span />
-                  )}
-                  <OrderButtons product={p} compact />
-                </div>
-              </li>
-            ))}
+          <ul className="mt-14 grid gap-5 md:mt-20 md:grid-cols-2 xl:grid-cols-4">
+            {others.map((p) => {
+              const picks = p.groupIds.flatMap((g) => groups.get(g)?.options ?? []);
+              const price = priceLabel(p, { groups, menu });
+              return (
+                <li key={p.id} className={`flex flex-col overflow-hidden rounded-[28px] bg-coal text-cream ${p.available ? "" : "opacity-60"}`}>
+                  <ProductVisual product={p} className="aspect-[4/3] w-full" sizes="(max-width: 768px) 92vw, 25vw" />
+                  <div className="flex flex-1 flex-col gap-5 p-6">
+                    <div>
+                      <h3 className="display text-[clamp(1.9rem,3vw,2.6rem)] uppercase leading-[0.92]">{p.name}</h3>
+                      {p.description && (
+                        <p className="mt-3 text-[0.95rem] leading-relaxed text-cream/70">
+                          <span className="text-cream">O que vem: </span>
+                          {p.description}
+                        </p>
+                      )}
+                      {picks.length > 0 && (
+                        <ul className="mt-3 space-y-1 text-sm text-cream/70">
+                          {picks.map((o) => (
+                            <li key={o.id} className="flex justify-between gap-3 border-b border-white/10 pb-1">
+                              <span>{o.name}</span>
+                              <span className="tnum">{formatBRL(o.priceCents ?? 0)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+                      {price ? <span className="tnum display-wide text-xl">{price}</span> : <span />}
+                      <OrderButtons product={p} compact />
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

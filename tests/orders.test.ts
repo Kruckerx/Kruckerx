@@ -36,14 +36,30 @@ test("seed traz os preços do briefing", () => {
   assert.equal(price("golden-egg"), 3099);
   assert.equal(price("smash-burger-original"), 2499);
   assert.equal(price("x-gourmet-duplo"), 4399);
-  // nada inventado: combos e piscina sem preço
-  assert.equal(price("ifome-case-one"), null);
-  assert.equal(price("piscina-de-cheddar-na-barca"), null);
+  assert.equal(price("ifome-case-one"), 4799);
+  assert.equal(price("ifome-case-duo"), 6899);
+  assert.equal(price("mini-barca"), 5990);
+  assert.equal(price("barca"), 7990);
+  assert.equal(price("navio"), 10550);
+  assert.equal(price("batatas-palito"), 1700);
+  assert.equal(price("coca-cola-zero-lata"), 780);
+  // esgotados entram indisponíveis
+  assert.equal(p.find((x) => x.slug === "chicken-melt")?.available, false);
+  assert.equal(p.find((x) => x.slug === "pack-one")?.available, false);
 });
 
-test("adicionais sem preço ficam fora do cardápio público", () => {
-  const menu = getPublicMenu();
-  assert.equal(menu.groups.flatMap((g) => g.options).length, 0);
+test("cada item está na categoria certa", () => {
+  const p = listProducts();
+  const cat = (slug: string) => p.find((x) => x.slug === slug)?.categorySlug;
+  assert.equal(cat("flamor"), "new-burgers");
+  assert.equal(cat("cheese-crispy"), "originals");
+  assert.equal(cat("combo-dois-burgers"), "combos");
+  assert.equal(cat("navio"), "piscina-de-cheddar");
+  assert.equal(cat("monte-sua-batata"), "monte-o-seu");
+  assert.equal(cat("batatas-palito"), "batatas");
+  assert.equal(cat("fanta-laranja-lata"), "bebidas");
+  // personalizações não viram produtos
+  assert.equal(p.some((x) => x.name === "Bacon picado"), false);
 });
 
 test("pedido sem WhatsApp configurado é recusado", () => {
@@ -53,13 +69,13 @@ test("pedido sem WhatsApp configurado é recusado", () => {
 
 test("pedido de retirada é registrado com total recalculado no servidor", () => {
   ready();
-  const r = createOrder({ ...base, items: [{ productId: pid("flamor"), qty: 2, removed: ["Picles"] }] });
+  const r = createOrder({ ...base, items: [{ productId: pid("flamor"), qty: 2, removed: ["Picles crocante"] }] });
   assert.equal(r.ok, true);
   if (!r.ok) return;
   assert.equal(r.totalCents, 5598);
   assert.match(r.whatsappUrl, /^https:\/\/wa\.me\/5511900000000\?text=/);
   const saved = getOrderByToken(r.code, r.token)!;
-  assert.equal(saved.items[0].details[0], "Sem picles");
+  assert.equal(saved.items[0].details[0], "Sem picles crocante");
   assert.equal(getOrderByToken(r.code, "token-errado"), null);
 });
 
@@ -75,7 +91,7 @@ test("entrega soma taxa do bairro e exige endereço", () => {
 
 test("produto sem preço, indisponível ou ingrediente falso não passam", () => {
   ready();
-  assert.equal(createOrder({ ...base, items: [{ productId: pid("ifome-case-one"), qty: 1 }] }).ok, false);
+  assert.equal(createOrder({ ...base, items: [{ productId: pid("chicken-melt"), qty: 1 }] }).ok, false);
   getDb().prepare("UPDATE products SET available = 0 WHERE slug = 'golden-egg'").run();
   assert.equal(createOrder({ ...base, items: [{ productId: pid("golden-egg"), qty: 1 }] }).ok, false);
   assert.equal(createOrder({ ...base, items: [{ productId: pid("flamor"), qty: 1, removed: ["Caviar"] }] }).ok, false);
@@ -100,46 +116,71 @@ test("loja fechada recusa pedidos", () => {
   assert.equal(createOrder({ ...base, items: [{ productId: pid("flamor"), qty: 1 }] }, sat19).ok, true);
 });
 
-test("monte seu burger soma adicionais publicados e respeita mínimos", () => {
+const opt = (group: string, name: string) =>
+  (getDb().prepare("SELECT o.id FROM options o JOIN option_groups g ON g.id = o.group_id WHERE g.name = ? AND o.name = ?").get(group, name) as { id: number }).id;
+
+test("monte seu burger: base + adicionais, respeitando obrigatórios", () => {
   ready();
-  const db = getDb();
-  db.prepare("UPDATE options SET price_cents = 300, available = 1 WHERE name = 'Brioche'").run();
-  db.prepare("UPDATE options SET price_cents = 1500, available = 1 WHERE name = 'Burger artesanal 150 g'").run();
-  db.prepare("UPDATE options SET price_cents = 400, available = 1 WHERE name = 'Cheddar'").run();
-  const opt = (n: string) => (db.prepare("SELECT id FROM options WHERE name = ?").get(n) as { id: number }).id;
   const build = pid("monte-seu-burger");
-  const missingBread = createOrder({ ...base, items: [{ productId: build, qty: 1, options: [{ id: opt("Burger artesanal 150 g"), qty: 1 }] }] });
+  const pao = opt("Pães", "Pão de Brioche pincelado");
+  const carne = opt("Burgers", "Burger artesanal 180g");
+  const cheddar = opt("Queijos", "Queijo cheddar");
+  const bacon = opt("Complementos", "Bacon picado");
+  const sache = opt("Sachês", "Ketchup e maionese");
+  const missingBread = createOrder({ ...base, items: [{ productId: build, qty: 1, options: [{ id: carne, qty: 1 }, { id: sache, qty: 1 }] }] });
   assert.equal(missingBread.ok, false);
   const r = createOrder({
     ...base,
-    items: [{ productId: build, qty: 1, options: [{ id: opt("Brioche"), qty: 1 }, { id: opt("Burger artesanal 150 g"), qty: 2 }, { id: opt("Cheddar"), qty: 1 }] }],
+    items: [{ productId: build, qty: 2, options: [{ id: pao, qty: 1 }, { id: carne, qty: 2 }, { id: cheddar, qty: 1 }, { id: bacon, qty: 1 }, { id: sache, qty: 1 }] }],
   });
   assert.equal(r.ok, true);
-  if (r.ok) assert.equal(r.totalCents, 300 + 3000 + 400);
-  // Opção não publicada (sem preço) é recusada
-  const bacon = opt("Bacon");
-  assert.equal(createOrder({ ...base, items: [{ productId: build, qty: 1, options: [{ id: opt("Brioche"), qty: 1 }, { id: opt("Burger artesanal 150 g"), qty: 1 }, { id: bacon, qty: 1 }] }] }).ok, false);
+  if (r.ok) assert.equal(r.totalCents, 2 * (2150 + 600 + 2 * 1200 + 400 + 500));
+  // opção de outro produto é recusada
+  assert.equal(createOrder({ ...base, items: [{ productId: build, qty: 1, options: [{ id: pao, qty: 1 }, { id: carne, qty: 1 }, { id: sache, qty: 1 }, { id: opt("Molhos à parte", "Molho rosé"), qty: 1 }] }] }).ok, false);
+});
+
+test("monte sua batata: base + ingredientes, máximo de 2", () => {
+  ready();
+  const batata = pid("monte-sua-batata");
+  const palito = opt("Palito de dente", "Com certeza");
+  const ok = createOrder({ ...base, items: [{ productId: batata, qty: 1, options: [{ id: palito, qty: 1 }, { id: opt("Ingredientes", "Cheddar"), qty: 1 }, { id: opt("Ingredientes", "Bacon picado"), qty: 1 }, { id: opt("Molhos à parte", "Maionese verde"), qty: 2 }] }] });
+  assert.equal(ok.ok, true);
+  if (ok.ok) assert.equal(ok.totalCents, 2750 + 499 + 399 + 2 * 350);
+  const tooMany = createOrder({ ...base, items: [{ productId: batata, qty: 1, options: [{ id: palito, qty: 1 }, { id: opt("Ingredientes", "Cheddar"), qty: 1 }, { id: opt("Ingredientes", "Bacon picado"), qty: 1 }, { id: opt("Ingredientes", "Mussarela"), qty: 1 }] }] });
+  assert.equal(tooMany.ok, false);
+});
+
+test("combos: preço fixo e combo de 2 burgers", () => {
+  ready();
+  const one = createOrder({ ...base, items: [{ productId: pid("ifome-case-one"), qty: 1 }] });
+  assert.equal(one.ok, true);
+  if (one.ok) assert.equal(one.totalCents, 4799);
+  const c2 = pid("combo-dois-burgers");
+  const r = createOrder({ ...base, items: [{ productId: c2, qty: 1, options: [{ id: opt("Escolha 2 burgers", "Flamor"), qty: 1 }, { id: opt("Escolha 2 burgers", "Golden Egg"), qty: 1 }] }] });
+  assert.equal(r.ok, true);
+  if (r.ok) assert.equal(r.totalCents, 2650 + 2999);
+  const one1 = createOrder({ ...base, items: [{ productId: c2, qty: 1, options: [{ id: opt("Escolha 2 burgers", "Flamor"), qty: 1 }] }] });
+  assert.equal(one1.ok, false);
 });
 
 test("monte seu combo soma os itens escolhidos", () => {
   ready();
-  const db = getDb();
-  const batatas = (db.prepare("SELECT id FROM categories WHERE slug = 'batatas'").get() as { id: number }).id;
-  const bebidas = (db.prepare("SELECT id FROM categories WHERE slug = 'bebidas'").get() as { id: number }).id;
-  db.prepare("INSERT INTO products (category_id, slug, name, price_cents) VALUES (?, 'batata-teste', 'Batata teste', 1000)").run(batatas);
-  db.prepare("INSERT INTO products (category_id, slug, name, price_cents) VALUES (?, 'refri-teste', 'Refri teste', 600)").run(bebidas);
   const r = createOrder({
     ...base,
-    items: [{ productId: pid("monte-seu-combo"), qty: 1, comboPicks: [{ slot: 0, productId: pid("flamor") }, { slot: 1, productId: pid("batata-teste") }, { slot: 2, productId: pid("refri-teste") }] }],
+    items: [{ productId: pid("monte-seu-combo"), qty: 1, comboPicks: [{ slot: 0, productId: pid("flamor") }, { slot: 1, productId: pid("batatas-palito") }, { slot: 2, productId: pid("coca-cola-lata") }] }],
   });
   assert.equal(r.ok, true);
-  if (r.ok) assert.equal(r.totalCents, 2799 + 1000 + 600);
-  // item em slot errado
+  if (r.ok) assert.equal(r.totalCents, 2799 + 1700 + 800);
   const bad = createOrder({
     ...base,
-    items: [{ productId: pid("monte-seu-combo"), qty: 1, comboPicks: [{ slot: 0, productId: pid("refri-teste") }, { slot: 1, productId: pid("batata-teste") }, { slot: 2, productId: pid("refri-teste") }] }],
+    items: [{ productId: pid("monte-seu-combo"), qty: 1, comboPicks: [{ slot: 0, productId: pid("coca-cola-lata") }, { slot: 1, productId: pid("batatas-palito") }, { slot: 2, productId: pid("coca-cola-lata") }] }],
   });
   assert.equal(bad.ok, false);
+});
+
+test("pedido abaixo do mínimo de R$26 é recusado", () => {
+  ready();
+  assert.equal(createOrder({ ...base, items: [{ productId: pid("fanta-laranja-lata"), qty: 1 }] }).ok, false);
 });
 
 test("horários atravessando a meia-noite", () => {

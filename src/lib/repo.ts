@@ -60,6 +60,7 @@ export type StoreSettings = {
   hours: HoursRow[];
   heroImage: string;
   specialImage: string;
+  deliveryEta: string;
 };
 
 type ProductRow = {
@@ -184,6 +185,7 @@ export function getSettings(): StoreSettings {
     hours: safeJson<HoursRow[]>(s.hours, []),
     heroImage: s.hero_image,
     specialImage: s.special_image,
+    deliveryEta: s.delivery_eta ?? "",
   };
 }
 

@@ -20,6 +20,7 @@ export type PublicSettings = {
   zones: { id: number; name: string; feeCents: number }[];
   heroImage: string;
   specialImage: string;
+  deliveryEta: string;
 };
 
 export type ClientMenu = {

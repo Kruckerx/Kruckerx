@@ -67,7 +67,7 @@ export function ProductSheet() {
       >
         <div className="flex-1 overflow-y-auto overscroll-contain">
           <div className="relative">
-            <ProductVisual product={product} className="aspect-[4/3] w-full bg-coal" sizes="560px" />
+            <ProductVisual product={product} className={`${product.imageUrl ? "aspect-[4/3]" : "aspect-[16/7]"} w-full bg-coal`} sizes="560px" />
             <button
               type="button"
               onClick={closeProduct}

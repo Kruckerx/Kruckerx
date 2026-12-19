@@ -2,6 +2,7 @@
 
 import type { Product } from "@/lib/repo";
 import { useStore } from "./store";
+import { formatBRL } from "@/lib/money";
 
 export function hasCustomization(p: Product, groups: ReturnType<typeof useStore>["groups"]) {
   return (
@@ -11,13 +12,32 @@ export function hasCustomization(p: Product, groups: ReturnType<typeof useStore>
   );
 }
 
+/** Preço exibido: fixo, ou "a partir de" (base + escolhas obrigatórias mais baratas) para produtos montados. */
+export function priceLabel(p: Product, store: Pick<ReturnType<typeof useStore>, "groups" | "menu">): string | null {
+  if (p.pricingMode !== "sum") return p.priceCents != null ? formatBRL(p.priceCents) : null;
+  let min = p.priceCents ?? 0;
+  for (const gid of p.groupIds) {
+    const g = store.groups.get(gid);
+    if (!g || g.minSelect === 0 || g.options.length === 0) continue;
+    const prices = g.options.map((o) => o.priceCents ?? 0).sort((a, b) => a - b);
+    min += g.allowQty ? prices[0] * g.minSelect : prices.slice(0, g.minSelect).reduce((a, b) => a + b, 0);
+  }
+  for (const slot of p.comboSlots) {
+    const prices = store.menu.products
+      .filter((x) => slot.categories.includes(x.categorySlug) && x.available && x.priceCents != null)
+      .map((x) => x.priceCents!);
+    if (prices.length) min += Math.min(...prices);
+  }
+  return min > 0 ? `a partir de ${formatBRL(min)}` : null;
+}
+
 export function OrderButtons({ product, compact = false }: { product: Product; compact?: boolean }) {
   const { canOrder, add, openProduct, askLink, groups, settings } = useStore();
   const orderable = canOrder(product);
 
   if (!orderable) {
     const link = askLink(product.name);
-    if (!product.available) return <span className="text-sm text-cream/50">Indisponível hoje</span>;
+    if (!product.available) return <span className="rounded-full border border-current/30 px-3 py-1 text-sm opacity-60">Esgotado</span>;
     if (link && product.priceCents == null)
       return (
         <a href={link} target="_blank" rel="noopener noreferrer" className={`btn btn-ghost ${compact ? "min-h-10 px-4 text-sm" : ""}`}>

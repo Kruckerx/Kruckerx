@@ -2,7 +2,7 @@ import Database from "better-sqlite3";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { seedCategories, seedGroups, seedProducts } from "./seed-data.ts";
+import { MENU_VERSION, seedCategories, seedGroups, seedProducts, seedSettings } from "./seed-data.ts";
 import { hashPassword } from "./password.ts";
 
 const SCHEMA = `
@@ -110,6 +110,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   hours: JSON.stringify([]),
   hero_image: "",
   special_image: "",
+  delivery_eta: "",
 };
 
 function seed(db: Database.Database) {
@@ -127,7 +128,7 @@ function seed(db: Database.Database) {
       p.slug,
       p.name,
       p.description,
-      JSON.stringify(p.ingredients),
+      JSON.stringify(p.ingredients ?? []),
       p.priceCents,
       p.kind ?? "item",
       p.pricingMode ?? "fixed",
@@ -140,14 +141,13 @@ function seed(db: Database.Database) {
   );
 
   const insGroup = db.prepare("INSERT INTO option_groups (name, min_select, max_select, allow_qty, sort) VALUES (?, ?, ?, ?, ?)");
-  // Preço desconhecido → price_cents NULL e indisponível até o proprietário definir.
-  const insOpt = db.prepare("INSERT INTO options (group_id, name, price_cents, available, sort) VALUES (?, ?, NULL, 0, ?)");
+  const insOpt = db.prepare("INSERT INTO options (group_id, name, price_cents, available, sort) VALUES (?, ?, ?, 1, ?)");
   const link = db.prepare(
     "INSERT OR IGNORE INTO product_option_groups (product_id, group_id) SELECT id, ? FROM products WHERE slug = ?"
   );
   seedGroups.forEach((g, gi) => {
     const gid = Number(insGroup.run(g.name, g.minSelect, g.maxSelect, g.allowQty ? 1 : 0, gi).lastInsertRowid);
-    g.options.forEach((o, oi) => insOpt.run(gid, o, oi));
+    g.options.forEach(([name, cents], oi) => insOpt.run(gid, name, cents, oi));
     g.attachTo.forEach((slug) => link.run(gid, slug));
   });
 }
@@ -176,9 +176,18 @@ export function openDatabase(file: string): Database.Database {
   db.pragma("journal_mode = WAL");
   db.pragma("foreign_keys = ON");
   db.exec(SCHEMA);
-  const empty = (db.prepare("SELECT COUNT(*) AS n FROM categories").get() as { n: number }).n === 0;
-  if (empty) db.transaction(() => seed(db))();
   ensureSettings(db);
+  // Cardápio versionado: ao mudar MENU_VERSION o cardápio é recarregado (pedidos e configurações são preservados).
+  const version = (db.prepare("SELECT value FROM settings WHERE key = 'menu_version'").get() as { value: string } | undefined)?.value;
+  if (version !== MENU_VERSION) {
+    db.transaction(() => {
+      db.exec("DELETE FROM product_option_groups; DELETE FROM options; DELETE FROM option_groups; DELETE FROM products; DELETE FROM categories;");
+      seed(db);
+      const up = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value");
+      for (const [k, v] of Object.entries(seedSettings)) up.run(k, v);
+      up.run("menu_version", MENU_VERSION);
+    })();
+  }
   ensureAdmin(db);
   return db;
 }

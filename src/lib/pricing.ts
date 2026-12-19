@@ -113,7 +113,7 @@ export function priceLine(
     if (n < g.minSelect) {
       return {
         ok: false,
-        error: selectable === 0 ? `${product.name} ainda não está disponível para pedido.` : `Escolha ${g.name.toLowerCase()} em ${product.name}.`,
+        error: selectable === 0 ? `${product.name} ainda não está disponível para pedido.` : `Complete "${g.name}" em ${product.name}.`,
       };
     }
     if (n > g.maxSelect) return { ok: false, error: `Máximo de ${g.maxSelect} em ${g.name}.` };

@@ -55,23 +55,20 @@ O painel mostra esta lista em **Pedidos → Para publicar o site** até que tudo
 
 ## Informações a confirmar com o proprietário
 
-Nada abaixo foi inventado: o site exibe "Valor em breve" ou oculta o item até o dado ser preenchido no painel.
+O cardápio completo (preços, descrições, combos, piscina, monte seu burger/batata, batatas e bebidas) foi cadastrado a partir do cardápio oficial na Brendi. Ao mudar `MENU_VERSION` em `src/lib/seed-data.ts`, o cardápio é recarregado no próximo início (pedidos e configurações da loja são preservados). Depois disso, tudo é editável no painel.
 
 | Item | Situação |
 | --- | --- |
-| Descrições dos iFome Originals | Nomes e preços cadastrados; descrições a copiar do cardápio oficial |
-| iFome Case One e Case Duo | Composição e preço não informados |
-| Combo de dois burgers | Preço não informado (escolha dos dois burgers já funciona) |
-| Monte seu combo | Funciona somando os itens, mas faltam batatas e refrigerantes no cardápio. Existe desconto de combo? |
-| Piscina de Cheddar na Barca | Descrição, conteúdo e preço não informados |
-| Adicionais (pão, carne, queijos, complementos, molhos) | Nomes cadastrados a partir dos ingredientes do cardápio; **preços da plataforma oficial pendentes** (opções sem preço ficam ocultas) |
-| Opções de batata | Não informadas |
+| WhatsApp, formas de pagamento, bairros e taxas, horários, Instagram | Não informados: cadastrar no painel (sem WhatsApp o site não aceita pedidos) |
+| Monte seu Combo | Cardápio diz "a partir de R$ 41,50", mas a soma dos itens mais baratos dá R$ 46,99. Confirmar a regra/desconto |
+| New Burgers com "a partir de" | Variações de preço não foram informadas; cadastrado o preço base |
+| Itens em falta (Chicken Melt, Salad Crunch, Smash Egg, Jalapeño Smash, Cheese Crispy, Pack One) | Cadastrados como esgotados; reativar no painel quando voltarem |
 | Fotografias oficiais | Pendentes (veja abaixo) |
 
 ## Fotografia
 
-Não há fotos reais da iFome no projeto, e as fotos de banco de imagens não representam os produtos de verdade. Por isso o site usa **ilustrações vetoriais em camadas, sinalizadas como provisórias**. Cada produto tem a sua, gerada a partir dos ingredientes do cardápio, e são elas que permitem a animação do burger se abrindo e o montador ao vivo.
+Não há fotos reais da iFome no projeto. Cada produto sem foto mostra um **espaço reservado com o nome do produto e "Foto oficial pendente"**. Só a animação do hero, a prévia do Monte seu Burger e a barca usam ilustração, sempre sinalizada como ilustração.
 
-Ao enviar a foto de um produto pelo painel, ela substitui a ilustração automaticamente (otimizada em WebP de 1600 px e 640 px). As fotos do hero e da Piscina de Cheddar ficam em **Painel → Loja**.
+Ao enviar a foto de um produto pelo painel, ela ocupa o espaço automaticamente (otimizada em WebP de 1600 px e 640 px). As fotos do hero e da Piscina de Cheddar ficam em **Painel → Loja**.
 
 Para a sessão de fotos: fundo escuro, luz lateral dramática, close-ups do queijo derretido e do bacon. O hero funciona melhor com o burger recortado (PNG com fundo transparente).

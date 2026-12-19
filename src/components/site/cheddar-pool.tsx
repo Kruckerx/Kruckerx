@@ -61,7 +61,8 @@ function Barca() {
 
 export function CheddarPool() {
   const { menu, settings } = useStore();
-  const product = menu.products.find((p) => p.categorySlug === "piscina-de-cheddar");
+  const sizes = menu.products.filter((p) => p.categorySlug === "piscina-de-cheddar");
+  const product = sizes.find((p) => p.imageUrl) ?? sizes[0];
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -84,7 +85,7 @@ export function CheddarPool() {
 
           const tl = gsap.timeline({
             scrollTrigger: desktop
-              ? { trigger: root.current, start: "top top", end: "+=110%", scrub: 0.8, pin: true, anticipatePin: 1 }
+              ? { trigger: root.current, start: "top 75%", end: "center 45%", scrub: 0.8 }
               : { trigger: root.current, start: "top 70%", end: "center 40%", scrub: 0.8 },
           });
           tl.fromTo(".cheddar-level", { y: 190 }, { y: 0, ease: "power1.inOut", duration: 1 }, 0)
@@ -101,20 +102,32 @@ export function CheddarPool() {
   if (!product) return null;
 
   return (
-    <section ref={root} id="piscina" className="grain relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#140A04]" aria-labelledby="pool-title">
+    <section ref={root} id="piscina" className="grain relative isolate flex items-center lg:min-h-[100svh] overflow-hidden bg-[#140A04]" aria-labelledby="pool-title">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_70%,rgba(255,140,30,.35),transparent_60%)]" aria-hidden="true" />
-      <div className="mx-auto grid w-full max-w-[1600px] gap-10 px-5 py-24 md:px-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:py-0">
+      <div className="mx-auto grid w-full max-w-[1600px] gap-10 px-5 py-16 md:px-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:py-20">
         <div className="relative z-10">
           <h2 id="pool-title" className="display text-[clamp(3.8rem,10.5vw,10rem)] uppercase text-[#FFC23A]">
             <span className="block overflow-hidden"><span className="pool-word block">Piscina</span></span>
             <span className="block overflow-hidden"><span className="pool-word block">de cheddar</span></span>
           </h2>
           <p className="pool-serif serif mt-4 text-[clamp(2rem,4vw,3.6rem)] italic leading-none text-cream">na barca.</p>
-          {product.description && <p className="mt-6 max-w-[44ch] text-cream/75">{product.description}</p>}
-          <div className="pool-cta mt-10 flex flex-wrap items-center gap-6">
-            {product.priceCents != null && <span className="tnum display-wide text-3xl text-cream">{formatBRL(product.priceCents)}</span>}
-            <OrderButtons product={product} />
-          </div>
+          <ul className="pool-cta mt-8 divide-y divide-white/10 border-y border-white/10">
+            {sizes.map((p) => (
+              <li key={p.id} className="grid gap-3 py-5 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-6">
+                <div className="min-w-0">
+                  <div className="flex items-baseline justify-between gap-4 sm:block">
+                    <h3 className="display-wide text-2xl text-cream">{p.name}</h3>
+                    {p.priceCents != null && <span className="tnum display-wide text-xl text-[#FFC23A] sm:hidden">{formatBRL(p.priceCents)}</span>}
+                  </div>
+                  {p.description && <p className="mt-1.5 max-w-[52ch] text-[0.93rem] leading-relaxed text-cream/70">{p.description}</p>}
+                </div>
+                <div className="flex flex-wrap items-center gap-4 sm:flex-col sm:items-end">
+                  {p.priceCents != null && <span className="tnum display-wide hidden text-2xl text-[#FFC23A] sm:block">{formatBRL(p.priceCents)}</span>}
+                  <OrderButtons product={p} compact />
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="pool-barca relative">
@@ -128,8 +141,8 @@ export function CheddarPool() {
           ) : (
             <>
               <Barca />
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full bg-black/50 px-3 py-1 text-[11px] text-cream/70">
-                Ilustração provisória. Foto oficial em breve.
+              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/50 px-3 py-1 text-[11px] text-cream/70">
+                Ilustração. Foto oficial pendente.
               </span>
             </>
           )}

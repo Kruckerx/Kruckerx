@@ -38,7 +38,7 @@ export function Identity() {
   );
 
   return (
-    <section ref={root} id="marca" className="relative overflow-hidden bg-coal pb-24 pt-28 md:pb-36 md:pt-44" aria-labelledby="marca-titulo">
+    <section ref={root} id="marca" className="relative overflow-hidden bg-coal pb-16 pt-20 md:pb-32 md:pt-40" aria-labelledby="marca-titulo">
       <h2 id="marca-titulo" className="sr-only">
         A iFome
       </h2>
@@ -48,7 +48,7 @@ export function Identity() {
         </p>
       </div>
 
-      <div className="mt-20 md:mt-28" aria-label="Versões de ifomenese">
+      <div className="mt-12 md:mt-24" aria-label="Versões de ifomenese">
         <div className="identity-band flex w-max gap-10 whitespace-nowrap">
           {[...SAUCES, ...SAUCES].map((s, i) => (
             <span key={i} className="display flex items-center gap-10 text-[clamp(3.5rem,11vw,10rem)] uppercase">

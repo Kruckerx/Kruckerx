@@ -1,7 +1,6 @@
-import { BurgerStack, layersFromIngredients } from "./burger-art";
 import type { Product } from "@/lib/repo";
 
-/** Foto oficial quando existir; caso contrário, ilustração provisória sinalizada. */
+/** Foto oficial quando existir; caso contrário, espaço reservado indicando a foto pendente. */
 export function ProductVisual({
   product,
   className = "",
@@ -31,17 +30,11 @@ export function ProductVisual({
       </div>
     );
   }
-  const isBurger = ["new-burgers", "originals", "monte-o-seu"].includes(product.categorySlug);
+  // Sem foto oficial: espaço reservado elegante, sem ilustração que pareça o produto real.
   return (
-    <div className={`relative flex items-center justify-center ${className}`}>
-      {isBurger ? (
-        <BurgerStack layers={layersFromIngredients(product.ingredients, product.name)} label={`Ilustração do ${product.name}`} className="w-[78%]" />
-      ) : (
-        <div className="display text-[clamp(3rem,10vw,7rem)] text-ember/90 select-none" aria-hidden="true">
-          {product.name.replace(/^iFome\s+/i, "").split(" ").map((w) => w[0]).join("").slice(0, 3)}
-        </div>
-      )}
-      {showTag && <PlaceholderTag />}
+    <div className={`photo-slot relative flex flex-col items-center justify-center overflow-hidden text-center ${className}`} role="img" aria-label={`Foto oficial do ${product.name} pendente`}>
+      <span className="display px-4 text-[clamp(1.4rem,4vw,2.4rem)] uppercase leading-[0.95] text-cream/85">{product.name}</span>
+      {showTag && <span className="mt-3 text-[11px] tracking-wide text-cream/45">Foto oficial pendente</span>}
     </div>
   );
 }

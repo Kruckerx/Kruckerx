@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useStore } from "./store";
 import { formatBRL } from "@/lib/money";
-import { BurgerStack, layersFromIngredients } from "./burger-art";
 import { gsap } from "./motion";
 
 export function CartDrawer() {
@@ -64,16 +63,15 @@ export function CartDrawer() {
               {priced.map(({ line, result }) => {
                 const p = products.get(line.productId);
                 if (!p) return null;
-                const isBurger = ["new-burgers", "originals", "monte-o-seu"].includes(p.categorySlug);
                 return (
                   <li key={line.key} className="cart-row flex gap-4 border-b border-white/5 py-5">
                     <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-coal">
                       {p.imageUrl ? (
                         <img src={p.imageUrl.replace(/\.webp$/, "-640.webp")} alt="" className="h-full w-full object-cover" />
-                      ) : isBurger ? (
-                        <BurgerStack layers={layersFromIngredients(p.ingredients, p.name)} className="w-[72%]" shadow={false} label="" />
                       ) : (
-                        <span className="display text-2xl text-ember" aria-hidden="true">{p.name[0]}</span>
+                        <span className="photo-slot grid h-full w-full place-items-center px-1 text-center" aria-hidden="true">
+                          <span className="display text-[0.7rem] uppercase leading-none text-cream/70">{p.name}</span>
+                        </span>
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
