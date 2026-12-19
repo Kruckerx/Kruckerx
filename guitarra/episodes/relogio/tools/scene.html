@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><style>
+@font-face{font-family:Fredoka;src:url(assets/fonts/fredoka-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;background:#000}</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="assets/timing.js"></script><script src="assets/cartoon.js"></script><script src="assets/town.js"></script><script src="assets/props.js"></script><script src="assets/sets.js"></script><script src="assets/clocks.js"></script><script src="assets/cast.js"></script><script src="assets/eplib.js"></script>
+<script>const s=new URLSearchParams(location.search).get('s');document.write('<script src="assets/scenes/'+s+'.js"><\/script>');</script>
+<script>const svg=document.getElementById('sv'); const f=Scenes[s].build(svg); window.frame=t=>f(t-Scenes[s].T0);</script>
+</body></html>

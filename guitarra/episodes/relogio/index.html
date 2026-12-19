@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/cartoon.js"></script>
+    <script src="assets/town.js"></script>
+    <script src="assets/props.js"></script>
+    <script src="assets/sets.js"></script>
+    <script src="assets/clocks.js"></script>
+    <script src="assets/cast.js"></script>
+    <script src="assets/eplib.js"></script>
+    <script src="assets/scenes/e1.js"></script>
+    <script src="assets/scenes/e2.js"></script>
+    <script src="assets/scenes/e3.js"></script>
+    <script src="assets/scenes/e4.js"></script>
+    <style>
+      @font-face { font-family: 'Fredoka'; src: url('assets/fonts/fredoka-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+    </style>
+  </head>
+  <body>
+    <!-- O RELÓGIO QUE PARAVA ÀS TRÊS -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="70.32" data-width="1080" data-height="1920">
+      <div id="e1" data-composition-id="e1" data-composition-src="compositions/e1.html" data-start="0.0" data-duration="17.40" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e2" data-composition-id="e2" data-composition-src="compositions/e2.html" data-start="17.4" data-duration="16.47" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e3" data-composition-id="e3" data-composition-src="compositions/e3.html" data-start="33.87" data-duration="21.26" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="e4" data-composition-id="e4" data-composition-src="compositions/e4.html" data-start="55.13" data-duration="15.19" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="70.32" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <audio id="vo-n01" src="assets/voice/n01.wav" data-start="1.400" data-duration="4.053" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n02" src="assets/voice/n02.wav" data-start="5.853" data-duration="4.437" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n03" src="assets/voice/n03.wav" data-start="10.891" data-duration="5.867" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n04" src="assets/voice/n04.wav" data-start="17.757" data-duration="5.291" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n05" src="assets/voice/n05.wav" data-start="26.048" data-duration="3.819" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n06" src="assets/voice/n06.wav" data-start="33.867" data-duration="4.395" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n07" src="assets/voice/n07.wav" data-start="38.861" data-duration="6.336" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n08" src="assets/voice/n08.wav" data-start="46.997" data-duration="5.333" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-c01" src="assets/voice/c01.wav" data-start="55.131" data-duration="1.146" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l01" src="assets/voice/l01.wav" data-start="56.877" data-duration="2.989" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n09" src="assets/voice/n09.wav" data-start="61.466" data-duration="4.651" data-volume="1" data-track-index="10"></audio>
+      <audio id="trilha" src="assets/music/trilha.wav" data-start="0" data-duration="70.32" data-volume="0.85" data-track-index="11"></audio>
+      <audio id="ambiente" src="assets/music/ambiente.wav" data-start="0" data-duration="70.32" data-volume="1" data-track-index="12"></audio>
+      <audio id="sfx-correr" src="assets/sfx/correr.wav" data-start="17.40" data-duration="3.85" data-volume="0.55" data-track-index="13"></audio>
+      <audio id="sfx-whoosh1" src="assets/sfx/whoosh-short.mp3" data-start="21.20" data-duration="0.57" data-volume="0.4" data-track-index="14"></audio>
+      <audio id="sfx-sino" src="assets/sfx/sino_porta.wav" data-start="23.35" data-duration="1.60" data-volume="0.8" data-track-index="14"></audio>
+      <audio id="sfx-whoosh2" src="assets/sfx/whoosh-short.mp3" data-start="25.50" data-duration="0.57" data-volume="0.3" data-track-index="15"></audio>
+      <audio id="sfx-impacto" src="assets/sfx/impact-bass-1.mp3" data-start="27.45" data-duration="2.10" data-volume="0.6" data-track-index="19"></audio>
+      <audio id="sfx-gaveta" src="assets/sfx/gaveta.wav" data-start="34.55" data-duration="0.80" data-volume="0.8" data-track-index="14"></audio>
+      <audio id="sfx-pegar" src="assets/sfx/pegar.wav" data-start="36.05" data-duration="0.50" data-volume="0.6" data-track-index="15"></audio>
+      <audio id="sfx-tampa" src="assets/sfx/tampa.wav" data-start="39.00" data-duration="0.80" data-volume="0.9" data-track-index="14"></audio>
+      <audio id="sfx-corda" src="assets/sfx/corda.wav" data-start="47.00" data-duration="2.20" data-volume="0.9" data-track-index="14"></audio>
+      <audio id="sfx-cuco" src="assets/sfx/cuco.wav" data-start="50.10" data-duration="1.20" data-volume="0.7" data-track-index="15"></audio>
+      <audio id="sfx-sino-torre" src="assets/sfx/sino_torre.wav" data-start="50.45" data-duration="5.00" data-volume="0.55" data-fade-out="0.8" data-track-index="16"></audio>
+      <audio id="sfx-asas" src="assets/sfx/asas.wav" data-start="64.60" data-duration="1.60" data-volume="0.6" data-track-index="14"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

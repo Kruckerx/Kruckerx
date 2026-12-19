@@ -1,0 +1,79 @@
+[
+ {
+  "id": "n01",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "Todo dia, às três da tarde, todos os relógios da cidade param.",
+  "dur": 4.053
+ },
+ {
+  "id": "n02",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "Os da praça, os das lojas, até os de pulso. Por um minuto inteiro, nada anda.",
+  "dur": 4.437
+ },
+ {
+  "id": "n03",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "Ninguém sabe o motivo. A Dona Lúcia, a relojoeira, diz que é a cidade pedindo um minuto de silêncio.",
+  "dur": 5.867
+ },
+ {
+  "id": "n04",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "Naquela tarde, o neto dela, Caio, chegou correndo da escola. Faltava um minuto para as três.",
+  "dur": 5.291
+ },
+ {
+  "id": "n05",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Quando o ponteiro chegou nas três, tudo parou. Até o relógio do Caio.",
+  "dur": 3.819
+ },
+ {
+  "id": "n06",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "A Dona Lúcia abriu uma gaveta e tirou um relógio antigo, de tampa gravada.",
+  "dur": 4.395
+ },
+ {
+  "id": "n07",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Era do avô do Caio, o primeiro relojoeiro da cidade. Ele parou às três da tarde, no dia em que o avô partiu.",
+  "dur": 6.336
+ },
+ {
+  "id": "n08",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Ela deu corda nele, devagar. E, um por um, todos os relógios da cidade voltaram a andar.",
+  "dur": 5.333
+ },
+ {
+  "id": "c01",
+  "voice": "pf_dora",
+  "speed": 1.15,
+  "text": "Vó, quem parou tudo?",
+  "dur": 1.216
+ },
+ {
+  "id": "l01",
+  "voice": "pf_dora",
+  "speed": 0.92,
+  "text": "Ninguém, meu filho. É a cidade lembrando dele.",
+  "dur": 2.965
+ },
+ {
+  "id": "n09",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "E desde então, todo dia às três, o Caio também para. Só pra ouvir o silêncio.",
+  "dur": 4.651
+ }
+]

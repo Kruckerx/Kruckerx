@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><style>
+@font-face{font-family:Fredoka;src:url(assets/fonts/fredoka-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;background:#000}</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="assets/cartoon.js"></script><script src="assets/town.js"></script><script src="assets/props.js"></script><script src="assets/clocks.js"></script><script src="assets/cast.js"></script>
+<script>
+const C=Cartoon,K=C.Clock,T=C.Town,svg=document.getElementById('sv');T.defs(svg);
+C.el('rect',{width:1080,height:1920,fill:'#f2e6cc'},svg);
+const L=C.makeChar(svg,CAST.lucia); L.set({x:250,y:700,scale:1.1,mouth:'smile',look:[0.3,0]});
+const Ca=C.makeChar(svg,CAST.caio); Ca.set({x:560,y:700,scale:1.1,mouth:'open',mouthOpen:.5,turn:-.3});
+const A=C.makeChar(svg,CAST.avo); A.set({x:860,y:700,scale:1.0,mouth:'smile'});
+CAST.town.forEach((s,i)=>{const R=C.makeChar(svg,s);R.set({x:70+i*85,y:1000,scale:.42,mouth:'smile'})});
+const gf=K.grandfather(svg,120,1900,.75); gf.face.set(15*3600-7); gf.setPend(12);
+const ck=K.cuckoo(svg,360,1250,.8); ck.face.set(15*3600-30.5);
+const f1=K.face(svg,360,1600,90,{shape:'oct',rim:'#2d5f8a',num:'arabic'}); f1.set(10790);
+const p=K.pocket(svg,{r:150,portrait:CAST.avo}); p.G.setAttribute('transform','translate(760,1300)'); p.setLid(window.LID||0.85); p.face.set(10800);
+const p2=K.pocket(svg,{r:90}); p2.G.setAttribute('transform','translate(640,1700)'); p2.face.set(10800);
+const pg=K.pigeon(svg,900,1850,1); pg.set({peck:.3});
+const pg2=K.pigeon(svg,980,1700,0.8); pg2.set({flap:1,flip:1});
+const hd=K.hand(svg,'#e2ad88',{sleeve:'#2f8f8a'}); hd.G.setAttribute('transform','translate(520,1880) scale(.8)');
+window.frame=()=>{};
+</script></body></html>
