@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 import sharp from "sharp";
 
 export function uploadsDir() {
-  return process.env.UPLOADS_DIR || path.join(process.cwd(), "data", "uploads");
+  return process.env.UPLOADS_DIR || (process.env.VERCEL ? "/tmp/ifome/uploads" : path.join(process.cwd(), "data", "uploads"));
 }
 
 const MAX_BYTES = 10 * 1024 * 1024;

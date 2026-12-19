@@ -187,7 +187,7 @@ const globalForDb = globalThis as unknown as { __ifomeDb?: Database.Database };
 
 export function getDb(): Database.Database {
   if (!globalForDb.__ifomeDb) {
-    const file = process.env.DATABASE_PATH || path.join(process.cwd(), "data", "ifome.db");
+    const file = process.env.DATABASE_PATH || (process.env.VERCEL ? "/tmp/ifome/ifome.db" : path.join(process.cwd(), "data", "ifome.db"));
     globalForDb.__ifomeDb = openDatabase(file);
   }
   return globalForDb.__ifomeDb;

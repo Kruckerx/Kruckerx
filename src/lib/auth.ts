@@ -14,7 +14,7 @@ function secret(): string {
   const env = process.env.SESSION_SECRET;
   if (env && env.length >= 32) return env;
   // Sem SESSION_SECRET: segredo local persistido em data/.session-secret (uso na rede local)
-  const file = path.join(process.cwd(), "data", ".session-secret");
+  const file = process.env.VERCEL ? "/tmp/ifome/.session-secret" : path.join(process.cwd(), "data", ".session-secret");
   if (!fs.existsSync(file)) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, crypto.randomBytes(48).toString("base64url"), { mode: 0o600 });
