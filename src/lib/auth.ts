@@ -2,7 +2,7 @@ import "server-only";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb } from "./db.ts";
 import { verifyPassword } from "./password.ts";
@@ -13,10 +13,7 @@ const MAX_AGE_S = 60 * 60 * 12; // 12 horas
 function secret(): string {
   const env = process.env.SESSION_SECRET;
   if (env && env.length >= 32) return env;
-  if (process.env.NODE_ENV === "production") {
-    throw new Error("Defina SESSION_SECRET (32+ caracteres) para usar o painel em produção.");
-  }
-  // Desenvolvimento: segredo local persistido em data/.session-secret
+  // Sem SESSION_SECRET: segredo local persistido em data/.session-secret (uso na rede local)
   const file = path.join(process.cwd(), "data", ".session-secret");
   if (!fs.existsSync(file)) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -71,7 +68,8 @@ export async function login(email: string, password: string): Promise<{ ok: bool
   jar.set(COOKIE, createSessionValue(row.id), {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    // Na rede local (http://192.168...) o iPhone recusa cookie "secure"; só exige com HTTPS
+    secure: (await headers()).get("x-forwarded-proto") === "https",
     path: "/",
     maxAge: MAX_AGE_S,
   });
