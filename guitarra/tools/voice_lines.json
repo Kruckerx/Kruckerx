@@ -1,0 +1,135 @@
+[
+ {
+  "id": "n01",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Na minha cidade, todo mundo sabe tocar guitarra.",
+  "dur": 2.453
+ },
+ {
+  "id": "n02",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Crianças, idosos, até pessoas que nunca encostaram em um instrumento.",
+  "dur": 3.605
+ },
+ {
+  "id": "n03",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "E o mais estranho? Ninguém sabe explicar como aprendeu.",
+  "dur": 2.901
+ },
+ {
+  "id": "n04",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Um dia, um turista chegou à cidade e perguntou onde ficava a escola de música.",
+  "dur": 4.117
+ },
+ {
+  "id": "n05",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "O comerciante respondeu:",
+  "dur": 1.472
+ },
+ {
+  "id": "m01",
+  "voice": "pm_santa",
+  "speed": 1.12,
+  "text": "Escola? Aqui ninguém ensina isso, não. A gente simplesmente nasce sabendo.",
+  "dur": 4.245
+ },
+ {
+  "id": "n06",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Gabriel achou aquilo estranho.",
+  "dur": 1.6
+ },
+ {
+  "id": "n07",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Então entrou em uma loja, pegou uma guitarra que nunca tinha visto na vida e, sem entender como, começou a tocar uma música perfeita.",
+  "dur": 6.955
+ },
+ {
+  "id": "n08",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Mas havia uma coisa que ninguém percebia.",
+  "dur": 2.219
+ },
+ {
+  "id": "n09",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Todos tocavam exatamente a mesma melodia. Sempre a mesma música.",
+  "dur": 3.733
+ },
+ {
+  "id": "n10",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "E ninguém conseguia lembrar de onde ela vinha.",
+  "dur": 2.475
+ },
+ {
+  "id": "n11",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Naquela noite, Gabriel encontrou uma gravação antiga na rádio abandonada da cidade. Era de mil novecentos e oitenta e sete.",
+  "dur": 6.848
+ },
+ {
+  "id": "n12",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Um homem dizia:",
+  "dur": 1.088
+ },
+ {
+  "id": "r01",
+  "voice": "pm_santa+pm_alex:0.35",
+  "speed": 1.0,
+  "text": "Se você está ouvindo isso, significa que a cidade inteira já aprendeu a música.",
+  "dur": 4.757
+ },
+ {
+  "id": "n13",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Então veio a última frase:",
+  "dur": 1.707
+ },
+ {
+  "id": "r02",
+  "voice": "pm_santa+pm_alex:0.35",
+  "speed": 1.0,
+  "text": "Quando todos tocarem a última nota, a música vai começar de verdade.",
+  "dur": 4.523
+ },
+ {
+  "id": "n14",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Gabriel olhou pela janela, e viu a cidade inteira parada, olhando diretamente para ele.",
+  "dur": 4.501
+ },
+ {
+  "id": "n15",
+  "voice": "pm_alex",
+  "speed": 1.1,
+  "text": "Todos estavam segurando guitarras.",
+  "dur": 2.091
+ },
+ {
+  "id": "n16",
+  "voice": "pm_alex",
+  "speed": 1.1,
+  "text": "E foi aí que Gabriel percebeu... ele era o único que ainda não estava tocando.",
+  "dur": 4.203
+ }
+]

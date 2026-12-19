@@ -1,0 +1,10 @@
+import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = process.cwd();
+const srv = http.createServer((q, r) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); fs.readFile(p, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.end(d); } }); }).listen(8765);
+const b = await chromium.launch(); const pg = await b.newPage();
+pg.on('response', r => { if (r.status()>=400) console.log('404', r.url()); });
+await pg.goto('http://localhost:8765/tools/inspect.html');
+const res = await pg.evaluate(n => inspectChar(n), process.argv[2]);
+console.log(JSON.stringify({...res, meshes: res.meshes.map(m=>({...m, morphs: m.morphs.length}))}));
+await b.close(); srv.close();

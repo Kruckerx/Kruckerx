@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><style>
+@font-face{font-family:Fredoka;src:url(assets/fonts/fredoka-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;background:#000}</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="assets/cartoon.js"></script><script src="assets/town.js"></script>
+<script>
+const C=Cartoon,T=C.Town,svg=document.getElementById('sv');
+T.defs(svg);
+const pal=T.PAL.day;
+const L={}; for (const k of ['sky','far','mid','near','fg']) L[k]=C.g(svg,{id:'L'+k});
+T.sky(L.sky,pal,1080,1920);
+C.el('circle',{cx:820,cy:520,r:160,fill:'url(#glowWarm)'},L.sky); C.el('circle',C.O({cx:820,cy:520,r:62,fill:'#fff3cf','stroke-width':3}),L.sky);
+T.cloud(L.sky,200,300,1.1); T.cloud(L.sky,760,200,0.8); T.cloud(L.sky,1500,340,1);
+T.hills(L.far,pal,980,3); T.church(L.far,1300,1000,0.55);
+const base=1360;
+const houses=[{w:420,h:560,color:'#f2c14e',floors:1,roof:'tile',seed:1},{w:520,h:780,color:'#6fa8c7',floors:2,seed:2,balcony:true},{w:460,h:600,color:'#e99a8c',shop:true,sign:'MERCEARIA SÃO JOSÉ',awning:['#d9483b','#f6efe2'],seed:3},{w:440,h:560,color:'#9bcfb0',roof:'tile',seed:4,doorAt:1},{w:540,h:800,color:'#f3ead6',floors:2,shop:true,sign:'LOJA DE MÚSICA ACORDE',signColor:'#2f2a44',seed:5},{w:420,h:580,color:'#d97b4f',seed:6,roof:'tile'}];
+let x=-700; for(const h of houses){T.house(L.mid,x,base,h); x+=h.w;}
+T.ground(L.near,base,false,4);
+const poles=[-500,450,1400]; poles.forEach(px=>T.pole(L.mid,px,base+20,false,true)); T.wires(L.mid,poles,base+20,false);
+T.tree(L.near,-200,base+40,1.1,false,'#e9c13c');
+const gab=C.makeChar(L.near,{id:'gabriel',skin:'#dba57f',hair:'#3a2318',iris:'#5a3a1f',shirt:'#5f6e3d',pants:'#3f5a86',shoes:'#f1ede3',face:'oval',hairStyle:'messy',shirtStyle:'tee',extras:['backpack'],freckles:true,height:1.05});
+window.frame=function(t){
+  const camX= -120 + t*90;
+  L.sky.setAttribute('transform',`translate(${-camX*0.05},0)`); L.far.setAttribute('transform',`translate(${-camX*0.25},0)`);
+  L.mid.setAttribute('transform',`translate(${-camX*0.85},0)`); L.near.setAttribute('transform',`translate(${-camX},0)`);
+  const walking = t<3.0;
+  const w = walking? C.walk(t*1.6):{legs:{},arms:{},bob:0,lean:0};
+  const gx = 340 + Math.min(t,3.0)*150;
+  const turn = C.key([[0,0.35],[2.8,0.35],[3.4,-0.05]],t);
+  const tk = t>3.6 && t<4.6 ? C.talk([{w:'Olá',s:3.6,e:4.0},{w:'tudo',s:4.05,e:4.6}],t) : null;
+  gab.set(Object.assign({x:gx,y:base+120,scale:1.25,turn,blink:C.blinkAt(t,11),look:[turn*0.6,0.1],mouth:'smile'},w,tk||{}, t>3.3?{browRaise:0.3}:{}));
+};
+window.frame(0);
+</script></body></html>

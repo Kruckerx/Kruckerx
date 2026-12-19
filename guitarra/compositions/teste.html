@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #teste-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  </style>
+  <div id="root" data-composition-id="teste" data-width="1080" data-height="1920">
+    <svg id="teste-svg" viewBox="0 0 1080 1920" data-layout-ignore></svg>
+  </div>
+  <script>
+    (function () {
+      const C = window.Cartoon, T = C.Town;
+      const svg = document.getElementById('teste-svg');
+      T.defs(svg);
+      const pal = T.PAL.day;
+      const L = {};
+      for (const k of ['sky', 'far', 'mid', 'near', 'fg']) L[k] = C.g(svg, { id: 'teste-L' + k });
+      T.sky(L.sky, pal, 1080, 1920);
+      C.el('circle', { cx: 820, cy: 470, r: 170, fill: 'url(#glowWarm)' }, L.sky);
+      C.el('circle', C.O({ cx: 820, cy: 470, r: 62, fill: '#fff3cf', 'stroke-width': 3 }), L.sky);
+      T.cloud(L.sky, 200, 300, 1.1); T.cloud(L.sky, 760, 190, 0.8); T.cloud(L.sky, 1500, 340, 1);
+      T.hills(L.far, pal, 1000, 3); T.church(L.far, 1250, 1020, 0.55);
+      const base = 1360;
+      const houses = [
+        { w: 420, h: 560, color: '#f2c14e', roof: 'tile', seed: 1 },
+        { w: 520, h: 780, color: '#6fa8c7', floors: 2, seed: 2, balcony: true },
+        { w: 460, h: 600, color: '#e99a8c', shop: true, sign: 'MERCEARIA SÃO JOSÉ', awning: ['#d9483b', '#f6efe2'], seed: 3 },
+        { w: 440, h: 560, color: '#9bcfb0', roof: 'tile', seed: 4, doorAt: 1 },
+        { w: 540, h: 800, color: '#f3ead6', floors: 2, shop: true, sign: 'LOJA DE MÚSICA ACORDE', signColor: '#f3c851', seed: 5 },
+        { w: 420, h: 580, color: '#d97b4f', seed: 6, roof: 'tile' },
+      ];
+      let x = -760; for (const h of houses) { T.house(L.mid, x, base, h); x += h.w; }
+      const poles = [-560, 420, 1420];
+      poles.forEach(px => T.pole(L.mid, px, base + 20, false, true)); T.wires(L.mid, poles, base + 20, false);
+      T.ground(L.near, base, false, 4);
+      const gab = C.makeChar(L.near, { id: 'teste-gabriel', skin: '#dba57f', hair: '#3a2318', iris: '#5a3a1f', shirt: '#5f6e3d', pants: '#3f5a86', shoes: '#f1ede3', face: 'oval', hairStyle: 'messy', shirtStyle: 'tee', extras: ['backpack'], freckles: true, height: 1.05 });
+      T.tree(L.fg, 1300, base + 250, 1.15, false, '#e9c13c');
+      T.finish(svg, 'day');
+
+      const words = [{ w: 'Na', s: 0.40, e: 0.55 }, { w: 'minha', s: 0.55, e: 0.85 }, { w: 'cidade', s: 0.85, e: 1.35 }, { w: 'todo', s: 1.45, e: 1.7 }, { w: 'mundo', s: 1.7, e: 1.95 }, { w: 'sabe', s: 1.95, e: 2.2 }, { w: 'tocar', s: 2.2, e: 2.5 }, { w: 'guitarra', s: 2.5, e: 2.85 }];
+      function frame(t) {
+        // camera: slow truck right + gentle push-in
+        const camX = -140 + t * 70;
+        const zoom = C.key([[0, 1.0], [6, 1.12]], t, C.smooth);
+        const z = (k) => `translate(540,1400) scale(${1 + (zoom - 1) * k}) translate(-540,-1400)`;
+        L.sky.setAttribute('transform', `${z(0.2)} translate(${-camX * 0.05},0)`);
+        L.far.setAttribute('transform', `${z(0.4)} translate(${-camX * 0.25},0)`);
+        L.mid.setAttribute('transform', `${z(0.85)} translate(${-camX * 0.8},0)`);
+        L.near.setAttribute('transform', `${z(1)} translate(${-camX},0)`);
+        L.fg.setAttribute('transform', `${z(1.2)} translate(${-camX * 1.5},0)`);
+        const walkEnd = 3.2;
+        const wk = C.clamp((walkEnd - t) / 0.4, 0, 1); // fade walk out
+        const w = C.walk(t * 1.55, wk);
+        const gx = 260 + C.key([[0, 0], [walkEnd, 3.0 * 160], [walkEnd + 0.5, 3.0 * 160 + 30]], t, k => k) ;
+        const turn = C.key([[0, 0.4], [3.0, 0.4], [3.6, 0.0], [5.0, 0.0], [5.4, -0.35]], t);
+        const tk = C.talk([{ w: 'Escola', s: 3.9, e: 4.4 }, { w: 'de', s: 4.45, e: 4.6 }, { w: 'música', s: 4.6, e: 5.1 }], t);
+        const st = Object.assign({
+          x: gx, y: base + 130, scale: 1.25, turn,
+          blink: C.blinkAt(t, 11) || (t > 3.62 && t < 3.78 ? 1 - Math.abs(t - 3.7) / 0.08 : 0),
+          look: [turn * 0.7, C.key([[0, 0.1], [3.4, -0.1]], t)], mouth: 'smile', tilt: C.key([[3.4, 0], [3.8, -4], [5.2, 3]], t),
+          browRaise: C.key([[3.4, 0], [3.8, 0.4], [5.2, 0.6], [5.5, 0.1]], t),
+        }, w, tk || {});
+        if (t > walkEnd) { // gesture: right hand up as he asks
+          const g = C.key([[3.6, 0], [4.0, 1], [5.2, 1], [5.6, 0]], t);
+          st.arms = { L: { sh: -8, el: 6 }, R: { sh: C.lerp(8, 22, g), el: C.lerp(-6, -150, g), hand: -25 * g } };
+        }
+        if (t > 5.3) { st.mouth = 'wow'; st.mouthOpen = 0.3; }
+        gab.set(st);
+      }
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: 6, duration: 6, ease: 'none', onUpdate: () => frame(clock.t) }, 0);
+      frame(0);
+      window.__timelines['teste'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,116 @@
+[
+ {
+  "id": "n01",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Na minha cidade, todo mundo sabe tocar guitarra."
+ },
+ {
+  "id": "n02",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Crianças, idosos, até pessoas que nunca encostaram em um instrumento."
+ },
+ {
+  "id": "n03",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "E o mais estranho? Ninguém sabe explicar como aprendeu."
+ },
+ {
+  "id": "n04",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Um dia, um turista chegou à cidade e perguntou onde ficava a escola de música."
+ },
+ {
+  "id": "n05",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "O comerciante respondeu:"
+ },
+ {
+  "id": "m01",
+  "voice": "pm_santa",
+  "speed": 1.12,
+  "text": "Escola? Aqui ninguém ensina isso, não. A gente simplesmente nasce sabendo."
+ },
+ {
+  "id": "n06",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Gabriel achou aquilo estranho."
+ },
+ {
+  "id": "n07",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Então entrou em uma loja, pegou uma guitarra que nunca tinha visto na vida e, sem entender como, começou a tocar uma música perfeita."
+ },
+ {
+  "id": "n08",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Mas havia uma coisa que ninguém percebia."
+ },
+ {
+  "id": "n09",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Todos tocavam exatamente a mesma melodia. Sempre a mesma música."
+ },
+ {
+  "id": "n10",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "E ninguém conseguia lembrar de onde ela vinha."
+ },
+ {
+  "id": "n11",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Naquela noite, Gabriel encontrou uma gravação antiga na rádio abandonada da cidade. Era de mil novecentos e oitenta e sete."
+ },
+ {
+  "id": "n12",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Um homem dizia:"
+ },
+ {
+  "id": "r01",
+  "voice": "pm_santa+pm_alex:0.35",
+  "speed": 1.0,
+  "text": "Se você está ouvindo isso, significa que a cidade inteira já aprendeu a música."
+ },
+ {
+  "id": "n13",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Então veio a última frase:"
+ },
+ {
+  "id": "r02",
+  "voice": "pm_santa+pm_alex:0.35",
+  "speed": 1.0,
+  "text": "Quando todos tocarem a última nota, a música vai começar de verdade."
+ },
+ {
+  "id": "n14",
+  "voice": "pm_alex",
+  "speed": 1.22,
+  "text": "Gabriel olhou pela janela, e viu a cidade inteira parada, olhando diretamente para ele."
+ },
+ {
+  "id": "n15",
+  "voice": "pm_alex",
+  "speed": 1.1,
+  "text": "Todos estavam segurando guitarras."
+ },
+ {
+  "id": "n16",
+  "voice": "pm_alex",
+  "speed": 1.1,
+  "text": "E foi aí que Gabriel percebeu... ele era o único que ainda não estava tocando."
+ }
+]
