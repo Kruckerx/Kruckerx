@@ -1,0 +1,107 @@
+[
+ {
+  "id": "n01",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Lá no alto da serra, mora a Lia. No aniversário dela, a avó deu um presente estranho.",
+  "dur": 4.736
+ },
+ {
+  "id": "n02",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Um caderno velho, com capa de couro.",
+  "dur": 2.304
+ },
+ {
+  "id": "a01",
+  "voice": "pf_dora",
+  "speed": 0.95,
+  "text": "Tudo o que você desenhar aqui, vira o tempo de amanhã.",
+  "dur": 3.243
+ },
+ {
+  "id": "n03",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "A Lia desenhou neve. E na manhã seguinte, a vila acordou toda branca!",
+  "dur": 3.989
+ },
+ {
+  "id": "n04",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Depois disso, todo mundo vinha fazer pedido.",
+  "dur": 2.795
+ },
+ {
+  "id": "v01",
+  "voice": "pm_santa",
+  "speed": 1.05,
+  "text": "Lia, desenha sol pra minha festa!",
+  "dur": 1.92
+ },
+ {
+  "id": "n05",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "E a Lia desenhava sol. Todo dia: sol, sol, e mais sol.",
+  "dur": 3.413
+ },
+ {
+  "id": "n06",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Até que o rio secou. As plantações murcharam. E a horta da avó morreu.",
+  "dur": 4.096
+ },
+ {
+  "id": "v02",
+  "voice": "pm_santa",
+  "speed": 1.05,
+  "text": "A culpa é desse caderno!",
+  "dur": 1.579
+ },
+ {
+  "id": "d01",
+  "voice": "pf_dora",
+  "speed": 1.0,
+  "text": "Desculpa, vó. Eu só queria agradar todo mundo.",
+  "dur": 2.688
+ },
+ {
+  "id": "a02",
+  "voice": "pf_dora",
+  "speed": 0.95,
+  "text": "O tempo precisa de tudo um pouco, minha filha. Até da chuva.",
+  "dur": 3.584
+ },
+ {
+  "id": "n07",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "Naquela noite, a Lia desenhou nuvens bem gordas, e a chuva mais caprichada da vida dela.",
+  "dur": 5.12
+ },
+ {
+  "id": "n08",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "E choveu. A noite inteira.",
+  "dur": 1.664
+ },
+ {
+  "id": "n09",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "De manhã, o rio voltou a correr, a horta brotou, e um arco-íris enorme apareceu sobre a vila.",
+  "dur": 5.013
+ },
+ {
+  "id": "n10",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Desde então, o caderno fica na praça. E a vila decide junto o tempo de cada dia.",
+  "dur": 5.056
+ }
+]
