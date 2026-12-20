@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><style>
+@font-face{font-family:Fredoka;src:url(assets/fonts/fredoka-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;background:#000}</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="assets/cartoon.js"></script><script src="assets/town.js"></script><script src="assets/props.js"></script><script src="assets/clocks.js"></script><script src="assets/rain.js"></script><script src="assets/cast.js"></script>
+<script>
+const C=Cartoon,R=C.Rain,T=C.Town,svg=document.getElementById('sv');T.defs(svg);
+C.el('rect',{width:1080,height:1920,fill:'#e9e2d2'},svg);
+const b=C.makeChar(svg,CAST.bia); b.set({x:250,y:720,scale:1.3,mouth:'open',mouthOpen:.5});
+const t=C.makeChar(svg,CAST.tonico); t.set({x:700,y:720,scale:1.1,mouth:'smile',turn:-.2});
+const u=R.umbrella(svg); u.set(700,170,0.9,0);
+CAST.town.forEach((s,i)=>{const r=C.makeChar(svg,s);r.set({x:80+i*130,y:1050,scale:.45,mouth:'smile'})});
+const d=R.dog(svg); d.set({x:250,y:1400,scale:1.2,run:1,phase:.2,mouth:.6,tongue:1,t:0});
+const d2=R.dog(svg); d2.set({x:700,y:1400,scale:1.0,wag:1,t:.3,tilt:-10});
+R.cabin(svg,300,1900,.8);
+R.photo(svg,780,1680,300,220,[{spec:CAST.tonicoJovem,st:{x:-60,y:190,scale:.4}},{spec:CAST.rosa,st:{x:60,y:190,scale:.4,turn:-.2}}],{rot:-4});
+window.frame=()=>{};
+</script></body></html>
