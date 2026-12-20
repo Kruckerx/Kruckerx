@@ -1,0 +1,107 @@
+[
+ {
+  "id": "n01",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Na minha vila, tem um farol abandonado. Faz vinte anos que ninguém mora lá.",
+  "dur": 4.437
+ },
+ {
+  "id": "n02",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Mas toda noite, quando escurece, a luz dele acende sozinha.",
+  "dur": 3.563
+ },
+ {
+  "id": "n03",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Os pescadores dizem que é assombração. E ninguém chega perto.",
+  "dur": 3.712
+ },
+ {
+  "id": "n04",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "Até que o Davi, o menino mais curioso da vila, resolveu subir.",
+  "dur": 3.52
+ },
+ {
+  "id": "d01",
+  "voice": "pf_dora",
+  "speed": 1.0,
+  "text": "Tem alguém aí?",
+  "dur": 1.173
+ },
+ {
+  "id": "n05",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Lá em cima, não tinha ninguém. Só milhares de vaga-lumes, morando dentro da lente gigante.",
+  "dur": 5.163
+ },
+ {
+  "id": "n06",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "Eles se juntavam toda noite, e a lente fazia o brilho deles chegar longe no mar.",
+  "dur": 4.672
+ },
+ {
+  "id": "n07",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "Naquela mesma noite, veio uma tempestade. O vento espantou os vaga-lumes, e a luz apagou.",
+  "dur": 5.205
+ },
+ {
+  "id": "n08",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "E o barco do pai do Davi ainda estava no mar.",
+  "dur": 2.688
+ },
+ {
+  "id": "d02",
+  "voice": "pf_dora",
+  "speed": 1.05,
+  "text": "Calma, eu vou ajudar vocês!",
+  "dur": 1.771
+ },
+ {
+  "id": "n09",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "O Davi fechou as janelas e acendeu a velha lanterna do farol. Um por um, os vaga-lumes voltaram para a luz.",
+  "dur": 6.016
+ },
+ {
+  "id": "n10",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "O farol brilhou mais forte do que nunca. E o barco achou o caminho de casa.",
+  "dur": 4.203
+ },
+ {
+  "id": "p01",
+  "voice": "pm_santa",
+  "speed": 1.0,
+  "text": "Filho! Foi você que acendeu o farol?",
+  "dur": 2.261
+ },
+ {
+  "id": "d03",
+  "voice": "pf_dora",
+  "speed": 1.0,
+  "text": "Não fui só eu, pai.",
+  "dur": 1.301
+ },
+ {
+  "id": "n11",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Desde então, a vila inteira cuida do farol. E os vaga-lumes nunca mais ficaram sozinhos.",
+  "dur": 5.184
+ }
+]

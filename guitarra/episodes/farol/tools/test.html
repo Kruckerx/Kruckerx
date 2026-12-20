@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="/"><style>
+@font-face{font-family:Fredoka;src:url(assets/fonts/fredoka-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;background:#000}</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="assets/cartoon.js"></script><script src="assets/town.js"></script><script src="assets/props.js"></script><script src="assets/rain.js"></script><script src="assets/farol.js"></script><script src="assets/cast.js"></script>
+<script>
+const C=Cartoon,F=C.Sea,T=C.Town,svg=document.getElementById('sv');T.defs(svg);F.glowDefs(svg);
+const sk=F.sky(svg); sk.set(1,0,1);
+const sea=F.sea(svg,1300); sea.set(1,0);
+F.rocks(svg,820,1330,0.7);
+const lh=F.lighthouse(svg,820,1280,0.55); lh.set(1,0,{ang:0.3});
+F.pier(svg,-50,420,1330);
+const b=F.boat(svg); const pai=C.makeChar(b.crew,CAST.pai); pai.set({x:-60,y:-90,scale:.5,mouth:'smile'}); b.set({x:300,y:1500,s:.6,lamp:1});
+const d=C.makeChar(svg,CAST.davi); d.set({x:150,y:1300,scale:.8,mouth:'smile',turn:.3});
+const m=C.makeChar(svg,CAST.mae); m.set({x:330,y:1300,scale:.7,mouth:'smile'});
+CAST.town.forEach((s,i)=>{const r=C.makeChar(svg,s);r.set({x:70+i*130,y:1900,scale:.42,mouth:'smile'})});
+const L=F.lens(svg,540,600,0.5); L.set(1);
+const ff=F.fireflies(svg,40,3); ff({cx:540,cy:600,rx:110,ry:130,t:1});
+const ol=F.oilLamp(svg); ol.G.setAttribute('transform','translate(900,350)'); ol.set(1,0);
+window.frame=()=>{};
+</script></body></html>
