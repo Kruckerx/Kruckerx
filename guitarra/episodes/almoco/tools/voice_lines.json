@@ -1,0 +1,68 @@
+[
+ {
+  "id": "j01",
+  "voice": "Aoede",
+  "model": "gemini-3.8-flash-lite-tts",
+  "text": "No restaurante onde eu trabalho, toda sexta alguém deixava pago o almoço de um desconhecido. Há vinte anos. E ninguém nunca descobriu quem era."
+ },
+ {
+  "id": "j02",
+  "voice": "Aoede",
+  "model": "gemini-3.8-flash-lite-tts",
+  "text": "O envelope aparecia no balcão antes da gente abrir. Dentro, o dinheiro certinho e um bilhete: para quem estiver com mais fome hoje."
+ },
+ {
+  "id": "j03",
+  "voice": "Aoede",
+  "model": "gemini-3.8-flash-lite-tts",
+  "text": "Eu escolhia. Um pedreiro cansado, uma mãe com três filhos, um senhor contando moedas. E todos perguntavam a mesma coisa: quem pagou?"
+ },
+ {
+  "id": "j04",
+  "voice": "Aoede",
+  "model": "gemini-3.8-flash-lite-tts",
+  "text": "Eu desconfiava de todo mundo. Do gerente do banco, da dona da farmácia... Nunca pensei no seu Raimundo, o engraxate da praça, que almoçava só pão com café."
+ },
+ {
+  "id": "j05",
+  "voice": "Aoede",
+  "model": "gemini-3.8-flash-lite-tts",
+  "text": "Até que, numa sexta, o envelope não apareceu. E o seu Raimundo também não."
+ },
+ {
+  "id": "j06",
+  "voice": "Aoede",
+  "model": "gemini-3.8-flash-lite-tts",
+  "text": "Fui até a casinha dele. Em cima da mesa, um caderno com vinte anos de sextas-feiras anotadas... e um envelope pronto."
+ },
+ {
+  "id": "r01",
+  "voice": "Enceladus",
+  "model": "gemini-3.1-flash-tts-preview",
+  "text": "Eu tinha nove anos e estava com fome. A dona Rosa, que abriu aquele restaurante, pagou o meu almoço e disse: um dia, você paga o de alguém."
+ },
+ {
+  "id": "r02",
+  "voice": "Enceladus",
+  "model": "gemini-3.1-flash-tts-preview",
+  "text": "Eu prometi. Mas eu caí doente, minha filha... Leva o envelope pra mim?"
+ },
+ {
+  "id": "j07",
+  "voice": "Aoede",
+  "model": "gemini-3.8-flash-lite-tts",
+  "text": "Naquela sexta, o almoço foi de um menino que entrou sozinho, de chinelo, olhando o cardápio sem coragem de pedir."
+ },
+ {
+  "id": "k01",
+  "voice": "Leda",
+  "model": "gemini-3.1-flash-tts-preview",
+  "text": "Moça... quem pagou?"
+ },
+ {
+  "id": "j08",
+  "voice": "Aoede",
+  "model": "gemini-3.8-flash-lite-tts",
+  "text": "Eu só sorri. Hoje, toda sexta, o envelope ainda aparece no balcão. E um dia, aquele menino vai deixar o dele."
+ }
+]
