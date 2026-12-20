@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/cartoon.js"></script>
+    <script src="assets/town.js"></script>
+    <script src="assets/props.js"></script>
+    <script src="assets/sets.js"></script>
+    <script src="assets/rain.js"></script>
+    <script src="assets/serra.js"></script>
+    <script src="assets/cast.js"></script>
+    <script src="assets/eplib.js"></script>
+    <script src="assets/scenes/c1.js"></script>
+    <script src="assets/scenes/c2.js"></script>
+    <script src="assets/scenes/c3.js"></script>
+    <script src="assets/scenes/c4.js"></script>
+    <style>
+      @font-face { font-family: 'Fredoka'; src: url('assets/fonts/fredoka-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+    </style>
+  </head>
+  <body>
+    <!-- O BONECO DE NEVE QUE ESPERAVA -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="69.8" data-width="1080" data-height="1920">
+      <div id="c1" data-composition-id="c1" data-composition-src="compositions/c1.html" data-start="0.0" data-duration="16.07" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c2" data-composition-id="c2" data-composition-src="compositions/c2.html" data-start="16.073" data-duration="17.00" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c3" data-composition-id="c3" data-composition-src="compositions/c3.html" data-start="33.074" data-duration="13.43" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c4" data-composition-id="c4" data-composition-src="compositions/c4.html" data-start="46.505" data-duration="23.29" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="69.8" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <audio id="vo-n01" src="assets/voice/n01.wav" data-start="1.200" data-duration="5.205" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n02" src="assets/voice/n02.wav" data-start="7.205" data-duration="3.989" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-d01" src="assets/voice/d01.wav" data-start="11.795" data-duration="3.079" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n03" src="assets/voice/n03.wav" data-start="16.073" data-duration="3.584" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n04" src="assets/voice/n04.wav" data-start="20.857" data-duration="3.115" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n05" src="assets/voice/n05.wav" data-start="24.972" data-duration="3.648" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-c01" src="assets/voice/c01.wav" data-start="29.220" data-duration="3.054" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n06" src="assets/voice/n06.wav" data-start="33.074" data-duration="3.797" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n07" src="assets/voice/n07.wav" data-start="37.572" data-duration="2.987" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n08" src="assets/voice/n08.wav" data-start="41.158" data-duration="3.947" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n09" src="assets/voice/n09.wav" data-start="46.505" data-duration="2.880" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-d02" src="assets/voice/d02.wav" data-start="49.985" data-duration="1.382" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n10" src="assets/voice/n10.wav" data-start="51.967" data-duration="2.453" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-d03" src="assets/voice/d03.wav" data-start="55.020" data-duration="2.423" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-n11" src="assets/voice/n11.wav" data-start="58.643" data-duration="6.955" data-volume="1" data-track-index="10"></audio>
+      <audio id="trilha" src="assets/music/trilha.wav" data-start="0" data-duration="69.8" data-volume="0.85" data-track-index="11"></audio>
+      <audio id="ambiente" src="assets/music/ambiente.wav" data-start="0" data-duration="69.8" data-volume="1" data-track-index="12"></audio>
+      <audio id="sfx-brilho1" src="assets/sfx/brilho.wav" data-start="3.05" data-duration="1.60" data-volume="0.55" data-track-index="13"></audio>
+      <audio id="sfx-sinos1" src="assets/sfx/sinos.wav" data-start="4.20" data-duration="1.20" data-volume="0.3" data-track-index="14"></audio>
+      <audio id="sfx-neve1" src="assets/sfx/neve.wav" data-start="7.60" data-duration="1.20" data-volume="0.55" data-track-index="15"></audio>
+      <audio id="sfx-neve2" src="assets/sfx/neve.wav" data-start="8.90" data-duration="1.20" data-volume="0.55" data-track-index="16"></audio>
+      <audio id="sfx-neve3" src="assets/sfx/neve.wav" data-start="10.10" data-duration="1.20" data-volume="0.5" data-track-index="15"></audio>
+      <audio id="sfx-papel1" src="assets/sfx/papel.wav" data-start="14.20" data-duration="0.50" data-volume="0.5" data-track-index="13"></audio>
+      <audio id="sfx-portacarro1" src="assets/sfx/portacarro.wav" data-start="17.30" data-duration="0.50" data-volume="0.5" data-track-index="14"></audio>
+      <audio id="sfx-carro1" src="assets/sfx/carro.wav" data-start="17.70" data-duration="3.00" data-volume="0.55" data-track-index="15"></audio>
+      <audio id="sfx-gota1" src="assets/sfx/gota.wav" data-start="22.50" data-duration="0.25" data-volume="0.6" data-track-index="16"></audio>
+      <audio id="sfx-gota2" src="assets/sfx/gota.wav" data-start="23.30" data-duration="0.25" data-volume="0.5" data-track-index="13"></audio>
+      <audio id="sfx-gota3" src="assets/sfx/gota.wav" data-start="24.10" data-duration="0.25" data-volume="0.5" data-track-index="16"></audio>
+      <audio id="sfx-papel2" src="assets/sfx/papel.wav" data-start="27.30" data-duration="0.50" data-volume="0.5" data-track-index="14"></audio>
+      <audio id="sfx-gelo" src="assets/sfx/gelo.wav" data-start="34.05" data-duration="1.00" data-volume="0.7" data-track-index="15"></audio>
+      <audio id="sfx-guardasol" src="assets/sfx/guardasol.wav" data-start="36.00" data-duration="0.70" data-volume="0.7" data-track-index="16"></audio>
+      <audio id="sfx-neve4" src="assets/sfx/neve.wav" data-start="37.80" data-duration="1.20" data-volume="0.45" data-track-index="13"></audio>
+      <audio id="sfx-neve5" src="assets/sfx/neve.wav" data-start="39.50" data-duration="1.20" data-volume="0.5" data-track-index="14"></audio>
+      <audio id="sfx-carro2" src="assets/sfx/carro.wav" data-start="46.40" data-duration="3.00" data-volume="0.55" data-track-index="15"></audio>
+      <audio id="sfx-portacarro2" src="assets/sfx/portacarro.wav" data-start="49.70" data-duration="0.50" data-volume="0.5" data-track-index="16"></audio>
+      <audio id="sfx-brilho2" src="assets/sfx/brilho.wav" data-start="50.00" data-duration="1.60" data-volume="0.45" data-track-index="13"></audio>
+      <audio id="sfx-vivas" src="assets/sfx/vivas.wav" data-start="52.30" data-duration="2.20" data-volume="0.6" data-track-index="14"></audio>
+      <audio id="sfx-vivas2" src="assets/sfx/vivas.wav" data-start="56.60" data-duration="2.00" data-volume="0.45" data-track-index="15"></audio>
+      <audio id="sfx-sinos2" src="assets/sfx/sinos.wav" data-start="60.45" data-duration="1.20" data-volume="0.3" data-track-index="16"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

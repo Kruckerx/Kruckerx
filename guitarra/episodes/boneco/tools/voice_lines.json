@@ -1,0 +1,107 @@
+[
+ {
+  "id": "n01",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "No meu bairro nunca nevava. Até que, numa manhã de dezembro, caiu neve pela primeira vez.",
+  "dur": 5.205
+ },
+ {
+  "id": "n02",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "O Davi correu pra rua e fez o boneco de neve mais bonito do mundo.",
+  "dur": 3.989
+ },
+ {
+  "id": "d01",
+  "voice": "pf_dora",
+  "speed": 1.0,
+  "text": "Seu nome é Floco! Eu volto antes de você derreter. Prometo!",
+  "dur": 3.413
+ },
+ {
+  "id": "n03",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Mas no dia seguinte, a família do Davi precisou viajar.",
+  "dur": 3.584
+ },
+ {
+  "id": "n04",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "E o sol voltou. Forte. E o Floco começou a derreter.",
+  "dur": 3.115
+ },
+ {
+  "id": "n05",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Foi aí que a dona Cida, da padaria, achou um bilhete no cachecol.",
+  "dur": 3.648
+ },
+ {
+  "id": "c01",
+  "voice": "pf_dora",
+  "speed": 0.95,
+  "text": "Volto logo, Floco... Ah, não! Ele não pode derreter!",
+  "dur": 2.965
+ },
+ {
+  "id": "n06",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Ela trouxe gelo da padaria. O seu Jorge trouxe um guarda-sol.",
+  "dur": 3.797
+ },
+ {
+  "id": "n07",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "As crianças juntaram a neve que sobrou na sombra.",
+  "dur": 2.987
+ },
+ {
+  "id": "n08",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "E o bairro inteiro se revezou, de dia e de noite, cuidando do Floco.",
+  "dur": 3.947
+ },
+ {
+  "id": "n09",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Três dias depois, o carro do Davi virou a esquina.",
+  "dur": 2.88
+ },
+ {
+  "id": "d02",
+  "voice": "pf_dora",
+  "speed": 1.0,
+  "text": "O Floco... ainda tá aqui!",
+  "dur": 1.536
+ },
+ {
+  "id": "n10",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "E em volta dele, estava o bairro inteiro.",
+  "dur": 2.453
+ },
+ {
+  "id": "d03",
+  "voice": "pf_dora",
+  "speed": 1.0,
+  "text": "Vocês cuidaram dele pra mim? Obrigado, gente!",
+  "dur": 2.688
+ },
+ {
+  "id": "n11",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "A neve nunca mais voltou. Mas todo dezembro, o bairro se junta para lembrar da promessa que todo mundo ajudou a cumprir.",
+  "dur": 6.955
+ }
+]
