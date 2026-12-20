@@ -1,0 +1,114 @@
+[
+ {
+  "id": "n01",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Na minha vila, quem entrega as cartas é o seu Tião. E o Pipoca vai sempre junto.",
+  "dur": 4.821
+ },
+ {
+  "id": "n02",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Mas na véspera de Natal, o seu Tião escorregou no gelo e torceu o pé.",
+  "dur": 4.053
+ },
+ {
+  "id": "t01",
+  "voice": "pm_santa",
+  "speed": 1.0,
+  "text": "Ai, ai! E agora? Hoje é o dia mais importante do ano!",
+  "dur": 3.243
+ },
+ {
+  "id": "n03",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "O Pipoca olhou para a bolsa de cartas. Pegou com a boca. E saiu correndo.",
+  "dur": 4.267
+ },
+ {
+  "id": "t02",
+  "voice": "pm_santa",
+  "speed": 1.0,
+  "text": "Pipoca, volta aqui!",
+  "dur": 1.429
+ },
+ {
+  "id": "n04",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "De casa em casa, ele arranhava a porta e deixava uma carta.",
+  "dur": 3.563
+ },
+ {
+  "id": "n05",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "A última era para a dona Lurdes, que morava sozinha e não recebia nada fazia anos.",
+  "dur": 4.907
+ },
+ {
+  "id": "l01",
+  "voice": "pf_dora",
+  "speed": 0.9,
+  "text": "Uma carta... pra mim?",
+  "dur": 1.515
+ },
+ {
+  "id": "n06",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Era um convite do seu Tião: venha passar o Natal com a gente.",
+  "dur": 3.669
+ },
+ {
+  "id": "n07",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Mas na volta, começou a nevar forte. E o Pipoca se perdeu no escuro.",
+  "dur": 4.075
+ },
+ {
+  "id": "n08",
+  "voice": "pm_alex",
+  "speed": 1.05,
+  "text": "Quando a vila viu o seu Tião procurando de muleta, todo mundo pegou uma lanterna.",
+  "dur": 4.331
+ },
+ {
+  "id": "v01",
+  "voice": "pm_santa",
+  "speed": 1.0,
+  "text": "Pipoca! Pipoca!",
+  "dur": 1.323
+ },
+ {
+  "id": "n09",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Até que um latido respondeu, lá do fundo da praça.",
+  "dur": 2.944
+ },
+ {
+  "id": "n10",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "Naquela noite, a ceia foi na casa do seu Tião. E a mesa nunca esteve tão cheia.",
+  "dur": 4.757
+ },
+ {
+  "id": "l02",
+  "voice": "pf_dora",
+  "speed": 0.92,
+  "text": "Obrigada, Pipoca. Esse foi o melhor Natal da minha vida.",
+  "dur": 3.328
+ },
+ {
+  "id": "n11",
+  "voice": "pm_alex",
+  "speed": 1.0,
+  "text": "E desde então, todo ano, o Pipoca entrega um convite a mais.",
+  "dur": 3.733
+ }
+]
