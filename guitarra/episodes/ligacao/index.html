@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script src="assets/timing.js"></script>
+    <script src="assets/cartoon.js"></script>
+    <script src="assets/town.js"></script>
+    <script src="assets/props.js"></script>
+    <script src="assets/sets.js"></script>
+    <script src="assets/rain.js"></script>
+    <script src="assets/serra.js"></script>
+    <script src="assets/cast.js"></script>
+    <script src="assets/eplib.js"></script>
+    <script src="assets/scenes/c1.js"></script>
+    <script src="assets/scenes/c2.js"></script>
+    <script src="assets/scenes/c3.js"></script>
+    <script src="assets/scenes/c4.js"></script>
+    <style>
+      @font-face { font-family: 'Fredoka'; src: url('assets/fonts/fredoka-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+    </style>
+  </head>
+  <body>
+    <!-- ELE LIGAVA TODO DIA ÀS SETE -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="107.09" data-width="1080" data-height="1920">
+      <div id="c1" data-composition-id="c1" data-composition-src="compositions/c1.html" data-start="0.0" data-duration="25.57" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c2" data-composition-id="c2" data-composition-src="compositions/c2.html" data-start="25.574" data-duration="27.43" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c3" data-composition-id="c3" data-composition-src="compositions/c3.html" data-start="53.0" data-duration="27.90" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="c4" data-composition-id="c4" data-composition-src="compositions/c4.html" data-start="80.9" data-duration="26.19" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="107.09" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 5"></div>
+      <audio id="vo-b01" src="assets/voice/b01.wav" data-start="1.000" data-duration="5.900" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-b02" src="assets/voice/b02.wav" data-start="7.700" data-duration="3.985" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-a01" src="assets/voice/a01.wav" data-start="13.085" data-duration="4.965" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-b03" src="assets/voice/b03.wav" data-start="18.550" data-duration="2.850" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-a02" src="assets/voice/a02.wav" data-start="21.800" data-duration="2.774" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-b04" src="assets/voice/b04.wav" data-start="25.574" data-duration="6.530" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-b05" src="assets/voice/b05.wav" data-start="32.904" data-duration="7.714" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-b06" src="assets/voice/b06.wav" data-start="41.318" data-duration="4.230" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-b07" src="assets/voice/b07.wav" data-start="46.748" data-duration="5.860" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l01" src="assets/voice/l01.wav" data-start="54.808" data-duration="7.955" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l02" src="assets/voice/l02.wav" data-start="63.763" data-duration="7.167" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l03" src="assets/voice/l03.wav" data-start="71.630" data-duration="8.206" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-a03" src="assets/voice/a03.wav" data-start="81.436" data-duration="2.930" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-b08" src="assets/voice/b08.wav" data-start="85.066" data-duration="2.370" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-b09" src="assets/voice/b09.wav" data-start="89.036" data-duration="5.480" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-b10" src="assets/voice/b10.wav" data-start="95.516" data-duration="7.369" data-volume="1" data-track-index="10"></audio>
+      <audio id="trilha" src="assets/music/trilha.wav" data-start="0" data-duration="107.09" data-volume="0.85" data-track-index="11"></audio>
+      <audio id="ambiente" src="assets/music/ambiente.wav" data-start="0" data-duration="107.09" data-volume="1" data-track-index="12"></audio>
+      <audio id="sfx-toque1" src="assets/sfx/toque.wav" data-start="0.15" data-duration="2.00" data-volume="0.55" data-track-index="13"></audio>
+      <audio id="sfx-toque2" src="assets/sfx/toque.wav" data-start="2.15" data-duration="1.70" data-volume="0.45" data-track-index="14"></audio>
+      <audio id="sfx-vibra1" src="assets/sfx/vibra.wav" data-start="4.00" data-duration="0.90" data-volume="0.3" data-track-index="15"></audio>
+      <audio id="sfx-vibra2" src="assets/sfx/vibra.wav" data-start="5.60" data-duration="0.90" data-volume="0.25" data-track-index="16"></audio>
+      <audio id="sfx-caixa" src="assets/sfx/caixa.wav" data-start="11.10" data-duration="0.40" data-volume="0.6" data-track-index="13"></audio>
+      <audio id="sfx-toque3" src="assets/sfx/toque.wav" data-start="25.60" data-duration="2.00" data-volume="0.35" data-track-index="14"></audio>
+      <audio id="sfx-toque4" src="assets/sfx/toque.wav" data-start="29.25" data-duration="1.60" data-volume="0.35" data-track-index="15"></audio>
+      <audio id="sfx-toque5" src="assets/sfx/toque.wav" data-start="30.85" data-duration="1.70" data-volume="0.35" data-track-index="16"></audio>
+      <audio id="sfx-chamada1" src="assets/sfx/chamada.wav" data-start="53.05" data-duration="1.60" data-volume="0.4" data-track-index="13"></audio>
+      <audio id="sfx-clique1" src="assets/sfx/clique.wav" data-start="54.70" data-duration="0.15" data-volume="0.6" data-track-index="14"></audio>
+      <audio id="sfx-chamada2" src="assets/sfx/chamada.wav" data-start="98.50" data-duration="2.00" data-volume="0.35" data-track-index="15"></audio>
+      <audio id="sfx-clique2" src="assets/sfx/clique.wav" data-start="100.55" data-duration="0.15" data-volume="0.6" data-track-index="16"></audio>
+      <audio id="sfx-telefone" src="assets/sfx/telefone.wav" data-start="105.00" data-duration="1.60" data-volume="0.4" data-track-index="13"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+[
+ {
+  "id": "b01",
+  "voice": "Sulafat",
+  "style": "Moça brasileira de 24 anos narrando a própria história, voz natural e íntima, como quem conta um segredo para uma amiga; sotaque brasileiro, ritmo calmo com pausas naturais. Tom levemente misterioso.",
+  "text": "Todo dia, às sete da noite, um desconhecido me ligava procurando uma tal de Marta.",
+  "dur": 5.9
+ },
+ {
+  "id": "b02",
+  "voice": "Sulafat",
+  "style": "Moça brasileira de 24 anos narrando a própria história, voz natural e íntima, como quem conta um segredo para uma amiga; sotaque brasileiro, ritmo calmo com pausas naturais. Um pouco solitária.",
+  "text": "Eu tinha acabado de me mudar pra cidade grande. Não conhecia ninguém.",
+  "dur": 4.08
+ },
+ {
+  "id": "a01",
+  "voice": "Algenib",
+  "style": "Senhor brasileiro de 82 anos ao telefone, voz doce, cansada e um pouco trêmula, falando devagar, cheio de carinho e esperança.",
+  "text": "Alô? Marta? Sou eu, o Antônio.",
+  "dur": 5.19
+ },
+ {
+  "id": "b03",
+  "voice": "Sulafat",
+  "style": "Moça brasileira de 24 anos ao telefone, sem graça e gentil, falando com um senhor desconhecido.",
+  "text": "Desculpa, senhor... é engano.",
+  "dur": 2.85
+ },
+ {
+  "id": "a02",
+  "voice": "Algenib",
+  "style": "Senhor brasileiro de 82 anos, voz doce e trêmula, decepcionado mas educado, quase sussurrando.",
+  "text": "Ah... perdão, minha filha.",
+  "dur": 2.83
+ },
+ {
+  "id": "b04",
+  "voice": "Sulafat",
+  "style": "Moça brasileira de 24 anos narrando a própria história, voz natural e íntima, como quem conta um segredo para uma amiga; sotaque brasileiro, ritmo calmo com pausas naturais. Ritmo crescente, divertida no final.",
+  "text": "No dia seguinte, às sete em ponto, ele ligou de novo. E no outro. E no outro.",
+  "dur": 6.53
+ },
+ {
+  "id": "b05",
+  "voice": "Sulafat",
+  "style": "Moça brasileira de 24 anos narrando a própria história, voz natural e íntima, como quem conta um segredo para uma amiga; sotaque brasileiro, ritmo calmo com pausas naturais. Carinhosa, sorrindo enquanto fala.",
+  "text": "Eu parei de corrigir. Ele me contava do bolo de fubá, do passarinho na janela... e perguntava do meu dia.",
+  "dur": 7.86
+ },
+ {
+  "id": "b06",
+  "voice": "Sulafat",
+  "style": "Moça brasileira de 24 anos narrando a própria história, voz natural e íntima, como quem conta um segredo para uma amiga; sotaque brasileiro, ritmo calmo com pausas naturais. Doce, emocionada, sorrindo.",
+  "text": "Sem perceber, aquela ligação virou a melhor parte do meu dia.",
+  "dur": 4.23
+ },
+ {
+  "id": "b07",
+  "voice": "Sulafat",
+  "style": "Moça brasileira de 24 anos narrando a própria história, voz natural e íntima, como quem conta um segredo para uma amiga; sotaque brasileiro, ritmo calmo com pausas naturais. Tensa e preocupada, com uma pausa dramática antes do final.",
+  "text": "Até que, numa terça, deu sete horas... e o telefone não tocou.",
+  "dur": 5.86
+ },
+ {
+  "id": "l01",
+  "voice": "Gacrux",
+  "style": "Mulher brasileira de 50 anos ao telefone, com a voz embargada de choro, nervosa e cansada.",
+  "text": "Alô? É a Marta? O meu pai está no hospital... ele só fala o seu nome.",
+  "dur": 8.01
+ },
+ {
+  "id": "l02",
+  "voice": "Gacrux",
+  "style": "Mulher brasileira de 50 anos num corredor de hospital, falando baixo, triste e carinhosa.",
+  "text": "A Marta era a minha mãe. Ela morreu faz dez anos. Esse número era dela.",
+  "dur": 7.46
+ },
+ {
+  "id": "l03",
+  "voice": "Gacrux",
+  "style": "Mulher brasileira de 50 anos, emocionada, com a voz falhando e um pequeno sorriso triste no final.",
+  "text": "Ele tem Alzheimer. Esqueceu todo mundo... menos das ligações das sete.",
+  "dur": 8.49
+ },
+ {
+  "id": "a03",
+  "voice": "Algenib",
+  "style": "Senhor brasileiro de 82 anos numa cama de hospital, voz fraca e rouca, mas com uma alegria enorme e emocionada.",
+  "text": "Marta... você veio.",
+  "dur": 2.93
+ },
+ {
+  "id": "b08",
+  "voice": "Sulafat",
+  "style": "Moça brasileira de 24 anos segurando a mão de um senhor no hospital, emocionada, segurando o choro, com muita ternura.",
+  "text": "Vim, Antônio. Eu tô aqui.",
+  "dur": 2.37
+ },
+ {
+  "id": "b09",
+  "voice": "Sulafat",
+  "style": "Moça brasileira de 24 anos narrando a própria história, voz natural e íntima, como quem conta um segredo para uma amiga; sotaque brasileiro, ritmo calmo com pausas naturais. Aliviada e feliz, calorosa.",
+  "text": "Ele voltou pra casa. E eu ganhei uma família, na cidade onde eu não conhecia ninguém.",
+  "dur": 5.48
+ },
+ {
+  "id": "b10",
+  "voice": "Sulafat",
+  "style": "",
+  "text": "Hoje, às sete da noite, o telefone ainda toca. Só que agora... sou eu que ligo."
+ }
+]
