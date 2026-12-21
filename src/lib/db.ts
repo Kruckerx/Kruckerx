@@ -2,7 +2,7 @@ import { createClient, type Client, type ResultSet } from "@libsql/client";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { MENU_VERSION, seedCategories, seedGroups, seedProducts, seedSettings } from "./seed-data.ts";
+import { MENU_VERSION, seedPhotos, seedCategories, seedGroups, seedProducts, seedSettings } from "./seed-data.ts";
 import { hashPassword } from "./password.ts";
 
 const SCHEMA = `
@@ -173,11 +173,11 @@ function seedStatements(): Stmt[] {
     prodIds.set(p.slug, i + 1);
     out.push(
       st(
-        `INSERT INTO products (id, category_id, slug, name, description, ingredients, price_cents, kind, pricing_mode, combo_slots, needs_review, featured, available, sort)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO products (id, category_id, slug, name, description, ingredients, price_cents, kind, pricing_mode, combo_slots, needs_review, featured, available, sort, image_url)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         i + 1, catIds.get(p.category)!, p.slug, p.name, p.description, JSON.stringify(p.ingredients ?? []), p.priceCents,
         p.kind ?? "item", p.pricingMode ?? "fixed", JSON.stringify(p.comboSlots ?? []), p.needsReview ? 1 : 0, p.featured ? 1 : 0,
-        p.available === false ? 0 : 1, i
+        p.available === false ? 0 : 1, i, seedPhotos.has(p.slug) ? `/fotos/${p.slug}.webp` : null
       )
     );
   });

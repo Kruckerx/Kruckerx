@@ -153,7 +153,10 @@ export const seedGroups: SeedGroup[] = [
     options: [["Com certeza", 0], ["Agradeço, não!", 0]], attachTo: ["monte-sua-batata"] },
 ];
 
-export const MENU_VERSION = "2";
+/** Fotos oficiais (cardápio Brendi) em public/fotos/<slug>.webp */
+export const seedPhotos = new Set<string>(["baconix", "barca", "batatas-palito", "cheese-crispy", "cheesy-doritos", "chicken-melt", "coca-cola-lata", "coca-cola-zero-lata", "combo-dois-burgers", "fanta-laranja-lata", "flamor", "golden-egg", "ifome-case-duo", "ifome-case-one", "jalapeno-smash", "mini-barca", "monte-seu-burger", "monte-seu-combo", "monte-sua-batata", "navio", "pack-one", "salad-crunch", "secret-crown", "smash-burger-original", "smash-burger-triplo", "smash-egg-duplo", "smash-egg", "smoke-rush", "x-gourmet-duplo", "x-gourmet"]);
+
+export const MENU_VERSION = "3";
 export const seedSettings: Record<string, string> = {
   min_order_cents: "2600",
   address: "Bairro do Engenho, Itatiba",
