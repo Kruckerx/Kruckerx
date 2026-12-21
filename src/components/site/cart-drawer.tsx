@@ -67,7 +67,7 @@ export function CartDrawer() {
                   <li key={line.key} className="cart-row flex gap-4 border-b border-white/5 py-5">
                     <div className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-coal">
                       {p.imageUrl ? (
-                        <img src={p.imageUrl.replace(/\.webp$/, "-640.webp")} alt="" className="h-full w-full object-cover" />
+                        <img src={p.imageUrl.replace(/\.webp$/, "-640.webp")} alt="" className={p.imageUrl.endsWith(".png") ? "h-full w-full object-contain p-1" : "h-full w-full object-cover"} />
                       ) : (
                         <span className="photo-slot grid h-full w-full place-items-center px-1 text-center" aria-hidden="true">
                           <span className="display text-[0.7rem] uppercase leading-none text-cream/70">{p.name}</span>

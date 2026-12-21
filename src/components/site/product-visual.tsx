@@ -15,17 +15,19 @@ export function ProductVisual({
   priority?: boolean;
 }) {
   if (product.imageUrl) {
+    const isWebp = product.imageUrl.endsWith(".webp");
+    const cutout = product.imageUrl.endsWith(".png"); // lanche com fundo transparente
     const base = product.imageUrl.replace(/\.webp$/, "");
     return (
       <div className={`relative ${className}`}>
         <img
           src={product.imageUrl}
-          srcSet={`${base}-640.webp 640w, ${product.imageUrl} 1600w`}
-          sizes={sizes}
+          srcSet={isWebp ? `${base}-640.webp 640w, ${product.imageUrl} 1600w` : undefined}
+          sizes={isWebp ? sizes : undefined}
           alt={product.name}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
-          className="h-full w-full object-cover"
+          className={cutout ? "h-full w-full object-contain p-[6%] drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)]" : "h-full w-full object-cover"}
         />
       </div>
     );
