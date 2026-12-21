@@ -221,8 +221,11 @@ export async function openDatabase(url: string, authToken?: string): Promise<Db>
 
 /** Turso na nuvem quando configurado; senão um arquivo SQLite local. */
 function databaseUrl() {
-  const remote = process.env.TURSO_DATABASE_URL || process.env.LIBSQL_URL;
-  if (remote) return { url: remote, authToken: process.env.TURSO_AUTH_TOKEN || process.env.LIBSQL_AUTH_TOKEN };
+  const env = process.env;
+  const remote = env.TURSO_DATABASE_URL || env.IFOME_TURSO_DATABASE_URL || env.LIBSQL_URL;
+  if (remote) {
+    return { url: remote, authToken: env.TURSO_AUTH_TOKEN || env.IFOME_TURSO_AUTH_TOKEN || env.LIBSQL_AUTH_TOKEN };
+  }
   if (process.env.VERCEL) console.warn("[ifome] Banco permanente não configurado: usando /tmp (os dados podem ser perdidos).");
   const file = process.env.DATABASE_PATH || (process.env.VERCEL ? "/tmp/ifome/ifome.db" : path.join(process.cwd(), "data", "ifome.db"));
   return { url: `file:${file}` };
