@@ -1,0 +1,68 @@
+[
+ {
+  "id": "n01",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "Eu dei dois reais pra um menino no semáforo. Quinze anos depois, esse menino salvou a minha vida. E eu só descobri no último segundo."
+ },
+ {
+  "id": "n02",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "Todo dia, às seis da tarde, ele vendia bala no sinal da avenida. Mas entre um carro e outro, ele fazia uma coisa que ninguém fazia: abria um caderno e estudava."
+ },
+ {
+  "id": "n03",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "Um dia, eu baixei o vidro e perguntei o que ele queria ser."
+ },
+ {
+  "id": "m01",
+  "voice": "Leda",
+  "model": "gemini-3.1-flash-tts-preview",
+  "text": "Médico, tio. Pra cuidar da minha vó."
+ },
+ {
+  "id": "n04",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "Eu ri, mas de orgulho. Comecei a comprar uma bala todo dia. Depois, levei pra ele os meus livros velhos, de quando eu sonhei em estudar. Ele leu todos."
+ },
+ {
+  "id": "n05",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "Até que um dia o sinal abriu, e ele não estava lá. Nem no outro dia. Nunca mais. Eu achei que a vida tinha engolido aquele menino."
+ },
+ {
+  "id": "n06",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "Quinze anos depois, eu passei mal no meio de uma corrida. Infarto. Acordei no hospital, com um médico jovem segurando a minha mão."
+ },
+ {
+  "id": "d01",
+  "voice": "Achird",
+  "model": "gemini-3.1-flash-tts-preview",
+  "text": "Calma, tio. Agora quem cuida do senhor sou eu. Lembra de mim? Do sinal da avenida?"
+ },
+ {
+  "id": "n07",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "Era ele. No bolso do jaleco, uma bala de hortelã. E na mesa dele, o meu livro velho, todo rabiscado."
+ },
+ {
+  "id": "d02",
+  "voice": "Achird",
+  "model": "gemini-3.1-flash-tts-preview",
+  "text": "A minha vó viu eu me formar. Mas foi o senhor que me fez acreditar."
+ },
+ {
+  "id": "n08",
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-tts",
+  "text": "Hoje, eu ainda paro naquele sinal toda tarde. Tem outro menino lá, com um caderno aberto. E eu sempre compro uma bala."
+ }
+]
