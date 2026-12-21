@@ -63,7 +63,7 @@ O cardápio completo (preços, descrições, combos, piscina, monte seu burger/b
 | Monte seu Combo | Cardápio diz "a partir de R$ 41,50", mas a soma dos itens mais baratos dá R$ 46,99. Confirmar a regra/desconto |
 | New Burgers com "a partir de" | Variações de preço não foram informadas; cadastrado o preço base |
 | Itens em falta (Chicken Melt, Salad Crunch, Smash Egg, Jalapeño Smash, Cheese Crispy, Pack One) | Cadastrados como esgotados; reativar no painel quando voltarem |
-| Fotografias oficiais | Recortadas do cardápio Brendi (public/fotos). Falta só a do Smash Burger Duplo; fotos em alta resolução podem ser enviadas pelo painel |
+| Fotografias oficiais | Originais do cardápio Brendi em public/fotos (lanches de fundo branco recortados em PNG). Podem ser trocadas pelo painel |
 
 ## Fotografia
 
