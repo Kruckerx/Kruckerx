@@ -1,0 +1,77 @@
+[
+ {
+  "id": "n01",
+  "take": "l_sul_b1",
+  "text": "Toda noite, às dez em ponto, alguém batia três vezes na minha parede. O problema é que o apartamento do lado estava vazio há dois anos."
+ },
+ {
+  "id": "n02",
+  "take": "l_sul_b1",
+  "text": "Eu tinha acabado de me mudar. Cidade nova, sozinha, sem conhecer ninguém. Na primeira noite, eu achei que era o cano."
+ },
+ {
+  "id": "n03",
+  "take": "l_sul_b1",
+  "text": "Na segunda, eu colei o ouvido na parede. Toc. Toc. Toc. Cano não conta até três."
+ },
+ {
+  "id": "n04",
+  "take": "l_sul_b1",
+  "text": "Desci correndo e chamei o seu Ademir, o porteiro."
+ },
+ {
+  "id": "p01",
+  "take": "porteiro",
+  "text": "Moça... nesse apartamento não mora ninguém, não."
+ },
+ {
+  "id": "n05",
+  "take": "l_sul_b2",
+  "text": "Ele abriu a porta. Tudo escuro, poeira no chão, nenhuma pegada. E aí, na nossa frente, a parede bateu."
+ },
+ {
+  "id": "n06",
+  "take": "l_sul_b2",
+  "text": "Naquela noite, eu fiz uma coisa que ninguém faz. Eu bati de volta. Três vezes. Silêncio. E então, bem baixinho, duas batidas."
+ },
+ {
+  "id": "n07",
+  "take": "l_sul_b2",
+  "text": "Virou o nosso segredo. Três batidas, e eu respondia duas. Eu não sabia quem era. Mas, pela primeira vez naquela cidade, alguém me dava boa noite."
+ },
+ {
+  "id": "n08",
+  "take": "l_sul_b3",
+  "text": "Até a noite em que eu não respondi. Vazamento de gás. Eu apaguei no chão da cozinha. E, do outro lado, alguém bateu três vezes. E de novo. E de novo."
+ },
+ {
+  "id": "n09",
+  "take": "l_sul_b3",
+  "text": "Eu acordei na calçada, com os bombeiros, o seu Ademir, e um menino de pijama que eu nunca tinha visto."
+ },
+ {
+  "id": "k01",
+  "take": "l_theo",
+  "text": "Você não respondeu. Aí eu chamei todo mundo."
+ },
+ {
+  "id": "n10",
+  "take": "l_sul_n10",
+  "text": "O nome dele era Theo. Morava no apartamento de trás. A mãe trabalhava de noite, e ele ficava sozinho, com medo do escuro. O som atravessava o apartamento vazio."
+ },
+ {
+  "id": "k02",
+  "take": "l_theo2",
+  "text": "Três batidas é pra perguntar: tem alguém aí?"
+ },
+ {
+  "id": "n11",
+  "take": "l_sul_b3",
+  "text": "E duas batidas, eu descobri, quer dizer: tô aqui."
+ },
+ {
+  "id": "n12",
+  "take": "l_sul_b3",
+  "text": "Hoje, às dez em ponto, eu ainda escuto três batidas na parede. E nunca mais ninguém dormiu sozinho naquele prédio."
+ }
+]
