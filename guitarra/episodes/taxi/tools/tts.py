@@ -10,24 +10,30 @@ T1 = ['Meu avô tinha um táxi, e uma regra: quem entra chorando, não paga.',
  'Um mês depois, meu avô comprou o táxi dele.',
  'Aí, numa noite de chuva, entrou uma moça. Encharcada. Chorando tanto, que nem conseguia falar. Ele perguntou: pra onde? E ela só disse:',
  'Meu avô desligou o taxímetro, e dirigiu a noite inteira. Passou pela praia, passou pela ponte, comprou pão de queijo. E não perguntou nada.',
- 'Quando o sol nasceu, ela contou. Tinha reprovado pela terceira vez, e ia desistir de ser médica.',
+ 'Quando o sol nasceu, ela contou. Tinha perdido o emprego, tinha perdido a casa, e não tinha pra onde voltar.',
  'Ele deu a última bala de café pra ela, e falou:',
- 'Não era caminho.',
- 'Quinze anos depois, numa madrugada, o coração do meu avô falhou.',
- 'O hospital mais perto era particular. Operaram ele correndo. Seis horas. E ele viveu.',
- 'Aí, veio o envelope com a conta. A gente ia ter que vender o táxi, e não pagava nem a metade. Minha mãe abriu, tremendo.',
- 'Dentro, tinha uma bala de café. E a conta, zerada, com uma frase escrita à mão:',
- 'A médica estava na porta. Foi ela que operou o meu avô.',
- 'Meu avô, que nunca chorava na frente de ninguém, chorou. E eu saí correndo, pra buscar a caixinha de lenço.',
+ 'Ela não sabia.',
+ 'Mas ele ensinou. E ela dirigiu aquele táxi um ano inteiro, de madrugada, até juntar dinheiro pra recomeçar a vida.',
+ 'Vinte e dois anos depois, quase ninguém mais pegava táxi. E o meu avô teve que vender o dele.',
+ 'No último dia, ele entregou a chave, e foi embora a pé, na chuva. E ele, que nunca chorava na frente de ninguém, chorou.',
+ 'Aí, um carro amarelo parou do lado dele. A motorista abriu a porta, e perguntou: pra onde? Meu avô só conseguiu dizer:',
+ 'Ela desligou o taxímetro, abriu o porta-luvas, e tirou uma caixinha de lenço e uma bala de café.',
+ 'Ela tinha quarenta táxis. E, na porta de cada um, estava escrita a regra do meu avô.',
+ 'E sabe quem tinha comprado o táxi dele? Ela. Pra devolver.',
  'Hoje, o táxi é meu. E a regra continua a mesma.']
-AVO = ['Filha, lágrima já custa caro demais.', 'Então, eu te deixo na faculdade. É caminho.']
+AVO = ['Filha, lágrima já custa caro demais.']
+AV2 = ['Você sabe dirigir? Então, senta aqui na frente.', 'Pra qualquer lugar.']
 MOT = ['São vinte e dois reais.']
-MOC = ['Pra qualquer lugar.', 'Quem entra chorando, não paga.', 'O senhor me deixou na faculdade. Era caminho.']
+MOC = ['Quem entra chorando, não paga. Foi o senhor que me ensinou.']
 P = '\n\n'
 TAKES = {
- 'na1': ('Achird', N, P.join(T1[:9])),
- 'na2': ('Achird', N, P.join(T1[9:])),
+ 'na1': ('Achird', N, P.join(T1[:8])),
+ 'na2': ('Achird', N, P.join(T1[8:])),
  'avo': ('Algenib', 'Senhor brasileiro de 68 anos, taxista, carinhoso, voz grave e rouca, calmo, com um sorriso. Pausa longa entre as frases.', P.join(AVO)),
+ 'mo1': ('Despina', 'Mulher brasileira jovem, exausta de tanto chorar, voz baixa e trêmula, dizendo ao taxista para onde quer ir: qualquer lugar serve.', 'Pra qualquer lugar, moço. Qualquer lugar.'),
+ 'av2': ('Algenib', 'Senhor brasileiro, taxista, carinhoso, voz grave e rouca. A primeira frase é animada e gentil. A segunda é dita anos depois, chorando baixinho. Pausa longa entre as duas.', P.join(AV2)),
  'mot': ('Charon', 'Motorista de táxi brasileiro de 45 anos, seco, cansado, indiferente, sem emoção.', P.join(MOT)),
- 'moc': ('Despina', 'Mulher brasileira, voz doce, emocionada, com nó na garganta, falando baixinho. Pausa longa entre as frases.', P.join(MOC)),
+ 'moc': ('Despina', 'Mulher brasileira, de 45 anos, voz doce, sorrindo, emocionada.', P.join(MOC)),
 }
+
+# como cada gravação foi feita (todas gratuitas): narração em gemini-2.5-flash-preview-tts; personagens em gemini-3.1-flash-tts-preview

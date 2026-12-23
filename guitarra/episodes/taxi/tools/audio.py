@@ -121,31 +121,43 @@ def batuque(t0, t1, b, v):
         if m in (0, 3, 5, 6): caixa(t, v * (.9 if m in (3, 6) else .5))
         k += 1
 def cor(t, v=1.0, d=1.2): surdo(t, v); surdo(t + .26, v * .7)
-B_ = .42
-# 1. a final
-batuque(.1, 5.3, .5, .55); pads(.1, ['Am', 'F'], 2.6, .3, 1100); place(mus, piano(45, .8, 3), 7.05); pads(7.0, ['Am'], 1.6, .22, 700)
-batuque(8.7, 13.8, .46, .7); pno(8.8, .36, .4, 0, 9, tr=12, until=13.6); pads(8.7, ['F', 'G'], 2.5, .3, 1300); place(mus, trem((64, 67, 70), 1.9, .7), 14.0)
-for i in range(6): cor(16.2 + i * 1.25, .4)
-pads(16.1, ['Am', 'Dm', 'E'], 2.55, .24, 750)
-# 2. o cochicho
-batuque(23.9, 26.6, .42, .6); pads(26.8, ['Am', 'F'], 2.0, .24, 800); mbox(30.9, .4, .3, 0, 4, until=32.7); place(mus, piano(41, .8, 3.5), 32.85); place(mus, pad((41, 53, 57, 60), 2.0, .24, att=.6, bright=700), 32.8)
-for i in range(4): cor(35.0 + i * .95, .55)
-place(mus, trem((57, 60, 64), 2.2, .7), 36.9); pads(39.1, ['Dm', 'Am'], 2.6, .32, 900); tema(39.3, .62, .3, 0, 0, 6, tr=-12, until=44.0); place(mus, piano(38, .9, 3), 44.3); pads(44.3, ['Am', 'E'], 2.2, .22, 600)
-# 3. ele perdeu tudo
-arp(49.0, ['Am', 'Em', 'F', 'Dm', 'E'], 1.8, .3, until=58.2); pads(49.0, ['Am', 'Em', 'F', 'Dm', 'E'], 1.8, .22, 800); pno(58.6, .5, .3, 0, 3, tr=-12); pads(58.3, ['F'], 2.8, .24, 800)
-for i in range(12): place(mus, pizz(60 + [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19][i], .4), 61.4 + i * .125)
-pads(63.1, ['Dm', 'Am'], 1.8, .24, 800); batuque(66.7, 71.5, .44, .85); pads(66.7, ['F', 'G', 'C'], 1.7, .44, 1900); tema(67.0, .3, .5, 0, 15, 8, until=71.6); pads(71.8, ['Am', 'F', 'Dm'], 2.0, .24, 800)
-# 4. esse gol não é meu
-pno(78.0, .6, .28, 0, 7, tr=-12, until=83.4); pads(77.8, ['F', 'C', 'G'], 2.0, .28, 900); place(mus, piano(45, .7, 3), 86.0); arp(87.2, ['Am', 'F'], 2.3, .28, until=92.0); pads(87.2, ['Am', 'F'], 2.4, .22, 800)
-mbox(92.4, .56, .3, 0, 14, until=100.2); pads(92.3, ['F', 'C', 'Am', 'F'], 2.1, .3, 950); arp(101.0, ['F', 'C', 'G'], 2.1, .28, until=107.2); tema(102.3, .6, .24, 0, 0, 6, tr=-12, until=107.0); pads(101.0, ['F', 'C', 'G'], 2.1, .24, 900)
-# 5. de novo o pênalti
-batuque(107.9, 115.2, .46, .55); bossa(107.9, .23, .5, ['F', 'G', 'C', 'F', 'G', 'C', 'F', 'G'], until=115.0); pno(108.0, .23, .36, 0, 23, tr=12, until=114.8)
-pads(115.6, ['F', 'C', 'Dm'], 2.1, .3, 950); mbox(116.0, .5, .3, 0, 7, until=121.8)
-for i in range(6): cor(122.6 + i * 1.12, .4)
-pads(122.3, ['Am', 'Dm', 'E'], 1.9, .22, 700); place(mus, trem((57, 60, 64), 3.0, .9), 128.8)
-VT = 132.6; tema(VT, .33, .55, 0, 0, 23, until=140.2); pads(VT, HARM, 1.32, .5, 1900); batuque(VT, 140.0, .44, .7); arp(VT, HARM, 1.32, .34, until=140.2)
-bossa(140.6, .3, .4, ['F', 'G', 'C', 'F', 'G'], until=146.5); mbox(140.8, .3, .28, 15, 8)
-VF = 150.3; pads(VF, ['F', 'G', 'C'], 1.3, .4, 1700); tema(VF, .33, .42, 0, 15, 8, until=154.4); pno(VF, .33, .4, 15, 8, tr=12); place(mus, pad(CH['C'], 3, .34, att=.1, bright=1300), 154.0); mbox(BLACK + .1, .22, .36, 15, 5)
+def valsa2(t0, b, v, h, until=1e9):
+    for i, c in enumerate(h):
+        for q, js, g in ((0, (0,), 1.1), (1, (1, 2, 3), .42), (2, (1, 2, 3), .36)):
+            t = t0 + (i * 3 + q) * b
+            if t >= until: return
+            for k in js: place(mus, piano(CH[c][k], v * g, 1.3), t)
+MEL = [(0, 76, 2), (2, 74, 1), (3, 72, 2), (5, 69, 1), (6, 72, 2), (8, 74, 1), (9, 67, 3), (12, 76, 2), (14, 79, 1), (15, 77, 2), (17, 72, 1), (18, 74, 2), (20, 71, 1), (21, 72, 3)]
+HV = ['C', 'Am', 'F', 'G', 'C', 'F', 'G', 'C']
+def canto(t0, b, v, i0=0, n=99, tr=0, until=1e9, como='pno'):
+    for o, m, d in MEL[i0:i0 + n]:
+        t = t0 + (o - MEL[i0][0]) * b
+        if t >= until: return
+        if como == 'pno': place(mus, piano(m + tr, v, 1.8), t)
+        elif como == 'caixinha': place(mus, musicbox(m + tr + 12, v), t)
+        else: place(vio, violin(m + tr, min(d * b, until - t) * .96, v, 0, 1), t)
+# 1. a regra
+valsa2(.1, .36, .34, HV, until=8.4); canto(.1, .36, .42, until=8.2); place(mus, pizz(48, .9), 9.4); canto(10.9, .3, .36, 0, 10, until=15.0, como='caixinha'); pads(10.6, ['F', 'C'], 2.3, .22, 1000)
+valsa2(15.5, .3, .32, ['G', 'C', 'F', 'G', 'C', 'F'], until=20.8); pads(21.3, ['F', 'C', 'G'], 2.0, .28, 1000); canto(21.6, .5, .28, 0, 8, until=27.2); arp(27.9, ['Am', 'F'], 2.2, .24, until=32.0)
+# 2. vinte e dois reais
+pads(32.6, ['Am', 'Em', 'F', 'Dm', 'E'], 1.9, .3, 750); canto(33.0, .62, .26, 0, 9, tr=-12, until=41.4); place(mus, piano(33, .8, 3.5), 42.0); pads(44.9, ['F', 'C'], 2.1, .32, 1200); canto(45.2, .42, .34, 11, 3, until=49.0)
+# 3. qualquer lugar
+arp(49.6, ['Am', 'F', 'Dm', 'E', 'Am'], 2.3, .26, until=61.0); pads(49.6, ['Am', 'F', 'Dm', 'E', 'Am'], 2.3, .2, 700); place(mus, piano(45, .6, 3), 61.3); pads(61.3, ['F'], 3.6, .22, 700)
+valsa2(66.95, .34, .34, ['C', 'Am', 'F', 'G', 'C', 'F', 'G', 'C'], until=75.6); canto(66.95, .34, .4, until=75.6); canto(66.95, .34, .22, until=75.6, como='vio')
+# 4. é caminho
+pads(76.5, ['F', 'C'], 2.0, .36, 1300); canto(76.7, .55, .3, 0, 5, until=79.6); arp(79.8, ['Am', 'F', 'G'], 1.6, .24, until=84.4); pads(84.8, ['F', 'C', 'F', 'G', 'C'], 1.75, .3, 1100); canto(85.0, .5, .32, 0, 14, until=91.5, como='caixinha')
+for i in range(8): place(mus, pizz([48, 55, 52, 55, 48, 60, 58, 55][i], .8), 91.8 + i * .29)
+valsa2(94.4, .32, .36, ['C', 'F', 'G', 'C', 'Am', 'F', 'G', 'C'], until=102.4); canto(94.4, .32, .42, until=102.6); canto(94.4, .32, .24, until=102.6, como='vio')
+# 5. vinte e dois anos depois
+arp(103.6, ['Am', 'Em', 'F', 'Dm'], 1.75, .26, until=110.0); pads(103.6, ['Am', 'Em', 'F', 'Dm'], 1.75, .2, 700); canto(110.4, .62, .28, 0, 10, tr=-12, until=117.6); pads(110.2, ['Am', 'Em', 'F', 'Dm', 'E'], 1.75, .28, 750); place(mus, piano(45, .7, 3.5), 117.9); pads(118.2, ['Am'], 1.8, .22, 600)
+place(mus, piano(41, .7, 3), 120.3); pads(120.3, ['F', 'C', 'Dm'], 2.7, .28, 900); canto(122.9, .56, .26, 0, 5, until=126.4); place(mus, piano(45, .5, 3), 128.9)
+arp(131.2, ['F', 'C', 'F'], 2.1, .28, until=137.2); pads(131.2, ['F', 'C', 'F'], 2.1, .26, 1000); canto(133.4, .34, .36, 0, 9, until=137.4, como='caixinha')
+pads(137.6, ['F', 'C', 'G'], 1.95, .34, 1200); canto(137.9, .56, .34, 0, 6, until=141.2); canto(140.6, .5, .4, 3, 4, until=143.2, como='vio')
+VT = 143.4; valsa2(VT, .3, .4, HV, until=149.9); canto(VT, .3, .55, until=149.8, como='vio'); canto(VT, .3, .36, tr=12, until=149.8); pads(VT, HV, .9, .42, 1800)
+pads(150.1, ['F'], 2.4, .28, 1000); mk = [60, 64, 67, 72, 76]
+for i, m in enumerate(mk): place(mus, piano(m, .5, 2.4), 152.45 + i * .1)
+pads(152.5, ['C', 'F'], 1.6, .42, 1700); canto(153.0, .4, .4, 9, 5, until=155.4, como='vio')
+VF = 155.7; valsa2(VF, .34, .38, HV, until=BLACK + .6); canto(VF, .34, .44, until=BLACK + .3); canto(VF, .34, .3, until=BLACK, como='vio'); pads(VF, HV, 1.02, .34, 1700); place(mus, pad(CH['C'], 3, .34, att=.1, bright=1300), 164.0); canto(164.2, .28, .3, 9, 5, como='caixinha')
 mus += vio * .9
 
 # ---------------- ambience ----------------
@@ -154,12 +166,16 @@ def env(spans, sm=3):
     e = np.zeros(N)
     for a, b, v in spans: e[int(a * SR):int(b * SR)] = v
     return lp(e, sm)
-amb += lp(nz, 300) * env([(0, 45.6, .14), (45.7, 63, .2), (63, 66.5, .22), (66.6, 100.7, .12), (100.8, 107.3, .14), (107.4, 154, .16)])
-# torcida: muitas vozes (ruído filtrado em formantes, com ondas lentas)
-vo = sum(bp(rng.standard_normal(N), a, b_) * g_ for a, b_, g_ in ((250, 520, 1.2), (560, 980, 1.0), (1500, 2500, .35))) * (.75 + .25 * lp(rng.standard_normal(N), 1.2) * 60).clip(.4, 1.3)
-amb += vo * env([(0, 5.2, .26), (5.2, 8.5, .08), (8.5, 13.9, .34), (13.9, 16, .16), (16, 23.8, .06), (23.8, 26.6, .38), (26.6, 34.5, .05), (35.9, 39, .04), (44.2, 45.6, .1), (48.6, 50.4, .06), (66.6, 71.4, .4), (71.4, 77.4, .2), (77.5, 83.6, .07), (89.1, 92.1, .06), (92.2, 100.7, .04), (112.7, 115.4, .28), (115.4, 122, .12), (122.1, 129.9, .03), (132.5, 140.3, .42), (140.3, 154, .1)], 2)
-for t in np.arange(46.0, 48.6, .85):
-    q = tt(.32); place(amb, np.sin(2 * np.pi * 4300 * q) * (np.sin(2 * np.pi * 28 * q) > 0) * np.sin(np.pi * q / .32) * .03, t)
+amb += lp(nz, 300) * env([(0, 166, .1)])
+# motor do carro
+mt = lp(np.sign(np.sin(2 * np.pi * np.cumsum(46 + 3 * np.sin(2 * np.pi * .31 * tN)) / SR)) + .5 * nz, 170)
+amb += mt * env([(0, 6.3, .16), (34.5, 41.7, .16), (41.7, 44.7, .08), (49.2, 51.6, .16), (54.3, 67.4, .07), (67.9, 72.7, .16), (72.7, 74.2, .06), (74.2, 76.2, .16), (91.7, 99.8, .16), (120, 122.7, .14), (131, 143.1, .06), (155.4, 163.4, .14)])
+# chuva e mar
+amb += (hp(nz, 1800) * .5 + bp(nz, 400, 1500) * .5) * env([(49.2, 67.9, .1), (67.9, 69.6, .05), (72.7, 76.2, .035), (112.75, 130.9, .1), (130.9, 143.1, .05)], 1.5)
+amb += bp(nz, 250, 1400) * (.5 + .5 * np.sin(2 * np.pi * tN / 5.2)) ** 2 * env([(70.05, 71.3, .22), (71.3, 72.7, .08), (76.3, 91.6, .2)], 1.5)
+for a, b in [(15.4, 27.3), (44.8, 49.1), (79, 91.6), (92, 94), (103, 109.6)]:
+    for t in np.arange(a + .4, b - .3, 1.75):
+        for k in range(3): q = tt(.09); place(amb, np.sin(2 * np.pi * np.cumsum(3000 + 900 * np.sin(2 * np.pi * 14 * q + k)) / SR) * np.sin(np.pi * q / .09) * .025, t + k * .11)
 
 # ---------------- sfx files ----------------
 def save(name, x, sr=SR):
@@ -192,6 +208,14 @@ t = tt(.6); save('pulo.wav', bp(rng.standard_normal(len(t)), 500, 2600) * np.sin
 t = tt(3.2); save('gol.wav', sum(bp(rng.standard_normal(len(t)), a, b_) * g_ for a, b_, g_ in ((300, 600, 1.2), (650, 1150, 1.1), (1700, 2700, .4))) * np.minimum(1, t / .15) * np.exp(-(t - .8).clip(0) / 1.2))
 t = tt(1.6); save('ooh.wav', sum(bp(rng.standard_normal(len(t)), a, b_) * g_ for a, b_, g_ in ((220, 420, 1.4), (450, 750, .7))) * np.minimum(1, t / .2) * np.exp(-(t - .4).clip(0) / .45))
 t = tt(2.6); save('onibus.wav', lp(np.sign(np.sin(2 * np.pi * np.cumsum(62 - 14 * t / 2.6) / SR)), 320) * np.sin(np.pi * (t / 2.6) ** .7) + np.where(t > 2.0, hp(rng.standard_normal(len(t)), 3000) * np.exp(-(t - 2.0).clip(0) / .15) * .5, 0))
+t = tt(.12); save('clique.wav', bp(rng.standard_normal(len(t)), 1500, 7000) * np.exp(-t / .004) + np.sin(2 * np.pi * 320 * t) * np.exp(-t / .015))
+t = tt(.6); save('papel.wav', bp(rng.standard_normal(len(t)), 1800, 8000) * np.sin(np.pi * t / .6) ** 2 * (.6 + .4 * np.sign(np.sin(2 * np.pi * 23 * t))))
+x = np.zeros(int(1.6 * SR)); q = tt(.03)
+for k in range(26): place(x, bp(rng.standard_normal(len(q)), 2500, 8000) * np.sin(np.pi * q / .03) * rng.uniform(.4, 1), k * .06 + rng.uniform(0, .02))
+save('caneta.wav', x)
+t = tt(.8); save('pneu.wav', (np.sin(2 * np.pi * np.cumsum(1150 + 160 * np.sin(2 * np.pi * 7 * t) - 300 * t) / SR) + .5 * bp(rng.standard_normal(len(t)), 900, 2600)) * np.sin(np.pi * t / .8) ** .7)
+t = tt(.5); save('buzina.wav', lp(np.sign(np.sin(2 * np.pi * 415 * t)) + np.sign(np.sin(2 * np.pi * 523 * t)), 2600) * ((t < .13) | (t > .22)) * np.minimum(1, (.5 - t) / .03))
+t = tt(1.0); save('coracao.wav', sum((t > o) * np.sin(2 * np.pi * 58 * t) * np.exp(-(t - o).clip(0) / .07) for o in (0, .24)))
 # ---------------- write stems ----------------
 def stem(name, x, peak):
     x = np.nan_to_num(x)

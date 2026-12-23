@@ -3,7 +3,7 @@ import json, re, html
 
 T = json.loads(open('assets/timing.js').read().split('=', 1)[1].strip().rstrip(';'))
 TOTAL, BLACK = T['total'], T['black']
-SCENES = [('c1', 0.0, 23.8), ('c2', 23.8, 24.8), ('c3', 48.6, 28.9), ('c4', 77.5, 29.9), ('c5', 107.4, TOTAL - 107.4)]
+SCENES = [('c1', 0.0, 32.25), ('c2', 32.25, 16.95), ('c3', 49.2, 27.1), ('c4', 76.3, 26.6), ('c5', 102.9, TOTAL - 102.9)]
 
 # ---------- scene sub-compositions ----------
 for sid, t0, dur in SCENES:
@@ -30,7 +30,7 @@ for sid, t0, dur in SCENES:
 ''')
 
 # ---------- captions ----------
-HL = {"goleiro","final","entrar","propósito","zero","último","pênalti","dezesseis","furada","nunca","ninguém","fraco","meio","passar","perdeu","ovo","time","emprego","amigos","quê","entende","doze","vergonha","copa","dez","famoso","chorando","gol","tudo","causa","televisão","ele","menino","doente","arquibancada","pai","óculos","ônibus","seleção","campinho","luvas","sessenta","joelho","silêncio","pegou","ombros","errou"}
+HL = {"táxi","regra","chorando","paga","taxímetro","lenço","café","louca","falir","lágrima","bondade","contou","morreu","nenhuma","vinte","reais","dele","chuva","encharcada","qualquer","lugar","inteira","praia","ponte","queijo","nada","sol","emprego","casa","voltar","última","dirigir","frente","sabia","ensinou","madrugada","recomeçar","ninguém","vender","chave","chorou","amarelo","onde","quarenta","porta","comprado","ela","devolver","meu","mesma"}
 def key(w): return re.sub(r'[^\wÀ-ÿ]', '', w.lower())
 def hlkey(w): return w.lower()
 chunks = []
@@ -66,7 +66,7 @@ for i, c in enumerate(chunks):
     c['end'] = min(nxt, max(min(c['words'][-1]['e'] + 0.6, BLACK - 0.8), c['words'][-1]['s'] + 0.26))
 cap_html, cap_js = [], []
 for i, c in enumerate(chunks):
-    cls = 'cap fala' if c['line'] in ('p01', 'm01', 'c01', 'c02') else 'cap'
+    cls = 'cap fala' if c['line'] in ('a01', 'a02', 'a03', 't01', 'm01', 'm03') else 'cap'
     spans = []
     for j, w in enumerate(c['words']):
         wid = f'w{i}_{j}'
@@ -104,13 +104,13 @@ for ln in T['lines']:
     aud.append(f'      <audio id="vo-{ln["id"]}" src="assets/voice/{ln["id"]}.wav" data-start="{ln["start"]:.3f}" data-duration="{ln["dur"]:.3f}" data-volume="1" data-track-index="10"></audio>')
 aud.append(f'      <audio id="trilha" src="assets/music/trilha.wav" data-start="0" data-duration="{TOTAL}" data-volume="0.85" data-track-index="11"></audio>')
 aud.append(f'      <audio id="ambiente" src="assets/music/ambiente.wav" data-start="0" data-duration="{TOTAL}" data-volume="1" data-track-index="12"></audio>')
-STEPS = [('passo.wav', 15.95 + i * .42, .3) for i in range(4)] + [('passo.wav', 27.3 + i * .42, .35) for i in range(4)] + [('passo.wav', 35.95 + i * .21, .45) for i in range(5)] + [('passo.wav', 50.6 + i * .48, .4) for i in range(3)] + [('passo.wav', 63.1 + i * .52, .3) for i in range(7)] + [('passo.wav', 127.05 + i * .21, .45) for i in range(6)]
+STEPS = [('passo.wav', 112.85 + i * .5, .35) for i in range(5)]
 SFX = [
-    ('sfx-chute0', 'chute.wav', 4.88, .35, .7, 13), ('sfx-apito0', 'apito.wav', 13.92, .75, .28, 13), ('sfx-chute1', 'chute.wav', 23.85, .35, .7, 13), ('sfx-def1', 'tapa.wav', 24.45, .35, .5, 13), ('sfx-chute2', 'chute.wav', 25.32, .35, .7, 14), ('sfx-def2', 'tapa.wav', 25.95, .35, .5, 13),
-    ('sfx-apito', 'apito.wav', 34.75, .6, .3, 13), ('sfx-chute3', 'chute.wav', 37.05, .35, .8, 13), ('sfx-pulo', 'pulo.wav', 39.35, .6, .4, 13), ('sfx-queda', 'chute.wav', 40.5, .35, .45, 13), ('sfx-ooh', 'ooh.wav', 43.7, 1.6, .5, 14),
-    *[(f'sfx-ovo{i}', 'ovo.wav', t, .28, .6, 13) for i, t in enumerate((46.65, 46.95, 47.24, 47.54, 47.85))], *[(f'sfx-pag{i}', 'pagina.wav', 61.4 + i * .125, .11, .35, 14) for i in range(12)],
-    ('sfx-copa', 'gol.wav', 66.6, 3.2, .4, 14), ('sfx-taca', 'brilho.wav', 68.95, 1.8, .3, 15), ('sfx-onibus', 'onibus.wav', 108.0, 2.6, .35, 14), ('sfx-povo', 'gol.wav', 112.75, 2.6, .25, 15), ('sfx-luva', 'tapa.wav', 120.9, .35, .25, 13),
-    ('sfx-chute4', 'chute.wav', 128.55, .35, .8, 13), ('sfx-pegou', 'tapa.wav', 131.9, .35, 1.0, 13), ('sfx-gol', 'gol.wav', 132.5, 3.2, .55, 14), ('sfx-palmas', 'aplauso.wav', 135.0, 3.0, .3, 15), ('sfx-fim', 'brilho.wav', BLACK + .1, 1.8, .3, 15),
+    ('sfx-off1', 'clique.wav', 5.25, .12, .8, 13), ('sfx-off2', 'clique.wav', 9.35, .12, 1.0, 13), ('sfx-porta', 'madeira.wav', 10.75, .5, .5, 13), ('sfx-lenco', 'papel.wav', 12.4, .6, .3, 13), ('sfx-bala', 'pop.wav', 13.6, .35, .5, 13), ('sfx-bala2', 'pop.wav', 24.5, .35, .35, 13),
+    ('sfx-reais', 'clique.wav', 41.75, .12, .7, 13), ('sfx-buzina', 'buzina.wav', 45.6, .5, .12, 13), ('sfx-off3', 'clique.wav', 66.9, .12, 1.0, 13), ('sfx-pao', 'papel.wav', 72.75, .6, .3, 13), ('sfx-bala3', 'pop.wav', 85.2, .35, .35, 13), ('sfx-pneu', 'pneu.wav', 92.35, .8, .22, 13), ('sfx-lixo', 'madeira.wav', 93.1, .5, .8, 14), ('sfx-buzina2', 'buzina.wav', 94.5, .5, .12, 13),
+    *[(f'sfx-moeda{i}', 'moeda.wav', 100.1 + i * .42, .4, .22, 13) for i in range(5)], ('sfx-chave', 'chave.wav', 111.9, .4, .25, 13), ('sfx-freio', 'pneu.wav', 121.4, .6, .08, 13), ('sfx-porta2', 'chave.wav', 122.8, .4, .5, 13),
+    ('sfx-off4', 'clique.wav', 132.1, .12, 1.0, 13), ('sfx-pl2', 'madeira.wav', 133.35, .5, .5, 13), ('sfx-len2', 'papel.wav', 134.7, .6, .3, 13), ('sfx-bal2', 'pop.wav', 136.0, .35, .5, 13),
+    ('sfx-lona', 'papel.wav', 152.3, .6, .6, 13), ('sfx-bril', 'brilho.wav', 152.55, 1.8, .35, 14), ('sfx-off5', 'clique.wav', 158.7, .12, 1.0, 13), ('sfx-fim', 'brilho.wav', BLACK + .1, 1.8, .3, 15),
 ] + [(f'passo-{i}', f, t, .3, v, 17 + i % 2) for i, (f, t, v) in enumerate(STEPS)]
 SFX = [x if x[2] + x[3] <= TOTAL else (*x[:3], round(TOTAL - x[2], 2), *x[4:]) for x in SFX]
 for sid, f, s, d, v, tr in SFX:

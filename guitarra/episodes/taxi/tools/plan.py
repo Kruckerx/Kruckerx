@@ -1,7 +1,7 @@
 # Linha do tempo do episódio: posiciona cada fala e estima tempos de palavra (energia). Rodar de episodes/taxi.
 import json, re, numpy as np, soundfile as sf
 lines = {l['id']: l for l in json.load(open('tools/voice_lines.json'))}
-seq = [('n01', 0.4), ('n02', 0.9), ('n03', 0.9), ('n04', 1.0), ('n05', 1.2), ('n06', 1.8), ('n07', 1.0), ('p01', 0.6), ('n08', 1.4), ('n09', 1.2), ('c01', 0.7), ('n10', 1.2), ('m01', 0.8), ('n11', 1.5), ('n12', 1.5), ('n13', 1.1), ('n14', 1.2), ('n15', 1.3), ('n16', 2.4), ('n17', 1.4), ('c02', 0.8)]
+seq = [('n01', 0.4), ('n02', 0.9), ('n03', 0.9), ('a01', 0.5), ('n04', 1.2), ('n05', 1.0), ('t01', 0.7), ('n06', 1.4), ('n07', 1.5), ('m01', 0.7), ('n08', 1.3), ('n09', 1.3), ('n10', 1.2), ('a02', 0.6), ('n11', 1.0), ('n12', 1.5), ('n13', 1.7), ('n14', 1.2), ('n15', 1.8), ('a03', 0.8), ('n16', 1.3), ('m03', 1.0), ('n17', 1.6), ('n18', 1.6), ('n19', 2.0)]
        
 def words_for(path, text):
     a, sr = sf.read(path)
