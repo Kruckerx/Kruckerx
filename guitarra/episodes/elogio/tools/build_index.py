@@ -1,0 +1,149 @@
+"""Episódio "Vende-se Elogio": gera index.html, compositions/c1..c5.html e compositions/legendas.html. Rodar de episodes/elogio."""
+import json, re, html
+
+T = json.loads(open('assets/timing.js').read().split('=', 1)[1].strip().rstrip(';'))
+TOTAL, BLACK = T['total'], T['black']
+SCENES = [('c1', 0.0, 34.6), ('c2', 34.6, 29.7), ('c3', 64.3, 21.4), ('c4', 85.7, 26.0), ('c5', 111.7, TOTAL - 111.7)]
+
+# ---------- scene sub-compositions ----------
+for sid, t0, dur in SCENES:
+    open(f'compositions/{sid}.html', 'w').write(f'''<template>
+  <style>
+    #root {{ position: absolute; inset: 0; overflow: hidden; background: #000; }}
+    #{sid}-svg {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
+  </style>
+  <div id="root" data-composition-id="{sid}" data-width="1080" data-height="1920">
+    <svg id="{sid}-svg" viewBox="0 0 1080 1920" data-layout-ignore></svg>
+  </div>
+  <script>
+    (function () {{
+      const svg = document.getElementById('{sid}-svg');
+      const frame = window.Scenes.{sid}.build(svg);
+      const tl = gsap.timeline({{ paused: true }});
+      const clock = {{ t: 0 }};
+      tl.to(clock, {{ t: {dur:.3f}, duration: {dur:.3f}, ease: 'none', onUpdate: () => frame(clock.t) }}, 0);
+      frame(0);
+      window.__timelines['{sid}'] = tl;
+    }})();
+  </script>
+</template>
+''')
+
+# ---------- captions ----------
+HL = {"elogio","real","barraquinha","torta","cofrinho","riu","choro","feliz","chorou","amigas","fila","carteiro","pedaço","terno","cem","devolveu","graça","abraça","sentou","contou","mãe","dele","vinte","nove","ninguém","bom","dia","grandão","custa","cabeça","cinco","cansada","parou","aceso","célia","mundo","desculpa","porta"}
+def key(w): return re.sub(r'[^\wÀ-ÿ]', '', w.lower())
+def hlkey(w): return w.lower()
+chunks = []
+for ln in T['lines']:
+    words = [dict(w) for w in ln['words']]
+    cur = []
+    for i, w in enumerate(words):
+        cur.append(w)
+        nxt = words[i + 1] if i + 1 < len(words) else None
+        brk = nxt is None or len(cur) >= 3 or sum(len(x['w']) + 1 for x in cur) >= 17 or re.search(r'[,.?!:…]$', w['w']) or (nxt and nxt['s'] - w['e'] > 0.3)
+        FUNC = {'e', 'de', 'da', 'do', 'a', 'o', 'em', 'que', 'na', 'uma', 'um', 'para', 'pela', 'era', 'ele', 'mais', 'vai', 'havia', 'às', 'os', 'das', 'dos', 'do', 'nas', 'no', 'essa', 'aquela', 'seu', 'quem', 'minha', 'sobre'}
+        if brk and nxt and len(cur) < 4 and sum(len(x['w']) + 1 for x in cur) < 14 and key(w['w']) in FUNC and not re.search(r'[,.?!:…]$', w['w']):
+            brk = False
+        if brk and len(cur) == 1 and nxt and len(key(w['w'])) <= 2:
+            brk = False  # never leave a lone short word
+        if brk and nxt and len(cur) > 1 and key(w['w']) in FUNC and not re.search(r'[,.?!:…]$', w['w']):
+            chunks.append({'line': ln['id'], 'words': cur[:-1]}); cur = [w]; continue  # carry a dangling function word forward
+        if brk:
+            chunks.append({'line': ln['id'], 'words': cur}); cur = []
+# long chunks: split before a function word ("Ninguém sabe | o motivo.")
+FUNC2 = {'o', 'a', 'de', 'da', 'do', 'um', 'uma', 'os', 'as'}
+out = []
+for c in chunks:
+    ws = c['words']
+    if sum(len(x['w']) + 1 for x in ws) >= 20 and len(ws) >= 3:
+        cut = next((i for i in range(len(ws) - 1, 0, -1) if key(ws[i]['w']) in FUNC2), None)
+        if cut: out += [{'line': c['line'], 'words': ws[:cut]}, {'line': c['line'], 'words': ws[cut:]}]; continue
+    out.append(c)
+chunks = out
+for c in chunks: c['s'] = c['words'][0]['s'] - 0.04
+for i, c in enumerate(chunks):
+    nxt = chunks[i + 1]['s'] - 0.04 if i + 1 < len(chunks) else BLACK
+    c['end'] = min(nxt, max(min(c['words'][-1]['e'] + 0.6, BLACK - 0.8), c['words'][-1]['s'] + 0.26))
+cap_html, cap_js = [], []
+for i, c in enumerate(chunks):
+    cls = 'cap fala' if c['line'] in ('k01', 'k02', 'k03', 'k04', 'h01', 'h02') else 'cap'
+    spans = []
+    for j, w in enumerate(c['words']):
+        wid = f'w{i}_{j}'
+        hl = ' hl' if hlkey(w['w']) in HL or key(w['w']) in {key(h) for h in HL} else ''
+        spans.append(f'<span id="{wid}" class="wd{hl}">{html.escape(w["w"])}</span>')
+        cap_js.append(f"tl.fromTo('#{wid}', {{ opacity: 0, y: 18, scale: {0.6 if hl else 0.88} }}, {{ opacity: 1, y: 0, scale: 1, duration: {0.2 if hl else 0.14}, ease: 'back.out({3 if hl else 2})' }}, {max(c['s'], min(w['s'], c['end'] - 0.24)):.3f});")
+    cap_html.append(f'    <div id="c{i}" class="clip {cls}" data-start="{c["s"]:.3f}" data-duration="{c["end"] - c["s"]:.3f}" data-track-index="0">{" ".join(spans)}</div>')
+open('compositions/legendas.html', 'w').write(f'''<template>
+  <style>
+    #root {{ position: absolute; inset: 0; pointer-events: none; }}
+    .cap {{ position: absolute; left: 130px; right: 210px; top: 1180px; text-align: center; font-family: 'Fredoka'; font-weight: 700; font-size: 66px; line-height: 1.1; color: #fff;
+      -webkit-text-stroke: 15px #241510; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,0.35); }}
+    .cap .wd {{ display: inline-block; }}
+    .cap .hl {{ color: #ffd23f; }}
+    .cap.fala {{ color: #fff1d6; font-style: italic; }}
+    .cap.fala .hl {{ color: #7fe0d6; }}
+  </style>
+  <div id="root" data-composition-id="legendas" data-width="1080" data-height="1920">
+{chr(10).join(cap_html)}
+  </div>
+  <script>
+    (function () {{
+      const tl = gsap.timeline({{ paused: true }});
+      {(chr(10) + '      ').join(cap_js)}
+      tl.set({{}}, {{}}, {TOTAL});
+      window.__timelines['legendas'] = tl;
+    }})();
+  </script>
+</template>
+''')
+
+# ---------- audio ----------
+aud = []
+for ln in T['lines']:
+    aud.append(f'      <audio id="vo-{ln["id"]}" src="assets/voice/{ln["id"]}.wav" data-start="{ln["start"]:.3f}" data-duration="{ln["dur"]:.3f}" data-volume="1" data-track-index="10"></audio>')
+aud.append(f'      <audio id="trilha" src="assets/music/trilha.wav" data-start="0" data-duration="{TOTAL}" data-volume="0.85" data-track-index="11"></audio>')
+aud.append(f'      <audio id="ambiente" src="assets/music/ambiente.wav" data-start="0" data-duration="{TOTAL}" data-volume="1" data-track-index="12"></audio>')
+STEPS = [('passo.wav', 16.7 + i * .43, .3) for i in range(6)] + [('passo.wav', 31.2 + i * .19, .35) for i in range(8)] + [('passo.wav', 46.75 + i * .4, .6) for i in range(5)] + [('passo.wav', 107.9 + i * .33, .35) for i in range(10)] + [('passo.wav', 111.9 + i * .53, .35) for i in range(19)] + [('rodo.wav', t, .16) for t in (86.0, 87.8, 90.0, 91.2, 94.5, 96.3, 98.1, 108.6, 110.4)]
+SFX = [
+    ('sfx-moeda0', 'moeda.wav', 6.55, .7, .4, 13), ('sfx-placa', 'madeira.wav', 10.9, .5, .7, 13), ('sfx-moeda1', 'moeda.wav', 13.05, .7, .6, 13), ('sfx-moeda2', 'moeda.wav', 22.82, .7, .65, 13), ('sfx-pop1', 'pop.wav', 27.15, .35, .35, 13),
+    *[(f'sfx-moedaf{i}', 'moeda.wav', 35.3 + i * .55, .5, .28, 13) for i in range(4)], ('sfx-nota', 'tapa.wav', 52.28, .35, .9, 13), ('sfx-senta', 'tapa.wav', 72.5, .35, .25, 13),
+    ('sfx-ding', 'ding.wav', 92.25, 1.0, .25, 14), *[(f'sfx-pag{i}', 'pagina.wav', 92.36 + i * .105, .1, .5, 13) for i in range(9)], ('sfx-porquinho', 'moeda.wav', 103.4, .7, .4, 13),
+    ('sfx-chave', 'chave.wav', 121.6, .4, .8, 13), ('sfx-janelas', 'janelas.wav', 124.35, 2.4, .5, 14), ('sfx-bom', 'chave.wav', 131.7, .4, .8, 13), ('sfx-dia', 'chave.wav', 132.4, .4, .8, 13), ('sfx-celia', 'chave.wav', 133.1, .4, .9, 13), ('sfx-brilho', 'brilho.wav', 133.75, 1.8, .4, 15),
+    ('sfx-aplauso', 'aplauso.wav', 150.95, 3.0, .32, 14), ('sfx-vira', 'madeira.wav', 159.95, .5, .6, 13), ('sfx-fim', 'brilho.wav', BLACK + .1, 1.8, .3, 15),
+] + [(f'passo-{i}', f, t, .3, v, 17 + i % 2) for i, (f, t, v) in enumerate(STEPS)]
+SFX = [x if x[2] + x[3] <= TOTAL else (*x[:3], round(TOTAL - x[2], 2), *x[4:]) for x in SFX]
+for sid, f, s, d, v, tr in SFX:
+    fade = ''
+    aud.append(f'      <audio id="{sid}" src="assets/sfx/{f}" data-start="{s:.2f}" data-duration="{d:.2f}" data-volume="{v}"{fade} data-track-index="{tr}"></audio>')
+
+hosts = [f'      <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{t0}" data-duration="{dur:.2f}" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>' for sid, t0, dur in SCENES]
+libs = ['lib/gsap.min.js', 'timing.js', 'cartoon.js', 'town.js', 'props.js', 'sets.js', 'rain.js', 'serra.js', 'cast.js', 'eplib.js'] + [f'scenes/c{i}.js' for i in range(1, 6)]
+open('index.html', 'w').write(f'''<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+{chr(10).join(f'    <script src="assets/{l}"></script>' for l in libs)}
+    <style>
+      @font-face {{ font-family: 'Fredoka'; src: url('assets/fonts/fredoka-latin-700-normal.woff2') format('woff2'); font-weight: 700; }}
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #000; }}
+    </style>
+  </head>
+  <body>
+    <!-- VENDE-SE ELOGIO -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
+{chr(10).join(hosts)}
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 5"></div>
+{chr(10).join(aud)}
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {{}};
+      window.__timelines['main'] = gsap.timeline({{ paused: true }});
+    </script>
+  </body>
+</html>
+''')
+print(len(chunks), 'caption chunks')
+for c in chunks: print(f"{c['s']:6.2f}-{c['end']:6.2f}", ' '.join(w['w'] for w in c['words']))
