@@ -3,7 +3,7 @@
 **Título:** O elevador do meu prédio parava no 7º andar toda noite... o prédio só tem SEIS 😨
 **Legenda:** Eu apertei o botão escondido. O que tinha lá em cima não era fantasma 😭☀️ #fyp #viral #historia #animacao #emocionante
 
-- **Estado:** cenas, trilha e montagem prontas; faltam as vozes na2, na3 e mae (limite diário gratuito do Gemini).
+- **Estado:** pronto (2:36), vídeo em `renders/o_setimo_andar_tiktok.mp4`.
 - **Gancho:** "Toda noite, às três da manhã, o elevador do meu prédio parava no sétimo andar. O problema? O prédio só tem seis."
 - **Começo (mistério):** passos e risada de criança em cima da cama da Nina. A mãe não acredita, o porteiro deixa cair o café.
 - **Virada:** um botão escondido atrás de um adesivo leva a um dia de sol no meio da noite: sol de lâmpadas, grama e flores de papel.
