@@ -1,7 +1,7 @@
-# Linha do tempo do episódio: posiciona cada fala e estima tempos de palavra (energia). Rodar de episodes/setimo.
+# Linha do tempo do episódio: posiciona cada fala e estima tempos de palavra (energia). Rodar de episodes/sombra.
 import json, re, numpy as np, soundfile as sf
 lines = {l['id']: l for l in json.load(open('tools/voice_lines.json'))}
-seq = [('n01', .4), ('n02', 1.1), ('n03', .8), ('n04', 1.1), ('m01', .3), ('n05', 1.1), ('i01', .4), ('n06', 1.4), ('n07', 1.0), ('n08', 1.6), ('n09', 1.1), ('i02', .4), ('n10', 1.2), ('n11', 1.1), ('l01', .4), ('n12', 1.4), ('n13', 1.2), ('n14', 1.2), ('n15', 1.4), ('s01', .5), ('n16', 1.8), ('n17', 1.2)]
+seq = [('n01', .4), ('n02', 1.1), ('n03', 1.0), ('n04', 1.1), ('a01', .3), ('n05', 1.2), ('n06', 1.4), ('n07', 1.0), ('n08', 1.5), ('n09', 1.1), ('k01', .5), ('n10', 1.6), ('n11', 1.4), ('n12', 1.3), ('n13', 1.2), ('n14', 1.8), ('n15', 1.1), ('n16', 1.4), ('n17', 1.2), ('a02', .4), ('n18', .9), ('k02', .4), ('n19', 1.9)]
        
 def words_for(path, text):
     a, sr = sf.read(path)

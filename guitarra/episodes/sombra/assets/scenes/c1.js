@@ -1,0 +1,24 @@
+/* Dez centavos o minuto */
+(function () {
+  const C = window.Cartoon, T = C.Town, S = window.Scenes, E = window.EP, O = C.O, el = C.el, g = C.g, CAST = window.CAST;
+  const FY = E.FLOOR, B = C.blinkAt, k01 = (t, a, d) => C.smooth((t - a) / d), HG = E.HANG, L_ = C.lerp, cl = (t, a, d) => C.clamp((t - a) / d, 0, 1);
+  const s = E.s, e = E.e, w = E.w, fala = E.fala, mk = (p, k) => C.makeChar(p, CAST[k]);
+  const T0 = 0, T1 = s('n04') - .5;
+  // o ponto de venda: guarda-sol, sombra no chão, placa e o Tico
+  const ponto = (V, x) => { E.sombraC(V.L.near, x, 1540, 1.2); const u = E.guarda(V.L.chars), P = E.placa(V.L.front), A = mk(V.L.chars, 'tico'); u.setAttribute('transform', `translate(${x + 100},1550) scale(1.18)`); P.q.setAttribute('transform', `translate(${x - 250},1650) scale(1.05)`); return { u, P, A, x }; };
+  void [FY, B, k01, HG, L_, cl, s, e, w, fala, mk, O, el, ponto];
+  S.c1 = { T0, dur: T1 - T0, build(svg) {
+    E.defs(svg);
+    function vende(G) { const V = E.rua(G, {}), h = E.calor(V), k = ponto(V, 480), M = mk(V.L.chars, 'homem'), m = E.moeda(V.L.fx); return (tl, ta) => { h(ta); V.cam(E.mixCam(E.aim(420, 1160, 1.02, 540, 850), E.aim(330, 1390, 1.75, 540, 870), E.k(ta, w('n01', 7) - .3, .9))); const x = L_(1150, 720, C.easeOut(cl(ta, .2, 1.8))), P = { x: 400, y: 1570, scale: 1.3 }; k.A.set(Object.assign(P, { turn: .2, look: [.7, -.4], blink: B(ta, 1), mouth: 'bigsmile', browRaise: .4, arms: { L: E.at(k.A, P, 1, 560, 1300), R: HG.R } })); M.set(Object.assign(ta < 1.9 ? C.walk(ta * 1.6, .8) : {}, { x, y: 1530, scale: 1.05, turn: -.3, look: [-.6, .5], blink: B(ta, 2), mouth: ta < 1.9 ? 'frown' : 'smile', browWorry: ta < 1.9 ? .9 : 0, arms: { L: HG.L, R: { sh: 40, el: 50, hand: 0 } } })); const q = cl(ta, 2.0, .7); m.setAttribute('opacity', q > 0 && q < 1 ? 1 : 0); m.setAttribute('transform', `translate(${L_(650, 565, q)},${1250 + q * 50 - Math.sin(q * Math.PI) * 130})`); }; }
+    function nome(G) { const V = E.rua(G, {}), h = E.calor(V), k = ponto(V, 480), N = S.text(V.L.fx, 0, 0, 'TICO', 130, '#ffdf6b'); return (tl, ta) => { h(ta); const a = w('n02', 8) - .2, b = w('n02', 14) - .1; k.u.setAttribute('transform', `translate(580,1550) scale(${1.18 * C.easeOutBack(cl(ta, a, .5))})`); k.P.q.setAttribute('transform', `translate(230,1650) scale(${1.05 * C.easeOutBack(cl(ta, b, .5))})`); N.setAttribute('transform', `translate(440,800) rotate(-5) scale(${C.easeOutBack(cl(ta, w('n02', 4) - .05, .35)) * (1 - cl(ta, a - .3, .25))})`); V.cam(E.mixCam(E.aim(430, 1230, 1.5, 540, 850), E.aim(450, 1180, 1.05, 540, 860), E.k(ta, a - .3, .9))); k.A.set({ x: 430, y: 1570, scale: 1.3, look: [ta > a ? .4 : 0, ta > a && ta < b ? -.9 : 0], blink: B(ta, 3), mouth: 'bigsmile', arms: { L: { sh: 28, el: 60, hand: 0 }, R: { sh: -28, el: -60, hand: 0 } } }); }; }
+    function funciona(G) { const V = E.rua(G, {}), h = E.calor(V), k = ponto(V, 480), P = ['moca', 'homem', 'ana', 'beto'].map((n, i) => [mk(V.L.chars, n), i]); return (tl, ta) => { h(ta); P.forEach(([c, i]) => c.set({ x: 760 + i * 190, y: 1540 + (i % 2) * 30, scale: 1.05, turn: -.3, look: [-.7, 0], blink: B(ta, 4 + i), tilt: Math.sin(ta * 2 + i) * 4, mouth: 'frown', browWorry: 1, arms: i % 2 ? { L: HG.L, R: E.reach(c, -1, -30, c.hy - 40) } : HG })); k.A.set({ x: 420, y: 1570, scale: 1.3, turn: .25, look: [.8, 0], blink: B(ta, 8), mouth: 'bigsmile', arms: { L: { sh: -70, el: -30, hand: 0 }, R: HG.R } }); V.cam(E.aim(L_(520, 700, cl(tl, 0, 2)), 1200, 1.0, 540, 860)); }; }
+    function graus(G) { const V = E.rua(G, {}), h = E.calor(V, .34), so = E.solzao(V.L.fx, 760, 640, 1.2), q = S.text(V.L.fx, 0, 0, '42°', 230, '#ff6a3c'); return (tl, ta) => { h(ta); so(ta); q.setAttribute('transform', `translate(330,${930}) rotate(-4) scale(${C.easeOutBack(cl(ta, w('n03', 7) - .05, .4))})`); V.cam(E.aim(L_(540, 580, cl(tl, 0, 3)), 900, .95, 540, 860)); }; }
+    function nenhuma(G) { const V = E.rua(G, {}), h = E.calor(V, .28), f = g(V.L.front); el('path', O({ d: 'M -60 0 Q -66 -60 -50 -92 H 50 Q 66 -60 60 0 Z', fill: '#a8743f', 'stroke-width': 8 }), f); el('ellipse', O({ cx: 0, cy: -92, rx: 52, ry: 18, fill: '#e0b880', 'stroke-width': 7 }), f); el('ellipse', { cx: 0, cy: -92, rx: 28, ry: 9, fill: 'none', stroke: '#a8743f', 'stroke-width': 5 }, f); f.setAttribute('transform', 'translate(1000,1600) scale(1.6)'); return (tl, ta) => { h(ta); const u = C.ease(cl(tl, 0, 2.2)); V.cam(E.mixCam(E.aim(L_(-150, 1000, u), 1240, 1.0, 540, 850), E.aim(1000, 1480, 1.7, 540, 860), E.k(ta, w('n03', 16) - .3, .7))); }; }
+    const run = C.shots(svg, [{ t0: 0, t1: s('n02') - .4, build: vende },
+      { t0: s('n02') - .4, t1: s('n03') - .3, build: nome },
+      { t0: s('n03') - .3, t1: w('n03', 6) - .15, build: funciona },
+      { t0: w('n03', 6) - .15, t1: w('n03', 11) - .1, build: graus },
+      { t0: w('n03', 11) - .1, t1: 999, build: nenhuma }]);
+    T.finish(svg, 'shop'); return tl => run(tl + this.T0);
+  } };
+})();

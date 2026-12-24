@@ -1,4 +1,4 @@
-"""Episódio "O Sétimo Andar": gera index.html, compositions/c1..c5.html e compositions/legendas.html. Rodar de episodes/setimo."""
+"""Episódio "O Menino que Vendia Sombra": gera index.html, compositions/c1..c5.html e compositions/legendas.html. Rodar de episodes/sombra."""
 import json, re, html
 
 T = json.loads(open('assets/timing.js').read().split('=', 1)[1].strip().rstrip(';'))
@@ -7,7 +7,7 @@ LN = {l['id']: l for l in T['lines']}
 def s_(k): return LN[k]['start']
 def e_(k): return LN[k]['end']
 def w_(k, i): return LN[k]['words'][i]['s']
-_B = [0, s_('n04') - .5, s_('n08') - .5, s_('n11') - .6, s_('n14') - .5, TOTAL]
+_B = [0, s_('n04') - .5, s_('n08') - .6, s_('n11') - .6, s_('n14') - .5, TOTAL]
 SCENES = [(f'c{i + 1}', round(_B[i], 2), round(round(_B[i + 1], 2) - round(_B[i], 2), 2)) for i in range(5)]
 
 # ---------- scene sub-compositions ----------
@@ -35,7 +35,7 @@ for sid, t0, dur in SCENES:
 ''')
 
 # ---------- captions ----------
-HL = {"três","manhã","elevador","sétimo","andar","problema","seis","sexto","continuava","passos","cama","risada","criança","telhado","porteiro","café","despertador","botão","escondido","adesivo","número","apertei","acreditei","sol","noite","lâmpada","grama","flor","papel","balanço","menina","filha","luz","rara","queima","parque","dia","pai","correndo","primeira","contar","ninguém","síndico","emprego","prometi","quebrei","promessa","aniversário","subiu","vizinhos","chapéu","boia","chinelo","último","silêncio","piscina","novo","sete"}
+HL = {"sombra","dez","centavos","minuto","tico","guarda-sol","placa","papelão","funcionava","quarenta","graus","árvore","nenhuma","ria","abílio","sorveteria","vento","leque","vinte","pergunta","dinheiro","moedas","sumia","atrás","muro","cem","latinhas","leite","mudinha","avô","sol","enterro","avó","chorar","regador","dois","cinco","escola","inteira","noite","plantava","casa","contar","ninguém","última","porta","trinta","anos","velhinho","debaixo","homem","fechado","bolso","devo","menino","mesma","riscaram","preço","graça"}
 def key(w): return re.sub(r'[^\wÀ-ÿ]', '', w.lower())
 def hlkey(w): return w.lower()
 chunks = []
@@ -111,14 +111,11 @@ aud.append(f'      <audio id="trilha" src="assets/music/trilha.wav" data-start="
 aud.append(f'      <audio id="ambiente" src="assets/music/ambiente.wav" data-start="0" data-duration="{TOTAL}" data-volume="1" data-track-index="12"></audio>')
 STEPS = []
 SFX = [
-    ('sfx-ding1', 'ding.wav', w_('n01', 12), 1.2, .32, 13), *[(f'sfx-conta{i}', 'pop.wav', w_('n01', 17) - .1 + i * (e_('n01') - w_('n01', 17)) / 6, .35, .32, 13 + i % 2) for i in range(6)],
-    ('sfx-ding2', 'ding.wav', w_('n02', 20) + .3, 1.2, .3, 13), *[(f'sfx-teto{i}', 'madeira.wav', w_('n03', 1) + i * .45, .3, .28, 13 + i % 2) for i in range(6)],
-    ('sfx-xic', 'tapa.wav', w_('n05', 9) + .62, .4, .5, 13), ('sfx-caco', 'moeda.wav', w_('n05', 9) + .66, .5, .3, 14), ('sfx-desp', 'campainha.wav', w_('n06', 6) - .1, 1.0, .34, 13), ('sfx-porta', 'janelas.wav', w_('n06', 8) - .1, .8, .25, 13),
-    ('sfx-ades', 'papel.wav', w_('n06', 16) - .1, .6, .6, 13), ('sfx-clic', 'clique.wav', w_('n07', 1) + .15, .3, .7, 13), ('sfx-ding3', 'ding.wav', w_('n07', 2) - .1, 1.2, .42, 14), ('sfx-luz', 'brilho.wav', w_('n07', 3) + .1, 1.8, .36, 15),
-    ('sfx-lamp', 'brilho.wav', w_('n08', 7), 1.8, .2, 15), *[(f'sfx-rosca{i}', 'clique.wav', w_('n10', 14) + .3 + i * .77, .3, .35, 13 + i % 2) for i in range(4)], ('sfx-acende', 'brilho.wav', w_('n10', 22), 1.8, .3, 15),
-    ('sfx-pul', 'pulo.wav', w_('n11', 3), .6, .35, 13), ('sfx-psiu', 'pop.wav', s_('n13'), .35, .3, 13), ('sfx-ding4', 'ding.wav', w_('n14', 9) + .3, 1.2, .3, 13), ('sfx-ding5', 'ding.wav', w_('n14', 14) + .2, 1.2, .36, 13), ('sfx-festa', 'aplauso.wav', w_('n14', 17), 3.0, .2, 14),
-    ('sfx-ding6', 'ding.wav', w_('n15', 4) - .3, 1.2, .4, 13), ('sfx-ooh', 'ooh.wav', e_('s01') + .15, 1.2, .3, 13), ('sfx-sete', 'pop.wav', w_('n16', 11) - .1, .35, .5, 13), ('sfx-sete2', 'brilho.wav', w_('n16', 13), 1.8, .3, 15),
-    *[(f'sfx-agua{i}', 'pulo.wav', s_('n17') + i * .63, .5, .2, 13 + i % 2) for i in range(4)], ('sfx-ding7', 'ding.wav', e_('n17') + .6, 1.2, .3, 13), ('sfx-fim', 'brilho.wav', BLACK + .1, 1.8, .3, 15),
+    ('sfx-moeda0', 'moeda.wav', 2.5, .5, .45, 13), ('sfx-nome', 'pop.wav', w_('n02', 4), .35, .4, 13), ('sfx-guarda', 'papel.wav', w_('n02', 8) - .2, .6, .5, 13), ('sfx-placa', 'madeira.wav', w_('n02', 14), .4, .45, 13), ('sfx-42', 'pop.wav', w_('n03', 7), .35, .45, 13), ('sfx-toco', 'madeira.wav', w_('n03', 16), .4, .4, 13),
+    ('sfx-leque', 'papel.wav', w_('n05', 5), .6, .45, 13), ('sfx-vento', 'pop.wav', w_('n05', 8) - .1, .35, .4, 13), *[(f'sfx-mo{i}', 'moeda.wav', s_('n06') - .3 + i * .42, .4, .24, 13 + i % 2) for i in range(5)], ('sfx-x1', 'pop.wav', w_('n06', 15) + .1, .35, .35, 13), ('sfx-x2', 'pop.wav', w_('n06', 18) + .1, .35, .35, 13),
+    ('sfx-latas', 'brilho.wav', w_('n08', 4), 1.8, .22, 15), ('sfx-rega1', 'regar.wav', s_('n09'), 1.4, .3, 13), ('sfx-rega2', 'regar.wav', s_('n09') + 1.5, 1.4, .3, 13), ('sfx-rega3', 'regar.wav', w_('n10', 10), 1.4, .34, 13),
+    *[(f'sfx-abre{i}', 'pop.wav', w_('n11', 7) + i * .16, .35, .35, 13 + i % 2) for i in range(3)], *[(f'sfx-abr2{i}', 'pop.wav', w_('n11', 9) + i * .16, .35, .3, 13 + i % 2) for i in range(4)], *[(f'sfx-pa{i}', 'madeira.wav', s_('n12') + .1 + i * .55, .3, .25, 13 + i % 2) for i in range(3)], *[(f'sfx-mud{i}', 'pop.wav', w_('n12', 6) + i * .26, .35, .26, 13 + i % 2) for i in range(5)], ('sfx-ult', 'brilho.wav', s_('n13') + .1, 1.8, .2, 15),
+    ('sfx-cresce', 'folhas.wav', w_('n14', 1), .9, .6, 13), ('sfx-cresce2', 'brilho.wav', w_('n14', 2), 1.8, .26, 15), ('sfx-moedaF', 'moeda.wav', e_('k02') + .15, .5, .5, 13), ('sfx-risca', 'caneta.wav', w_('n19', 12) - .1, .8, .4, 13), ('sfx-graca', 'pop.wav', w_('n19', 19) - .1, .35, .45, 13), ('sfx-folhasF', 'folhas.wav', e_('n19') + .4, .9, .4, 13), ('sfx-fim', 'brilho.wav', BLACK + .1, 1.8, .3, 15),
 ] + [(f'passo-{i}', f, t, .3, v, 17 + i % 2) for i, (f, t, v) in enumerate(STEPS)]
 SFX = [x if x[2] + x[3] <= TOTAL else (*x[:3], round(TOTAL - x[2], 2), *x[4:]) for x in SFX]
 for sid, f, s, d, v, tr in SFX:
@@ -140,7 +137,7 @@ open('index.html', 'w').write(f'''<!doctype html>
     </style>
   </head>
   <body>
-    <!-- O SÉTIMO ANDAR -->
+    <!-- O MENINO QUE VENDIA SOMBRA -->
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
 {chr(10).join(hosts)}
       <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="{TOTAL}" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 5"></div>

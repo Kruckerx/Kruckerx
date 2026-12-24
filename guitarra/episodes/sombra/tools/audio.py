@@ -1,5 +1,5 @@
-# Trilha original (pizzicato, piano, cordas), ambiente e efeitos do episódio "O Sétimo Andar".
-# Tudo sintetizado aqui (numpy/scipy), determinístico. Rodar de episodes/setimo: python3 tools/audio.py
+# Trilha original (pizzicato, piano, cordas), ambiente e efeitos do episódio "O Menino que Vendia Sombra".
+# Tudo sintetizado aqui (numpy/scipy), determinístico. Rodar de episodes/sombra: python3 tools/audio.py
 import json, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
 
@@ -7,7 +7,7 @@ SR = 44100
 P = json.load(open('tools/plan.json'))
 TOTAL = P['total']
 N = int(TOTAL * SR) + SR
-rng = np.random.default_rng(2222)
+rng = np.random.default_rng(2323)
 BLACK = P['black']
 
 def mtof(m): return 440 * 2 ** ((m - 69) / 12)
@@ -127,8 +127,8 @@ def valsa2(t0, b, v, h, until=1e9):
             t = t0 + (i * 3 + q) * b
             if t >= until: return
             for k in js: place(mus, piano(CH[c][k], v * g, 1.3), t)
-MEL = [(0, 76, 2), (2, 79, 1), (3, 77, 2), (5, 76, 1), (6, 74, 2), (8, 77, 1), (9, 76, 3), (12, 72, 2), (14, 76, 1), (15, 74, 2), (17, 72, 1), (18, 71, 1), (19, 74, 1), (20, 79, 1), (21, 84, 3)]
-HV = ['C', 'F', 'G', 'C', 'Am', 'F', 'G', 'C']
+MEL = [(0, 67, 1), (1, 72, 1), (2, 74, 1), (3, 76, 2), (5, 74, 1), (6, 72, 2), (8, 69, 1), (9, 67, 3), (12, 69, 1), (13, 72, 1), (14, 76, 1), (15, 79, 2), (17, 77, 1), (18, 76, 1), (19, 74, 1), (20, 71, 1), (21, 72, 3)]
+HV = ['C', 'C', 'F', 'C', 'F', 'C', 'G', 'C']
 def canto(t0, b, v, i0=0, n=99, tr=0, until=1e9, como='pno'):
     for o, m, d in MEL[i0:i0 + n]:
         t = t0 + (o - MEL[i0][0]) * b
@@ -163,42 +163,41 @@ def mist(t0, t1, v=.7, b=.3):
         place(mus, pizz(B[k % 8], v * (1 if k % 4 == 0 else .6)), t0 + k * b)
         if k % 8 in (3, 6): place(mus, musicbox([76, 80][k % 8 == 6] + (12 if k % 16 > 8 else 0), v * .5, 1.2), t0 + k * b)
         k += 1
-# 1. o elevador
-mist(.15, w_('n01', 15) - .3); pads(.1, ['Am', 'E'], 3.2, .2, 600); place(mus, piano(33, .7, 4), w_('n01', 13) - .05)
-for k in range(6): place(mus, pizz(60 + 2 * k, .8), w_('n01', 17) - .1 + k * max(.2, (e_('n01') - w_('n01', 17)) / 6))
-mist(s_('n02') - .4, w_('n02', 12) - .2, .55, .36); pads(s_('n02') - .4, ['Am', 'F', 'Dm', 'E'], 2.5, .22, 600)
-for k, m in enumerate((57, 60, 62, 64, 68, 69, 72, 76)): place(mus, pizz(m, .7), w_('n02', 13) + k * .38)
-place(mus, piano(33, .7, 4), w_('n02', 20)); pads(s_('n03') - .3, ['Dm', 'E', 'Am'], 2.3, .3, 520)
-for k, m in enumerate((88, 85, 88, 84)): place(mus, musicbox(m, .55, .8), w_('n03', 12) + k * .17)
-# 2. ninguém sabe de nada
-B2 = [48, 55, 52, 55, 45, 52, 48, 52, 41, 48, 45, 48, 43, 50, 47, 50]
-for k in range(80):
-    t = s_('n04') - .4 + k * .26
-    if t < w_('n05', 9): place(mus, pizz(B2[(k // 2) % 16] + (24 if k % 2 else 0), .75 * (1 if k % 2 == 0 else .45)), t)
-place(mus, piano(44, .5, 2), s_('i01') - .1)
-mist(w_('n06', 8) - .2, s_('n07') - .2, .7, .27); pads(w_('n06', 8) - .2, ['Am', 'Dm', 'E'], 2.6, .26, 620); place(mus, piano(33, .6, 4), w_('n06', 16) + .2)
-pads(s_('n07') - .2, ['E'], w_('n07', 2) - s_('n07') + .1, .3, 700); pads(w_('n07', 2) - .1, ['F', 'G'], 1.7, .4, 1600)
-for k in range(14): place(mus, musicbox([72, 76, 79, 84, 88][k % 5] + 12 * (k // 5 % 2), .4, 1.6), w_('n07', 3) + k * .13)
-# 3. um sol no meio da noite
-T3 = s_('n08') - .4; valsa2(T3, .34, .32, HV + HV, until=s_('n09') - .2); canto(T3, .34, .44, until=s_('n09') - .2, como='vio'); canto(T3, .34, .34, tr=12, until=s_('n09') - .2, como='caixinha'); pads(T3, HV, 1.02, .34, 1600)
-arp(s_('n09') - .3, ['F', 'C', 'Am', 'G'], 1.7, .24, until=e_('n09') + .3); pads(s_('n09') - .3, ['F', 'C', 'Am', 'G'], 1.7, .22, 900)
-pads(s_('i02') - .3, ['F', 'C', 'Dm', 'Am', 'F'], 2.2, .28, 750); canto(s_('i02') + .2, .6, .24, 0, 12, tr=-12, until=e_('i02') + .4)
-pads(s_('n10') - .4, ['Am', 'F', 'Dm', 'E'], 1.9, .26, 700); arp(s_('n10') - .4, ['Am', 'F', 'Dm', 'E'], 1.9, .2, until=w_('n10', 13) - .2)
-T4 = w_('n10', 13) - .1; canto(T4, .4, .38, until=e_('n10') + .5); pads(T4, ['F', 'G', 'C'], 1.7, .34, 1300)
-# 4. a promessa
-T5 = s_('n11') - .4; valsa2(T5, .26, .32, HV, until=s_('n12') - .4); canto(T5, .26, .42, until=s_('n12') - .4, como='caixinha'); pads(T5, HV, .78, .28, 1400)
-arp(s_('n12') - .3, ['F', 'C', 'Dm', 'E'], 1.4, .2, until=w_('n12', 10) - .2); place(mus, piano(33, .7, 3.5), w_('n12', 10) - .1); mist(w_('n12', 10), w_('n12', 18) - .3, .6, .25); canto(w_('n12', 18) - .2, .4, .3, 0, 5, until=s_('n13') - .2)
-place(mus, piano(45, .5, 2.5), s_('n13') - .05)
-for k in range(10): place(mus, pizz([57, 60, 64, 60][k % 4], .6), s_('n13') + .3 + k * .2)
-# 5. o número sete
-for k in range(48):
-    t = s_('n14') - .2 + k * .2
-    if t < w_('n14', 15) - .1: place(mus, pizz([45, 52, 57, 60, 57, 52][k % 6] + (0 if k < 24 else 3), .6 + k * .008), t)
-T6 = w_('n14', 15) - .1; batuque(T6, e_('n14') + .3, .22, .5); valsa2(T6, .25, .4, HV + HV, until=e_('n14') + .4); canto(T6, .25, .5, until=e_('n14') + .4); canto(T6, .25, .36, until=e_('n14') + .4, como='vio'); pads(T6, HV, .75, .34, 1500)
-pads(s_('n15') - .3, ['Am', 'E', 'Dm', 'E'], 2.0, .24, 560); place(mus, piano(33, .6, 4), w_('n15', 4)); place(mus, musicbox(76, .4, 2), w_('n15', 14)); place(mus, musicbox(79, .4, 2), w_('n15', 16))
-T7 = e_('s01') + .05; canto(T7, .3, .42, until=s_('n16') + .2); pads(T7, ['C', 'F'], 1.0, .34, 1300)
-arp(s_('n16') - .1, ['F', 'C', 'G', 'Am', 'F', 'G'], 1.5, .24, until=w_('n16', 13)); pads(s_('n16') - .1, ['F', 'C', 'G', 'Am', 'F', 'G'], 1.5, .28, 1200); place(mus, musicbox(84, .7, 2.5), w_('n16', 13)); place(mus, musicbox(88, .7, 2.5), w_('n16', 15))
-VF = s_('n17') - .35; valsa2(VF, .32, .42, HV, until=BLACK + .1); canto(VF, .32, .56, until=BLACK, como='vio'); canto(VF, .32, .4, tr=12, until=BLACK); pads(VF, HV, .96, .42, 1900); place(mus, pad(CH['C'], 2.3, .36, att=.1, bright=1400), BLACK + .1); canto(BLACK + .15, .16, .34, 12, 6, como='caixinha')
+def baiao(t0, t1, v=.8, b=.2):
+    """baixo de pizzicato em 3-3-2, contratempo agudo"""
+    R_ = [48, 48, 53, 48, 53, 48, 55, 48]; k = 0
+    while t0 + k * b < t1:
+        r = R_[(k // 8) % 8]; q = k % 8
+        if q in (0, 3, 6): place(mus, pizz(r - (0 if q == 0 else -7), v), t0 + k * b)
+        if q in (2, 4, 7): place(mus, pizz(r + 16 + (q == 4) * 3, v * .42), t0 + k * b)
+        k += 1
+def melpizz(t0, b, v, until, tr=0):
+    for r in range(4):
+        for o, m, d in MEL:
+            t = t0 + (o + 24 * r) * b
+            if t < until: place(mus, pizz(m + tr, v), t); place(mus, musicbox(m + 12 + tr, v * .4, .5), t)
+# 1. vende-se sombra
+baiao(.1, w_('n03', 6) - .2); melpizz(.1, .2, .85, w_('n03', 6) - .2); batuque(s_('n02') - .3, w_('n03', 6) - .2, .16, .4)
+pads(w_('n03', 6) - .2, ['Am', 'E'], 1.9, .26, 700); place(mus, piano(45, .55, 3), w_('n03', 7)); place(mus, piano(41, .55, 3), w_('n03', 16))
+# 2. e amanhã, vento?
+baiao(s_('n04') - .4, s_('n06') - .6, .85); batuque(s_('n04') - .4, s_('n06') - .6, .18, .4); melpizz(e_('a01') + .1, .2, .95, s_('n06') - .6)
+arp(s_('n06') - .3, ['Am', 'F', 'Dm', 'E'], 1.9, .22, until=w_('n06', 19) - .1); pads(w_('n06', 19) - .2, ['Dm', 'Am', 'E'], 2.0, .26, 700); arp(w_('n06', 19) - .1, ['Dm', 'Am', 'E'], 2.0, .2, until=s_('n08') - .5)
+# 3. atrás do muro
+T3 = s_('n08') - .5; pads(T3, ['F', 'C', 'G', 'C'], 1.9, .32, 1200); canto(T3, .42, .4, 0, 14, until=s_('n09') - .1, como='caixinha'); arp(s_('n09') - .4, ['F', 'C'], 2.3, .22, until=s_('k01') - .2)
+pads(s_('k01') - .3, ['Am', 'F', 'Dm', 'E'], 2.0, .28, 650); canto(s_('k01') + .2, .62, .26, 0, 12, tr=-12, until=e_('k01') + 1.0); place(mus, piano(33, .5, 4), w_('k01', 6))
+pads(s_('n10') - .3, ['F', 'G', 'C'], 2.0, .28, 900); canto(w_('n10', 8) - .2, .42, .34, 0, 6, until=s_('n11') - .3)
+# 4. cinco, a escola inteira, e de noite
+T4 = s_('n11') - .4; baiao(T4, s_('n12') - .5, .9); batuque(T4, s_('n12') - .5, .3, .4); melpizz(T4, .2, .95, s_('n12') - .5); pads(w_('n11', 9), ['F', 'C'], 1.2, .3, 1400)
+for k in range(60):
+    t = s_('n12') - .3 + k * .26
+    if t < s_('n13') - .3: place(mus, pizz([45, 52, 57, 52, 41, 48, 53, 48][(k // 2) % 8] if k % 2 == 0 else 69 + (k % 3) * 3, .55 if k % 2 == 0 else .25), t)
+arp(s_('n13') - .3, ['F', 'C'], 1.8, .24, until=e_('n13') + .6); place(mus, musicbox(84, .6, 2), w_('n13', 4))
+# 5. trinta anos
+T5 = s_('n14') - .3; valsa2(T5, .28, .4, HV + HV, until=s_('n16') - .5); canto(T5, .28, .52, until=s_('n16') - .5, como='vio'); canto(T5, .28, .36, tr=12, until=s_('n16') - .5); pads(T5, HV, .84, .38, 1700)
+arp(s_('n16') - .4, ['F', 'C', 'Dm', 'Am', 'F', 'G'], 2.1, .22, until=s_('n17') - .3); pads(w_('n16', 14) - .1, ['Dm', 'Am', 'G'], 2.1, .24, 850)
+pads(s_('n17') - .3, ['F', 'C', 'Dm', 'G'], 2.2, .3, 950); canto(s_('n17') - .1, .56, .34, 0, 14, until=e_('a02') + .4)
+place(mus, musicbox(79, .5, 2), s_('n18')); T6 = e_('k02') + .05; canto(T6, .24, .5, until=s_('n19') + .1); pads(T6, ['C', 'F'], .95, .34, 1500)
+VF = s_('n19') - .55; valsa2(VF, .32, .42, HV + HV, until=BLACK + .1); canto(VF, .32, .54, until=BLACK, como='vio'); canto(VF, .32, .4, tr=12, until=BLACK); pads(VF, HV + HV, .96, .42, 1900); place(mus, pad(CH['C'], 2.3, .36, att=.1, bright=1400), BLACK + .1); canto(BLACK + .15, .16, .34, 12, 6, como='caixinha')
 mus += vio * .9
 
 # ---------------- ambience ----------------
@@ -208,13 +207,17 @@ def env(spans, sm=3):
     for a, b, v in spans: e[int(a * SR):int(b * SR)] = v
     return lp(e, sm)
 amb += lp(nz, 300) * env([(0, TOTAL, .1)])
-# noite na cidade: grilos; quarto e portaria bem quietos
-nt = [(s_('n01') - .3, s_('n02') - .5), (w_('n07', 2), s_('n10') - .5), (w_('n10', 13), w_('n12', 10)), (s_('n14') - .5, s_('n16') - .6), (s_('n17') - .5, BLACK)]
-amb += np.sin(2 * np.pi * 4200 * tN) * (np.sin(2 * np.pi * 21 * tN) > 0) * (np.sin(2 * np.pi * 1.3 * tN) > .2) * env([(a, b, .022) for a, b in nt], 1)
-amb += bp(nz, 250, 900) * (.55 + .45 * np.sin(2 * np.pi * tN / 3.7)) ** 2 * env([(a, b, .05) for a, b in nt], 1)
-# motor do elevador
-el_ = [(.3, w_('n01', 12)), (w_('n02', 12), w_('n02', 20) + .4), (w_('n14', 7) - .3, w_('n14', 14) + .3)]
-amb += (np.sin(2 * np.pi * 92 * tN) + .5 * np.sin(2 * np.pi * 184 * tN) + .25 * bp(nz, 300, 800) * 3) * env([(a, b, .05) for a, b in el_], .3)
+# cigarras do calor
+ca = [(0, s_('n06') - .5), (s_('n08') - .6, s_('n12') - .5)]
+amb += bp(nz, 4800, 6400) * (.5 + .5 * np.sin(2 * np.pi * 38 * tN)) * (.55 + .45 * np.sin(2 * np.pi * tN / 2.9)) * env([(a, b, .05) for a, b in ca], 1)
+# noite: grilos
+nt = [(s_('n12') - .5, s_('n14') - .5)]
+amb += np.sin(2 * np.pi * 4200 * tN) * (np.sin(2 * np.pi * 21 * tN) > 0) * (np.sin(2 * np.pi * 1.3 * tN) > .2) * env([(a, b, .028) for a, b in nt], 1)
+# a cidade verde: folhas e passarinhos
+ve = [(s_('n14') - .5, BLACK)]
+amb += bp(nz, 1500, 5200) * (.55 + .45 * np.sin(2 * np.pi * tN / 4.1)) ** 2 * env([(a, b, .035) for a, b in ve], 1)
+for t in np.arange(s_('n14') + .4, BLACK - .4, 1.45):
+    for k in range(3): q = tt(.09); place(amb, np.sin(2 * np.pi * np.cumsum(3000 + 900 * np.sin(2 * np.pi * 14 * q + k)) / SR) * np.sin(np.pi * q / .09) * .03, t + k * .11)
 
 # ---------------- sfx files ----------------
 def save(name, x, sr=SR):
@@ -267,6 +270,10 @@ x = np.zeros(int(.8 * SR))
 for k in range(5): q = tt(.09); place(x, bp(rng.standard_normal(len(q)), 500, 2400) * np.sin(np.pi * q / .09), k * .15)
 save('nham.wav', x)
 t = tt(.7); save('rede.wav', bp(rng.standard_normal(len(t)), 400, 2200) * np.sin(np.pi * (t / .7) ** .5) * np.exp(-t / .3) + np.sin(2 * np.pi * 80 * t) * np.exp(-(t - .22).clip(0) / .06) * (t > .22))
+x = np.zeros(int(1.4 * SR))
+for k in range(26): q = tt(.05); place(x, bp(rng.standard_normal(len(q)), 1800, 5200) * np.exp(-q / .012) * rng.uniform(.3, 1), k * .05)
+save('regar.wav', x)
+t = tt(.9); save('folhas.wav', bp(rng.standard_normal(len(t)), 1200, 5200) * np.sin(np.pi * t / .9) ** 2)
 t = tt(1.0); save('coracao.wav', sum((t > o) * np.sin(2 * np.pi * 58 * t) * np.exp(-(t - o).clip(0) / .07) for o in (0, .24)))
 # ---------------- write stems ----------------
 def stem(name, x, peak):
