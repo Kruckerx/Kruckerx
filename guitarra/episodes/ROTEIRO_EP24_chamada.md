@@ -3,7 +3,7 @@
 **Título:** A professora chamava TODO DIA um aluno que não existia... até ele responder 😳
 **Legenda:** Eu fiz uma piada com o nome dele. Foi a pior ideia da minha vida 😭✏️ #fyp #viral #historia #animacao #emocionante
 
-- **Estado:** cenas, trilha e montagem prontas; faltam as vozes (limite diário gratuito do Gemini).
+- **Estado:** pronto (2:43), vídeo em `renders/a_chamada_tiktok.mp4`.
 - **Gancho:** "Todo dia, a professora chamava um aluno que não existia. E esperava ele responder."
 - **Começo (mistério e comédia):** a carteira vazia do "fantasma". A narradora responde "Presente!" de brincadeira, e a professora sai chorando.
 - **Revelação:** o Miguel parou de estudar aos doze anos para trabalhar, e ela demorou um mês para perguntar por quê. Prometeu nunca mais deixar de chamar.
