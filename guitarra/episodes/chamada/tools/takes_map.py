@@ -3,4 +3,4 @@ IDS = {'na1': [f'n{i:02d}' for i in range(1, 7)], 'na2': [f'n{i:02d}' for i in r
 ORDER = ['n01', 'n02', 'n03', 'b01', 'n04', 'n05', 'd01', 'n06', 'n07', 'p01', 'n08', 'p02', 'n09', 'n10', 'n11', 'n12', 'd02', 'n13', 'n14', 'm01', 'n15', 'p03', 'm02', 'n16', 'n17', 'n18']
 CAP = {}
 # preencher com a saída de tools/align.py quando as vozes forem gravadas
-CUTS = {}
+CUTS = {'na1': [6.3, 14.92, 19.95, 26.26, 35.47], 'mig': [1.01]}
