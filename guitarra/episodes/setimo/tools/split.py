@@ -22,7 +22,7 @@ def cuts(a, sr, paras):
     for i in range(n, 0, -1): q = B[i, j]; out.append((s[q][0], s[j - 1][1])); j = q
     return out[::-1]
 def fixed(a, sr, k):
-    s = segs(a, sr, .3); b = [0] + CUTS[k] + [1e9]
+    s = segs(a, sr, .17); b = [0] + CUTS[k] + [1e9]
     return [(min(x for x, y in s if x >= p), max(y for x, y in s if y <= q)) for p, q in zip(b, b[1:])]
 def run(k):
     a, sr = sf.read(f'voice/takes/{k}.wav'); a = a if a.ndim == 1 else a.mean(1); res = []
